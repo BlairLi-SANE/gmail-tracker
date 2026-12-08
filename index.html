@@ -1615,6 +1615,7 @@
       color: var(--text-secondary);
     }
   </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body data-theme="rose-blue">
   <div class="app-container">
@@ -2185,6 +2186,10 @@
         <button type="button" class="btn btn-sm" onclick="closeModal('settingsModal')">✕ 關閉</button>
       </div>
 
+      <div class="note-line" style="margin-bottom:12px;">
+        <strong>真實 Gmail 同步說明：</strong>請先在 Google Cloud 啟用 <strong>Gmail API</strong>，並在 OAuth 用戶端「已授權的 JavaScript 來源」填入 <code>https://blairli-sane.github.io</code>。按「一鍵同步」時會跳出 Google 授權視窗，抓取包含 <code>FollowUp</code>（含子標籤如 <code>FollowUp/...</code>）的信件。
+      </div>
+
       <div class="form-field">
         <label for="oauthClientIdInput">Google OAuth Client ID（.apps.googleusercontent.com）</label>
         <input type="text" id="oauthClientIdInput" class="text-input" placeholder="貼上你的 Client ID" />
@@ -2209,7 +2214,10 @@
       </div>
 
       <div class="action-group" style="justify-content:space-between;">
-        <button type="button" class="btn btn-soft" onclick="requestBrowserNotifyPermission()">🔔 測試瀏覽器通知</button>
+        <div class="action-group">
+          <button type="button" class="btn btn-soft" onclick="requestBrowserNotifyPermission()">🔔 測試瀏覽器通知</button>
+          <button type="button" class="btn btn-sm" onclick="clearDemoTasksKeepReal()">🗑 清除示範事項</button>
+        </div>
         <div class="action-group">
           <button type="button" class="btn" onclick="closeModal('settingsModal')">取消</button>
           <button type="button" class="btn btn-primary" onclick="saveSettingsModal()">儲存設定</button>
@@ -3717,40 +3725,199 @@ ${task.blocker ? `目前卡關說明：${task.blocker}
       showToast(`已新增子標籤：${fullTag}`);
     }
 
-    function syncFollowUpLabel() {
-      if (!state.settings.clientId) {
-        showToast("尚未設定 Google OAuth Client ID，先為你同步一筆示範 FollowUp 信件");
-      }
-      const nowIso = new Date().toISOString();
-      state.tasks.unshift({
-        id: "t-sync-" + Date.now(),
-        threadId: "th-sync-" + Date.now(),
-        gmailUrl: "https://mail.google.com/mail/u/0/#inbox",
-        subject: "【Gmail 同步】客戶回詢規格與交期確認",
-        clientName: "研華科技 (Advantech)",
-        counterpart: "業務窗口 <sales@advantech.com>",
-        category: state.categories[0] || "FollowUp/跨單位-業務",
-        stage: "需求確認／跨單位協調",
-        notifyMode: "no-reply",
-        status: "PENDING",
-        hasNewReply: false,
-        nextStep: "確認規格細節並回覆客戶",
-        blocker: "",
-        note: "由一鍵同步 Gmail [FollowUp] 標籤帶入",
-        snippet: "從 Gmail 標籤同步進來的最新待追蹤信件。",
-        lastActionAt: nowIso,
-        followUpAt: daysFromNow(3),
-        clientLabel: "客戶/研華科技 (Advantech)",
-        logs: [{
-          id: "l-" + Date.now(),
-          type: "Gmail 同步",
-          time: nowIso,
-          summary: "由 [FollowUp] 標籤同步建立追蹤（3天後提醒）"
-        }]
-      });
+    let gmailAccessToken = null;
+    let gmailTokenExpiresAt = 0;
+
+    function clearDemoTasksKeepReal() {
+      state.tasks = state.tasks.filter((t) => t.source === "gmail");
       saveState();
       renderAll();
-      showToast("已完成 [FollowUp] 標籤同步");
+      showToast("已清除示範追蹤事項");
+    }
+
+    function requestGmailAccessToken(clientId) {
+      return new Promise((resolve, reject) => {
+        if (gmailAccessToken && Date.now() < gmailTokenExpiresAt - 15000) {
+          resolve(gmailAccessToken);
+          return;
+        }
+        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
+          reject(new Error("Google 登入元件尚未載入，請確認網路連線或重新整理頁面"));
+          return;
+        }
+        const tokenClient = window.google.accounts.oauth2.initTokenClient({
+          client_id: clientId,
+          scope: "https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.labels",
+          callback: (resp) => {
+            if (resp && resp.error) {
+              reject(new Error(resp.error_description || resp.error));
+              return;
+            }
+            if (!resp || !resp.access_token) {
+              reject(new Error("未取得 Google 存取權杖"));
+              return;
+            }
+            gmailAccessToken = resp.access_token;
+            gmailTokenExpiresAt = Date.now() + (Number(resp.expires_in || 3600) * 1000);
+            resolve(gmailAccessToken);
+          }
+        });
+        tokenClient.requestAccessToken({ prompt: "" });
+      });
+    }
+
+    async function gmailApiGet(path, token) {
+      const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Gmail API 錯誤 (${res.status})：${errText.slice(0, 140)}`);
+      }
+      return res.json();
+    }
+
+    function decodeHeader(headers, name) {
+      const found = (headers || []).find((h) => (h.name || "").toLowerCase() === name.toLowerCase());
+      return found ? found.value : "";
+    }
+
+    function parseClientFromSender(fromHeader) {
+      if (!fromHeader) return "未指定客戶";
+      const match = fromHeader.match(/^"?([^"<]+)"?\s*</);
+      const raw = match ? match[1].trim() : fromHeader.trim();
+      return raw || "未指定客戶";
+    }
+
+    async function syncFollowUpLabel() {
+      const clientId = (state.settings.clientId || "").trim();
+      const prefix = (state.settings.labelPrefix || "FollowUp").trim() || "FollowUp";
+
+      if (!clientId) {
+        showToast("尚未填入 Google OAuth Client ID，先為你建立一筆示範項目");
+        const nowIso = new Date().toISOString();
+        state.tasks.unshift({
+          id: "t-demo-" + Date.now(),
+          source: "demo",
+          icon: "📌",
+          threadId: "th-demo-" + Date.now(),
+          gmailUrl: "https://mail.google.com/mail/u/0/#inbox",
+          subject: "【示範】請先於設定填入 Client ID 以同步真實 Gmail",
+          clientName: "研華科技 (Advantech)",
+          counterpart: "sales@advantech.com",
+          category: state.categories[0] || "FollowUp/跨單位-業務",
+          stage: "需求確認／跨單位協調",
+          notifyMode: "no-reply",
+          status: "PENDING",
+          hasNewReply: false,
+          nextStep: "前往「⚙ Gmail API 與提醒設定」填入 Client ID",
+          blocker: "",
+          note: "",
+          snippet: "填入 Client ID 並按一鍵同步後，將抓取真實 FollowUp 信件。",
+          lastActionAt: nowIso,
+          followUpAt: daysFromNow(3),
+          clientLabel: "客戶/研華科技 (Advantech)",
+          logs: [{ id: "l-" + Date.now(), type: "示範", time: nowIso, summary: "建立示範追蹤項目" }]
+        });
+        saveState();
+        renderAll();
+        return;
+      }
+
+      try {
+        showToast("正在連線 Google 帳號並查詢 Gmail...");
+        const token = await requestGmailAccessToken(clientId);
+
+        const labelsRes = await gmailApiGet("labels", token);
+        const allLabels = labelsRes.labels || [];
+        const labelMap = {};
+        allLabels.forEach((l) => { labelMap[l.id] = l.name; });
+
+        const matchedLabels = allLabels.filter((l) =>
+          l.name.toLowerCase() === prefix.toLowerCase() ||
+          l.name.toLowerCase().startsWith(`${prefix.toLowerCase()}/`)
+        );
+
+        let messages = [];
+        if (matchedLabels.length > 0) {
+          const query = matchedLabels.map((l) => `label:"${l.name}"`).join(" OR ");
+          const listRes = await gmailApiGet(`messages?q=${encodeURIComponent(query)}&maxResults=30`, token);
+          messages = listRes.messages || [];
+        } else {
+          const listRes = await gmailApiGet(`messages?q=${encodeURIComponent(`label:${prefix}`)}&maxResults=30`, token);
+          messages = listRes.messages || [];
+        }
+
+        if (!messages.length) {
+          state.tasks = state.tasks.filter((t) => t.source !== "gmail");
+          saveState();
+          renderAll();
+          showToast(`Gmail 中目前沒有 ${prefix} 標籤信件（共 0 封）`);
+          return;
+        }
+
+        const fetchedTasks = [];
+        for (const msg of messages) {
+          const detail = await gmailApiGet(`messages/${msg.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, token);
+          const headers = (detail.payload && detail.payload.headers) || [];
+          const subject = decodeHeader(headers, "Subject") || "(無主旨)";
+          const from = decodeHeader(headers, "From") || "";
+          const dateStr = decodeHeader(headers, "Date");
+          const internalDateMs = Number(detail.internalDate || (dateStr ? Date.parse(dateStr) : Date.now()));
+          const msgIso = new Date(internalDateMs || Date.now()).toISOString();
+
+          const msgLabelNames = (detail.labelIds || []).map((id) => labelMap[id]).filter(Boolean);
+          const matchedSub = msgLabelNames.find((n) => n.toLowerCase().startsWith(`${prefix.toLowerCase()}/`));
+          const category = matchedSub || `${prefix}/跨單位-業務`;
+          if (!state.categories.includes(category)) {
+            state.categories.push(category);
+          }
+
+          const clientName = parseClientFromSender(from);
+          const existing = state.tasks.find((t) => t.gmailMessageId === msg.id || t.threadId === detail.threadId);
+          const threadId = detail.threadId || msg.id;
+          const gmailUrl = `https://mail.google.com/mail/u/0/#all/${threadId}`;
+
+          fetchedTasks.push({
+            id: existing ? existing.id : `gm-${msg.id}`,
+            source: "gmail",
+            gmailMessageId: msg.id,
+            icon: existing ? (existing.icon || "📌") : "📌",
+            threadId,
+            gmailUrl,
+            subject,
+            clientName,
+            counterpart: from,
+            category,
+            stage: existing ? existing.stage : "待回覆／待簽核",
+            notifyMode: existing ? existing.notifyMode : "no-reply",
+            status: existing && existing.status === "DONE" ? "DONE" : (existing ? existing.status : "PENDING"),
+            hasNewReply: existing ? existing.hasNewReply : false,
+            nextStep: existing ? existing.nextStep : "檢視信件並回覆或跟進下一步",
+            blocker: existing ? existing.blocker : "",
+            note: existing ? existing.note : "",
+            snippet: detail.snippet || "",
+            lastActionAt: msgIso,
+            followUpAt: existing ? existing.followUpAt : daysFromNow(3),
+            clientLabel: existing ? existing.clientLabel : `客戶/${clientName}`,
+            logs: existing && existing.logs && existing.logs.length ? existing.logs : [{
+              id: "l-" + msg.id,
+              type: "Gmail 同步",
+              time: new Date().toISOString(),
+              summary: `自 Gmail 標籤「${matchedSub || prefix}」同步信件`
+            }]
+          });
+        }
+
+        const nonGmailTasks = state.tasks.filter((t) => t.source !== "gmail");
+        state.tasks = [...fetchedTasks, ...nonGmailTasks];
+        saveState();
+        renderAll();
+        showToast(`已從 Gmail 同步 ${fetchedTasks.length} 封 ${prefix} 信件`);
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || "Gmail 同步失敗，請檢查 Client ID 與 Google Cloud 授權來源");
+      }
     }
 
     function checkAllReplies() {
