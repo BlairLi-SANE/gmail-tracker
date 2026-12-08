@@ -1,0 +1,4093 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gmail 工作追蹤與定時提醒工具（CRM + Gmail 整合版）</title>
+  <style>
+    :root {
+      /* 預設：粉藍玫瑰風格 (#F5DAE3 / #FFFFFF / #B5C9D9 / #C8839C) */
+      --bg-page: #fdf6f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #faf0f4;
+      --bg-highlight: #fff9eb;
+      --bg-info: #f3f7fa;
+      --text-primary: #272228;
+      --text-secondary: #5c535e;
+      --text-muted: #867b89;
+      --border-color: #e6d6de;
+      --border-strong: #d3b8c6;
+      --accent-primary: #c8839c;
+      --accent-primary-hover: #b36b85;
+      --accent-primary-soft: #f5dae3;
+      --accent-secondary: #b5c9d9;
+      --accent-secondary-soft: #e9f0f5;
+      --accent-success: #248a5d;
+      --accent-success-soft: #e6f6ee;
+      --accent-warn: #c47d16;
+      --accent-warn-soft: #fff4df;
+      --accent-danger: #c93b5b;
+      --accent-danger-soft: #fde8ee;
+      --shadow-card: 0 4px 14px rgba(154, 108, 127, 0.08);
+      --shadow-float: 0 12px 32px rgba(52, 34, 44, 0.14);
+      --badge-due-bg: #fff2cc;
+      --badge-due-text: #8a5a00;
+      --badge-due-border: #edd079;
+    }
+
+    body[data-theme="berry-pink"] {
+      /* 黑莓桃粉風格 (#f03167 / #ffacc4 / #ff779f 深色高級感) */
+      --bg-page: #120f12;
+      --bg-surface: #1b161b;
+      --bg-subtle: #241d24;
+      --bg-highlight: #2b1a23;
+      --bg-info: #211924;
+      --text-primary: #f9eff3;
+      --text-secondary: #d4bec8;
+      --text-muted: #9f8792;
+      --border-color: #362730;
+      --border-strong: #533647;
+      --accent-primary: #f03167;
+      --accent-primary-hover: #ff4f81;
+      --accent-primary-soft: rgba(240, 49, 103, 0.18);
+      --accent-secondary: #ff779f;
+      --accent-secondary-soft: rgba(255, 119, 159, 0.16);
+      --accent-success: #38c182;
+      --accent-success-soft: rgba(56, 193, 130, 0.16);
+      --accent-warn: #ffacc4;
+      --accent-warn-soft: rgba(255, 172, 196, 0.16);
+      --accent-danger: #ff5c8a;
+      --accent-danger-soft: rgba(255, 49, 103, 0.22);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
+      --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.65);
+      --badge-due-bg: rgba(255, 172, 196, 0.18);
+      --badge-due-text: #ffacc4;
+      --badge-due-border: rgba(255, 119, 159, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .top-header {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+
+    .header-main-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-primary-soft);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title-wrap h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .connection-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-success-soft);
+      color: var(--accent-success);
+      border: 1px solid currentColor;
+    }
+
+    .connection-pill.demo {
+      background: var(--accent-secondary-soft);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .brand-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .header-right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .theme-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-left: 8px;
+      font-weight: 600;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn.active {
+      background: var(--accent-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: inline-block;
+    }
+
+    .header-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+    }
+
+    .btn-success {
+      background: var(--accent-success);
+      border-color: var(--accent-success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-soft {
+      background: var(--accent-primary-soft);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .filter-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .filter-caption {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--accent-primary);
+      color: var(--text-primary);
+    }
+
+    .chip.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .chip .count-pill {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .chip.active .count-pill {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .search-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input, .select-control, .text-input, .textarea-control {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 13px;
+    }
+
+    .search-input {
+      min-width: 240px;
+    }
+
+    .search-input:focus, .select-control:focus, .text-input:focus, .textarea-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-soft);
+    }
+
+    .board-side-panels {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .board-side-panels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .panel-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title-group h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .sticky-composer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sticky-composer input.text-input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .sticky-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .sticky-note {
+      border-radius: 12px;
+      padding: 12px 13px;
+      min-height: 124px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      transition: transform 0.16s ease;
+    }
+
+    .sticky-note:hover {
+      transform: translateY(-2px);
+    }
+
+    .sticky-note.note-rose { background: #f5dae3; color: #2c2026; }
+    .sticky-note.note-blue { background: #dce9f3; color: #1f2b36; }
+    .sticky-note.note-butter { background: #fff2be; color: #362c12; }
+    .sticky-note.note-berry { background: #3d1d2c; color: #ffe4ee; border-color: rgba(255, 119, 159, 0.35); }
+
+    body[data-theme="berry-pink"] .sticky-note.note-rose {
+      background: #3b1c2a; color: #ffdce8; border-color: rgba(240, 49, 103, 0.4);
+    }
+    body[data-theme="berry-pink"] .sticky-note.note-blue {
+      background: #232c3a; color: #e2eef8; border-color: rgba(181, 201, 217, 0.3);
+    }
+    body[data-theme="berry-pink"] .sticky-note.note-butter {
+      background: #3a2d1c; color: #ffebb8; border-color: rgba(255, 172, 196, 0.3);
+    }
+
+    .sticky-body {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .sticky-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    .sticky-actions {
+      display: flex;
+      gap: 4px;
+    }
+
+    .sticky-mini-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      color: #241c21;
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    body[data-theme="berry-pink"] .sticky-mini-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .todo-composer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .todo-composer input.text-input {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .todo-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .todo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .todo-item.done .todo-title-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .todo-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .todo-title-text {
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .todo-meta-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-primary-soft);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .todo-meta-tag.urgent {
+      background: var(--accent-danger-soft);
+      color: var(--accent-danger);
+    }
+
+    .list-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .list-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .list-title-wrap h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .total-badge {
+      background: var(--accent-primary-soft);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .list-tip {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+
+    .main-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .nav-tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .task-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-primary-soft);
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .client-logo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 2px 9px 2px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .client-logo-img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .client-logo-mono {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--accent-primary);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .logo-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .collapsible-composer {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .collapsible-composer.open {
+      display: flex;
+    }
+
+    .collapsible-composer input.text-input {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .analytics-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-primary);
+      margin: 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .analytics-two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 1.2fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .analytics-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .funnel-stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .funnel-step-btn {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .funnel-step-btn:hover,
+    .funnel-step-btn.selected {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .funnel-step-btn.selected .brand-meta,
+    .funnel-step-btn:hover .brand-meta {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .drilldown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drilldown-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+  
+    .main-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .nav-tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-tab-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .task-icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-primary-soft);
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .client-logo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 2px 9px 2px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .client-logo-img {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .client-logo-mono {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--accent-primary);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .logo-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .collapsible-composer {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+    }
+
+    .collapsible-composer.open {
+      display: flex;
+    }
+
+    .collapsible-composer input.text-input {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .analytics-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent-primary);
+      margin: 4px 0;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .analytics-two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 1.2fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 980px) {
+      .analytics-two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .funnel-stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .funnel-step-btn {
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.16s ease;
+    }
+
+    .funnel-step-btn:hover,
+    .funnel-step-btn.selected {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    .funnel-step-btn.selected .brand-meta,
+    .funnel-step-btn:hover .brand-meta {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .drilldown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drilldown-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .search-input {
+        min-width: 180px;
+        flex: 1;
+      }
+    }
+
+    .task-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .task-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent-secondary);
+    }
+
+    .task-card.overdue::before {
+      background: var(--accent-danger);
+    }
+
+    .task-card.due-soon::before {
+      background: var(--accent-primary);
+    }
+
+    .task-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    /* 條列式觀看（Compact List View） */
+    .task-list-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-row-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-left: 5px solid var(--accent-secondary);
+      border-radius: 13px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .task-row-card.overdue {
+      border-left-color: var(--accent-danger);
+    }
+
+    .task-row-card.due-soon {
+      border-left-color: var(--accent-primary);
+    }
+
+    .task-row-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    .task-row-main {
+      flex: 1 1 420px;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .task-row-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .task-row-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-row-subject {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .task-row-submeta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .task-row-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .task-row-times {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      min-width: 155px;
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-status-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .tag-status-pending {
+      background: var(--accent-secondary-soft);
+      color: var(--text-primary);
+      border-color: var(--accent-secondary);
+    }
+
+    .tag-status-overdue {
+      background: var(--accent-danger-soft);
+      color: var(--accent-danger);
+      border-color: var(--accent-danger);
+    }
+
+    .tag-status-snoozed {
+      background: var(--accent-warn-soft);
+      color: var(--accent-warn);
+      border-color: var(--accent-warn);
+    }
+
+    .tag-stage {
+      background: var(--accent-primary-soft);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .days-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--badge-due-bg);
+      color: var(--badge-due-text);
+      border: 1px solid var(--badge-due-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .days-badge.overdue {
+      background: var(--accent-danger-soft);
+      color: var(--accent-danger);
+      border-color: var(--accent-danger);
+    }
+
+    .days-badge.week {
+      background: var(--accent-secondary-soft);
+      color: var(--text-primary);
+      border-color: var(--accent-secondary);
+    }
+
+    .days-badge.month {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border-strong);
+    }
+
+    .card-category-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .category-badge {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    .client-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .card-subject {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .gmail-link-btn {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .gmail-link-btn:hover {
+      background: var(--accent-primary-soft);
+    }
+
+    .counterpart-line {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .snippet-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .next-step-box {
+      background: var(--bg-highlight);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent-primary);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+
+    .next-step-label {
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-right: 4px;
+    }
+
+    .blocker-line {
+      font-size: 12.5px;
+      color: var(--accent-danger);
+      background: var(--accent-danger-soft);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 600;
+    }
+
+    .note-line {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: var(--bg-info);
+      border-radius: 8px;
+      padding: 7px 10px;
+    }
+
+    .time-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .time-grid strong {
+      color: var(--text-primary);
+    }
+
+    .latest-activity-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .card-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .client-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .client-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .client-group-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .client-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .client-group-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .client-task-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .client-task-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 12, 16, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 780px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .form-field label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .timeline-item {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .timeline-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent-primary);
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      z-index: 1200;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.22s ease;
+      pointer-events: none;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--bg-surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 16px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body data-theme="rose-blue">
+  <div class="app-container">
+    <header class="top-header">
+      <div class="header-main-row">
+        <div class="brand-block">
+          <div class="brand-icon">✉</div>
+          <div class="brand-title-wrap">
+            <h1>
+              Gmail 工作追蹤與定時提醒
+              <span id="connectionStatusBadge" class="connection-pill demo">示範模式（可接真實 Gmail API）</span>
+            </h1>
+            <div class="brand-meta">
+              背景排程器運作中（每 15 秒掃描到期與回信）｜系統時間：<span id="liveClock">--</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right-controls">
+          <div class="theme-switcher" role="group" aria-label="配色風格切換">
+            <span class="theme-label">配色風格：</span>
+            <button type="button" id="themeRoseBlueBtn" class="theme-btn active" onclick="setTheme('rose-blue')">
+              <span class="swatch-dot" style="background: #c8839c;"></span>
+              粉藍玫瑰
+            </button>
+            <button type="button" id="themeBerryPinkBtn" class="theme-btn" onclick="setTheme('berry-pink')">
+              <span class="swatch-dot" style="background: #f03167;"></span>
+              黑莓桃粉
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions-row">
+        <div class="action-group">
+          <button type="button" class="btn btn-primary" onclick="syncFollowUpLabel()">
+            ↻ 一鍵同步 Gmail [FollowUp] 標籤
+          </button>
+          <button type="button" class="btn btn-soft" onclick="openPickEmailModal()">
+            + 從 Gmail 挑選信件建立追蹤
+          </button>
+          <button type="button" class="btn" onclick="checkAllReplies()">
+            ◎ 檢查新回覆
+          </button>
+          <button type="button" class="btn" onclick="openSettingsModal()">
+            ⚙ Gmail API 與提醒設定
+          </button>
+        </div>
+
+        <div class="action-group">
+          <button type="button" id="viewListBtn" class="btn btn-sm btn-soft" onclick="setViewMode('list')">
+            卡片式
+          </button>
+          <button type="button" id="viewRowsBtn" class="btn btn-sm" onclick="setViewMode('rows')">
+            條列式
+          </button>
+          <button type="button" id="viewClientBtn" class="btn btn-sm" onclick="setViewMode('client')">
+            依客戶彙總
+          </button>
+        </div>
+      </div>
+
+      <div class="main-nav-tabs" role="tablist" aria-label="主工作區分頁">
+        <div class="nav-tab-group">
+          <button type="button" id="mainTabBoardBtn" class="nav-tab-btn active" onclick="setMainTab('board')">
+            📋 追蹤看板（Post-it / To-Do / 事項）
+          </button>
+          <button type="button" id="mainTabAnalyticsBtn" class="nav-tab-btn" onclick="setMainTab('analytics')">
+            📊 CRM 流程與工作量分析（卡關與銷售漏斗）
+          </button>
+        </div>
+        <span class="list-tip">提示：點選「CRM 流程與工作量分析」的漏斗關卡可直接檢視並跳回看板處理</span>
+      </div>
+    </header>
+
+    <div id="boardWorkspaceContainer">
+
+    <section class="filter-panel">
+      <div class="filter-row">
+        <div class="filter-left" id="statusTabsContainer">
+          <span class="filter-caption">狀態分頁：</span>
+        </div>
+
+        <div class="search-controls">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="搜尋主旨、客戶、對象、下一步或分類..."
+            oninput="renderAll()"
+          />
+          <button type="button" class="btn btn-sm btn-soft" onclick="exportBackupJson()">⬇ 匯出備份</button>
+          <button type="button" class="btn btn-sm" onclick="triggerImportBackupJson()">⬆ 匯入備份</button>
+          <input type="file" id="importBackupFileInput" accept=".json,application/json" style="display:none;" onchange="handleImportBackupJson(event)" />
+          <button type="button" class="btn btn-sm" onclick="resetDemoData()">重設示範</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-left" id="timeBucketContainer">
+          <span class="filter-caption">待追蹤時間：</span>
+        </div>
+
+        <div class="search-controls">
+          <span class="filter-caption">選擇客戶：</span>
+          <select id="clientFilterSelect" class="select-control" onchange="renderAll()">
+            <option value="ALL">全部客戶</option>
+          </select>
+
+          <span class="filter-caption">排序方式：</span>
+          <select id="sortSelect" class="select-control" onchange="renderAll()">
+            <option value="lastActionAsc" selected>上次執行／往來時間（由舊到近）</option>
+            <option value="lastActionDesc">上次執行／往來時間（由近到舊）</option>
+            <option value="followUpAsc">預計追蹤時間（最快到期優先）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-left" id="categoryChipsContainer">
+          <span class="filter-caption">工作分類（FollowUp 子標籤）：</span>
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn btn-sm" onclick="openAddSubLabelModal()">+ 新增 FollowUp 子標籤</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-side-panels" aria-label="看板便利貼與待辦清單">
+      <div class="panel-box">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <h2>📌 看板便利貼（Post-it）</h2>
+            <span id="stickyCountBadge" class="total-badge">0 張</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="toggleComposer('sticky')">
+            + 新增 Post-it
+          </button>
+        </div>
+
+        <div id="stickyComposerBox" class="collapsible-composer">
+          <input
+            type="text"
+            id="stickyInput"
+            class="text-input"
+            placeholder="輸入便利貼內容，例如：下午 3 點前打給林經理確認交期..."
+            onkeydown="if(event.key==='Enter') addStickyNote()"
+          />
+          <select id="stickyColorSelect" class="select-control" aria-label="便利貼顏色">
+            <option value="note-rose">粉紅便利貼</option>
+            <option value="note-blue">灰藍便利貼</option>
+            <option value="note-butter">奶油黃便利貼</option>
+            <option value="note-berry">黑莓桃粉貼</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addStickyNote()">+ 貼上便條</button>
+        </div>
+
+        <div id="stickyNotesGrid" class="sticky-grid"></div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-head">
+          <div class="panel-title-group">
+            <h2>✅ To-do List 任務提醒</h2>
+            <span id="todoPendingBadge" class="total-badge">0 項待執行</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="toggleComposer('todo')">
+            + 新增 To-do
+          </button>
+        </div>
+
+        <div id="todoComposerBox" class="collapsible-composer">
+          <input
+            type="text"
+            id="todoInput"
+            class="text-input"
+            placeholder="新增需要去執行的任務，例如：整理 Q4 報價對帳表..."
+            onkeydown="if(event.key==='Enter') addTodoItem()"
+          />
+          <select id="todoPrioritySelect" class="select-control" aria-label="任務急迫度">
+            <option value="normal">一般執行</option>
+            <option value="urgent">優先執行</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" onclick="addTodoItem()">+ 加入待辦</button>
+        </div>
+
+        <div class="todo-filter-bar">
+          <div class="action-group">
+            <button type="button" id="todoFilterActiveBtn" class="btn btn-sm btn-soft" onclick="setTodoFilter('active')">待執行</button>
+            <button type="button" id="todoFilterAllBtn" class="btn btn-sm" onclick="setTodoFilter('all')">全部</button>
+            <button type="button" id="todoFilterDoneBtn" class="btn btn-sm" onclick="setTodoFilter('done')">已完成</button>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="clearCompletedTodos()">清除已完成</button>
+        </div>
+
+        <div id="todoListContainer" class="todo-list"></div>
+      </div>
+    </section>
+
+    <div class="list-summary-bar">
+      <div class="list-title-wrap">
+        <h2 id="sectionHeading">全部追蹤事項</h2>
+        <span id="sectionCountBadge" class="total-badge">0 筆</span>
+      </div>
+      <div class="list-tip">
+        提示：工作完成後會自動移出主頁並提示移除 FollowUp 標籤、歸類客戶別；右上角顯示剩餘／逾期天數。
+      </div>
+    </div>
+
+    <main id="mainContentArea" class="cards-grid"></main>
+  </div>
+
+    </div>
+
+    <!-- CRM 流程與工作量分析分頁 -->
+    <section id="analyticsWorkspaceContainer" class="analytics-layout" style="display:none;" aria-label="CRM 流程與工作量分析">
+      <div id="analyticsKpiGrid" class="kpi-grid"></div>
+
+      <div class="analytics-two-col">
+        <div class="panel-box">
+          <div class="panel-head">
+            <div class="panel-title-group">
+              <h2>⚠ 卡關警示與工作量分布</h2>
+            </div>
+            <span class="list-tip">檢視目前卡關項目與各子標籤／客戶負載</span>
+          </div>
+          <div id="analyticsBlockersAndLoad"></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-head">
+            <div class="panel-title-group">
+              <h2>🔻 銷售漏斗（點擊關卡連回對應項目）</h2>
+            </div>
+            <span id="selectedFunnelStageBadge" class="total-badge">已選：全部階段</span>
+          </div>
+          <div id="funnelStagesContainer" class="funnel-stage-list"></div>
+          <div class="panel-head" style="margin-top:6px;">
+            <div class="panel-title-group">
+              <h2 style="font-size:14.5px;">關卡對應追蹤事項</h2>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="jumpToBoardWithStage(state.selectedFunnelStage)">
+              前往看板篩選此關卡 ↗
+            </button>
+          </div>
+          <div id="funnelDrilldownList" class="drilldown-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+    <!-- 1. 互動紀錄與原信視窗 -->
+  <div id="activityModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'activityModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="activityModalTitle">互動紀錄與信件動態</h3>
+          <div id="activityModalMeta" class="brand-meta"></div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('activityModal')">✕ 關閉</button>
+      </div>
+
+      <div id="newReplyBanner" style="display:none; margin-bottom:14px;" class="next-step-box">
+        <strong>已有新動態：</strong>系統偵測到該信件串有最新回信，建議確認最新內容後再決定是否催信或結案。
+      </div>
+
+      <div class="form-field">
+        <label>快速連動 Email 動作類型</label>
+        <div class="action-group" id="quickLogTypeButtons">
+          <button type="button" class="btn btn-sm btn-soft" data-logtype="看到信" onclick="selectLogType('看到信')">👁 看到信</button>
+          <button type="button" class="btn btn-sm" data-logtype="有回信" onclick="selectLogType('有回信')">↩ 有回信</button>
+          <button type="button" class="btn btn-sm" data-logtype="已寄出信" onclick="selectLogType('已寄出信')">✉ 已寄出信</button>
+          <button type="button" class="btn btn-sm" data-logtype="電話／會議" onclick="selectLogType('電話／會議')">☎ 電話／會議</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="logActionTimeInput">執行時間（將更新「上次執行／往來時間」）</label>
+          <input type="datetime-local" id="logActionTimeInput" class="text-input" />
+        </div>
+        <div class="form-field">
+          <label for="logStageSelect">更新 CRM 跟進階段</label>
+          <select id="logStageSelect" class="select-control"></select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="logSummaryInput">工作狀況與 Email 互動摘要</label>
+        <textarea id="logSummaryInput" rows="2" class="textarea-control" placeholder="例如：已看到客戶回信詢問交期，並同步確認產能排程..."></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="logNextStepInput">更新下一步行動（Next Step）</label>
+        <input type="text" id="logNextStepInput" class="text-input" placeholder="例如：回覆客戶明確交期並附上更新報價單" />
+      </div>
+
+      <div class="action-group" style="margin-bottom: 18px;">
+        <button type="button" class="btn btn-primary" onclick="submitActivityLog()">✓ 儲存紀錄並更新時間</button>
+        <button type="button" class="btn" onclick="simulateIncomingReply()">🧪 模擬對方已回信</button>
+        <a id="activityGmailLink" href="#" target="_blank" rel="noopener noreferrer" class="gmail-link-btn">開啟 Gmail 原信 ↗</a>
+      </div>
+
+      <div class="form-field" style="margin-bottom:0;">
+        <label>往來與執行時間軸（由新到舊）</label>
+        <div id="activityTimelineList" class="timeline-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 完成結案與客戶標籤歸類視窗 -->
+  <div id="completeModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'completeModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>完成追蹤並歸類客戶標籤</h3>
+          <div id="completeModalSub" class="brand-meta"></div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('completeModal')">✕ 關閉</button>
+      </div>
+
+      <p class="snippet-text" style="margin-bottom:14px;">
+        確認完成後，此項目將<strong>不再顯示於主頁</strong>，並連動執行：<strong>移除 <code>FollowUp</code> 標籤</strong>、<strong>歸類至客戶別標籤</strong>（若已連線真實 Gmail API，將同步呼叫 Gmail 標籤修改介面）。
+      </p>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="completeClientLabelSelect">歸類到客戶標籤（例如：客戶/台積電）</label>
+          <select id="completeClientLabelSelect" class="select-control"></select>
+        </div>
+        <div class="form-field">
+          <label for="completeCustomClientInput">或輸入新客戶標籤名稱</label>
+          <input type="text" id="completeCustomClientInput" class="text-input" placeholder="例如：客戶/聯發科 或 客戶/宏碁" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="createFollowUpAfterDoneCheckbox" onchange="toggleNextFollowUpFields()" />
+          <span>完成此階段後，順便建立下一筆後續追蹤</span>
+        </label>
+      </div>
+
+      <div id="nextFollowUpBox" style="display:none; background:var(--bg-subtle); padding:12px; border-radius:12px; border:1px solid var(--border-color); margin-bottom:14px;">
+        <div class="form-grid" style="margin-bottom:8px;">
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="nextFollowUpPreset">後續追蹤時間區間</label>
+            <select id="nextFollowUpPreset" class="select-control">
+              <option value="3d">3 天後</option>
+              <option value="1w">1 星期後</option>
+              <option value="1m">1 個月後</option>
+            </select>
+          </div>
+          <div class="form-field" style="margin-bottom:0;">
+            <label for="nextFollowUpStepInput">下一筆「下一步行動」</label>
+            <input type="text" id="nextFollowUpStepInput" class="text-input" placeholder="例如：追蹤客戶簽核進度" />
+          </div>
+        </div>
+      </div>
+
+      <div class="action-group" style="justify-content:flex-end;">
+        <button type="button" class="btn" onclick="closeModal('completeModal')">取消</button>
+        <button type="button" class="btn btn-success" onclick="confirmCompleteTask()">✓ 確認完成、移除 FollowUp 並歸類</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 草擬催信／回覆視窗 -->
+  <div id="draftModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'draftModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>草擬催信／回覆</h3>
+          <div id="draftModalSub" class="brand-meta"></div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('draftModal')">✕ 關閉</button>
+      </div>
+
+      <div class="form-field">
+        <label>選擇催信／回覆語氣</label>
+        <div class="action-group">
+          <button type="button" class="btn btn-sm btn-soft" onclick="generateDraftText('polite')">溫和關懷</button>
+          <button type="button" class="btn btn-sm" onclick="generateDraftText('urgent')">急件催辦</button>
+          <button type="button" class="btn btn-sm" onclick="generateDraftText('crossDept')">跨單位協調</button>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="draftTextarea">信件草稿內容</label>
+        <textarea id="draftTextarea" rows="7" class="textarea-control"></textarea>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field" style="margin-bottom:0;">
+          <label for="draftFollowUpAfterSend">寄出後順便設定下一筆追蹤</label>
+          <select id="draftFollowUpAfterSend" class="select-control">
+            <option value="none">不建立新追蹤</option>
+            <option value="3d" selected>3 天後再追蹤</option>
+            <option value="1w">1 星期後再追蹤</option>
+            <option value="1m">1 個月後再追蹤</option>
+          </select>
+        </div>
+        <div class="form-field" style="margin-bottom:0;">
+          <label>快速複製與開啟信箱</label>
+          <div class="action-group">
+            <button type="button" class="btn btn-sm btn-primary" onclick="copyDraftAndLog()">📋 複製草稿並記錄已寄信</button>
+            <a id="draftGmailComposeLink" href="#" target="_blank" rel="noopener noreferrer" class="gmail-link-btn">開啟 Gmail ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 從 Gmail 挑選信件建立追蹤 / 編輯任務視窗 -->
+  <div id="pickEmailModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'pickEmailModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3 id="pickModalTitle">從 Gmail 建立／編輯追蹤項目</h3>
+          <div class="brand-meta">設定追蹤時間區間（3天內／1星期內／1個月內）、FollowUp 子標籤與 CRM 推進資訊</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('pickEmailModal')">✕ 關閉</button>
+      </div>
+
+      <div class="form-field">
+        <label for="gmailSampleSelect">快速帶入 Gmail 信件（或自行輸入信件資訊）</label>
+        <select id="gmailSampleSelect" class="select-control" onchange="applySampleEmail()">
+          <option value="">-- 手動填寫或選擇信件範本 --</option>
+          <option value="sample1">【FollowUp/報價】Q4 設備報價單與交期確認 — 台積電採購部</option>
+          <option value="sample2">【FollowUp/展後追蹤】2026 台北自動化展洽談跟進 — 研華科技</option>
+          <option value="sample3">【FollowUp/跨單位-生產】急件：試產樣品交期確認 — 生產部製程二組</option>
+        </select>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="taskIconSelect">追蹤事項左上角小圖示（Icon）</label>
+          <select id="taskIconSelect" class="select-control">
+            <option value="📌">📌 釘選追蹤</option>
+            <option value="💼">💼 業務推進</option>
+            <option value="💰">💰 報價議價</option>
+            <option value="🏭">🏭 產能／生產</option>
+            <option value="🎪">🎪 展後跟進</option>
+            <option value="🚨">🚨 急件催辦</option>
+            <option value="📄">📄 合約／文件</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="taskClientSelectModal">選擇既有客戶（或於下方自訂／上傳 Logo）</label>
+          <select id="taskClientSelectModal" class="select-control" onchange="onModalClientSelectChange()"></select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="taskSubjectInput">信件主旨</label>
+          <input type="text" id="taskSubjectInput" class="text-input" placeholder="例如：Re: 報價單確認與交期安排" />
+        </div>
+        <div class="form-field">
+          <label for="taskClientInput">客戶／單位名稱</label>
+          <input type="text" id="taskClientInput" class="text-input" placeholder="例如：台灣積體電路 (TSMC)" oninput="updateLogoPreviewFromForm()" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="taskClientLogoFileInput">客戶 Logo 圖片（支援上傳圖片或貼上圖片網址，可套用至該客戶）</label>
+        <div class="action-group">
+          <input type="file" id="taskClientLogoFileInput" accept="image/*" class="text-input" style="flex:1;" onchange="handleClientLogoUpload(event)" />
+          <input type="text" id="taskClientLogoUrlInput" class="text-input" style="flex:1;" placeholder="或貼上 Logo 圖片網址 (https://...)" oninput="updateLogoPreviewFromForm()" />
+        </div>
+        <div id="modalClientLogoPreview" class="logo-preview-box">
+          <span class="client-logo-mono" id="previewLogoMono">客</span>
+          <img id="previewLogoImg" class="client-logo-img" style="display:none;" alt="客戶 Logo 預覽" />
+          <span id="previewLogoText">未上傳 Logo，將自動以客戶名稱首字顯示徽章</span>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="taskCounterpartInput">往來對象 Email</label>
+          <input type="text" id="taskCounterpartInput" class="text-input" placeholder="例如：buyer@client.com" />
+        </div>
+        <div class="form-field">
+          <label for="taskCategorySelect">工作分類（Gmail FollowUp 子標籤）</label>
+          <select id="taskCategorySelect" class="select-control"></select>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="taskStageSelect">CRM 跟進階段</label>
+          <select id="taskStageSelect" class="select-control"></select>
+        </div>
+        <div class="form-field">
+          <label for="taskNotifyModeSelect">提醒條件</label>
+          <select id="taskNotifyModeSelect" class="select-control">
+            <option value="no-reply">無回覆才提醒</option>
+            <option value="force">到點強制提醒</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>預計執行追蹤時間（快速設定：3天／1星期／1個月）</label>
+        <div class="action-group" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-sm" onclick="setQuickFollowUp('3d')">3 天後</button>
+          <button type="button" class="btn btn-sm" onclick="setQuickFollowUp('1w')">1 星期後</button>
+          <button type="button" class="btn btn-sm" onclick="setQuickFollowUp('1m')">1 個月後</button>
+          <button type="button" class="btn btn-sm btn-soft" onclick="setQuickFollowUp('1min')">1 分鐘後（測試）</button>
+        </div>
+        <input type="datetime-local" id="taskFollowUpAtInput" class="text-input" />
+      </div>
+
+      <div class="form-field">
+        <label for="taskNextStepInput">下一步行動（Next Step）</label>
+        <input type="text" id="taskNextStepInput" class="text-input" placeholder="例如：確認產能回覆後寄出正式報價單" />
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="taskBlockerInput">卡關原因（選填）</label>
+          <input type="text" id="taskBlockerInput" class="text-input" placeholder="例如：等待客戶內部簽核或跨單位回覆" />
+        </div>
+        <div class="form-field">
+          <label for="taskNoteInput">追蹤備註</label>
+          <input type="text" id="taskNoteInput" class="text-input" placeholder="補充細節或交期條件" />
+        </div>
+      </div>
+
+      <div class="action-group" style="justify-content:flex-end;">
+        <button type="button" class="btn" onclick="closeModal('pickEmailModal')">取消</button>
+        <button type="button" class="btn btn-primary" onclick="saveTaskFromModal()">儲存追蹤項目</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 新增 FollowUp 子標籤視窗 -->
+  <div id="addSubLabelModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'addSubLabelModal')">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <div>
+          <h3>新增 FollowUp 子標籤與工作分類</h3>
+          <div class="brand-meta">系統會自動加上 <code>FollowUp/</code> 前綴方便對應 Gmail 巢狀標籤</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('addSubLabelModal')">✕ 關閉</button>
+      </div>
+
+      <div class="form-field">
+        <label for="newSubLabelNameInput">子標籤名稱（例如：跨單位-法務、急件催款、樣品寄送）</label>
+        <input type="text" id="newSubLabelNameInput" class="text-input" placeholder="輸入子標籤名稱，不需重複輸入 FollowUp/" />
+      </div>
+
+      <div class="action-group" style="justify-content:flex-end;">
+        <button type="button" class="btn" onclick="closeModal('addSubLabelModal')">取消</button>
+        <button type="button" class="btn btn-primary" onclick="confirmAddSubLabel()">建立子標籤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Gmail API 與提醒設定視窗 -->
+  <div id="settingsModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'settingsModal')">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Gmail API 與提醒設定</h3>
+          <div class="brand-meta">填入 Google OAuth Client ID 即可同步真實 Gmail；未填入時可先以示範資料操作</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('settingsModal')">✕ 關閉</button>
+      </div>
+
+      <div class="form-field">
+        <label for="oauthClientIdInput">Google OAuth Client ID（.apps.googleusercontent.com）</label>
+        <input type="text" id="oauthClientIdInput" class="text-input" placeholder="貼上你的 Client ID" />
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="gmailLabelPrefixInput">Gmail 主標籤名稱</label>
+          <input type="text" id="gmailLabelPrefixInput" class="text-input" value="FollowUp" />
+        </div>
+        <div class="form-field">
+          <label for="webhookUrlInput">Webhook / 外部通知網址（選填）</label>
+          <input type="text" id="webhookUrlInput" class="text-input" placeholder="https://hooks.slack.com/... 或自訂 Endpoint" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+          <input type="checkbox" id="browserNotifyCheckbox" checked />
+          <span>到期時發送瀏覽器桌面通知（需允許瀏覽器通知權限）</span>
+        </label>
+      </div>
+
+      <div class="action-group" style="justify-content:space-between;">
+        <button type="button" class="btn btn-soft" onclick="requestBrowserNotifyPermission()">🔔 測試瀏覽器通知</button>
+        <div class="action-group">
+          <button type="button" class="btn" onclick="closeModal('settingsModal')">取消</button>
+          <button type="button" class="btn btn-primary" onclick="saveSettingsModal()">儲存設定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <script>
+    const STORAGE_KEY = "gmail_crm_followup_tracker_v4";
+
+    const CRM_STAGES = [
+      "初次聯繫／展後接觸",
+      "需求確認／跨單位協調",
+      "報價／議價中",
+      "待回覆／待簽核"
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      "FollowUp/跨單位-業務",
+      "FollowUp/跨單位-產品",
+      "FollowUp/跨單位-生產",
+      "FollowUp/報價",
+      "FollowUp/展後追蹤"
+    ];
+
+    const DEFAULT_CLIENT_LABELS = [
+      "客戶/台灣積體電路 (TSMC)",
+      "客戶/聯發科 (MediaTek)",
+      "客戶/研華科技 (Advantech)",
+      "客戶/鴻海精密 (Foxconn)",
+      "客戶/研華生技"
+    ];
+
+    function daysFromNow(d) {
+      return new Date(Date.now() + d * 24 * 3600 * 1000).toISOString();
+    }
+
+    function createInitialState() {
+      return {
+        theme: "rose-blue",
+        viewMode: "list",
+        activeStatusTab: "ALL",
+        activeTimeBucket: "ALL",
+        activeCategory: "ALL",
+        categories: [...DEFAULT_CATEGORIES],
+        clientLabels: [...DEFAULT_CLIENT_LABELS],
+        clientProfiles: {
+          "台灣積體電路 (TSMC)": { name: "台灣積體電路 (TSMC)", label: "客戶/台灣積體電路 (TSMC)", logoUrl: "" },
+          "研華科技 (Advantech)": { name: "研華科技 (Advantech)", label: "客戶/研華科技 (Advantech)", logoUrl: "" },
+          "聯發科 (MediaTek)": { name: "聯發科 (MediaTek)", label: "客戶/聯發科 (MediaTek)", logoUrl: "" },
+          "鴻海精密 (Foxconn)": { name: "鴻海精密 (Foxconn)", label: "客戶/鴻海精密 (Foxconn)", logoUrl: "" }
+        },
+        mainTab: "board",
+        selectedFunnelStage: CRM_STAGES[2],
+        todoFilter: "active",
+        stickyNotes: [
+          {
+            id: "sn-1",
+            text: "台積電 A3 機型報價單：記得先確認生產部交期再回覆。",
+            color: "note-rose",
+            updatedAt: daysFromNow(-0.2)
+          },
+          {
+            id: "sn-2",
+            text: "自動化展名片共 24 張，本週五前完成第一輪跟進。",
+            color: "note-blue",
+            updatedAt: daysFromNow(-1)
+          },
+          {
+            id: "sn-3",
+            text: "結案信件記得移除 FollowUp 標籤並歸類到客戶標籤。",
+            color: "note-butter",
+            updatedAt: daysFromNow(-2)
+          }
+        ],
+        todos: [
+          {
+            id: "td-1",
+            title: "核對本週即將到期的 FollowUp 信件與催信草稿",
+            priority: "urgent",
+            done: false,
+            createdAt: daysFromNow(-0.5)
+          },
+          {
+            id: "td-2",
+            title: "整理跨單位-生產樣品測試進度回覆客戶",
+            priority: "normal",
+            done: false,
+            createdAt: daysFromNow(-1)
+          },
+          {
+            id: "td-3",
+            title: "建立新客戶專屬標籤（客戶/XXX）方便結案歸檔",
+            priority: "normal",
+            done: true,
+            createdAt: daysFromNow(-2)
+          }
+        ],
+        settings: {
+          clientId: "",
+          labelPrefix: "FollowUp",
+          webhookUrl: "",
+          browserNotify: true,
+          gmailConnected: false,
+          connectedEmail: ""
+        },
+        tasks: [
+          {
+            id: "t-101",
+            icon: "💰",
+            threadId: "th-101",
+            gmailUrl: "https://mail.google.com/mail/u/0/#inbox/th-101",
+            subject: "Re: 7500023768 專案報價確認與交期協商",
+            clientName: "台灣積體電路 (TSMC)",
+            counterpart: "林經理 <service@tsmc.com>",
+            category: "FollowUp/跨單位-業務",
+            stage: "報價／議價中",
+            notifyMode: "no-reply",
+            status: "PENDING",
+            hasNewReply: false,
+            nextStep: "與生產部確認 Q1 產能排程後提供更新報價單",
+            blocker: "等待生產部回覆最新排程預估",
+            note: "展後詢問 A3 機型量產交期與折扣細節，需儘速回覆。",
+            snippet: "關於上週展後提出的 A3 機型報價，客戶詢問量產交期與折扣細節...",
+            lastActionAt: daysFromNow(-2.3),
+            followUpAt: daysFromNow(2),
+            clientLabel: "客戶/台灣積體電路 (TSMC)",
+            logs: [
+              { id: "l-1", type: "看到信", time: daysFromNow(-2.3), summary: "確認客戶已讀報價單並詢問交期細節" },
+              { id: "l-2", type: "已寄出信", time: daysFromNow(-4.5), summary: "寄出正式報價單與產品規格書" }
+            ]
+          },
+          {
+            id: "t-102",
+            icon: "🎪",
+            threadId: "th-102",
+            gmailUrl: "https://mail.google.com/mail/u/0/#inbox/th-102",
+            subject: "Re: 2026 台北自動化展 - 合作洽談後續跟進",
+            clientName: "研華科技 (Advantech)",
+            counterpart: "陳處長 <contact@advantech.com>",
+            category: "FollowUp/展後追蹤",
+            stage: "初次聯繫／展後接觸",
+            notifyMode: "force",
+            status: "PENDING",
+            hasNewReply: false,
+            nextStep: "電聯約定下週三技術展示會議時間",
+            blocker: "",
+            note: "展會現場對自動化模組有高度興趣，需主動推動會議。",
+            snippet: "展會攤位交流後，對方希望安排線上或到場技術簡報...",
+            lastActionAt: daysFromNow(-1.5),
+            followUpAt: daysFromNow(1),
+            clientLabel: "客戶/研華科技 (Advantech)",
+            logs: [
+              { id: "l-3", type: "已寄出信", time: daysFromNow(-1.5), summary: "寄出展後感謝信與方案簡報" }
+            ]
+          },
+          {
+            id: "t-103",
+            icon: "🏭",
+            threadId: "th-103",
+            gmailUrl: "https://mail.google.com/mail/u/0/#inbox/th-103",
+            subject: "Fwd: 樣品測試報告及交期確認（急件）",
+            clientName: "台灣積體電路 (TSMC)",
+            counterpart: "生產部製程二組 <prod-team2@company.com>",
+            category: "FollowUp/跨單位-生產",
+            stage: "需求確認／跨單位協調",
+            notifyMode: "no-reply",
+            status: "PENDING",
+            hasNewReply: false,
+            nextStep: "確認樣品複測報告是否完成，準備回覆客戶",
+            blocker: "",
+            note: "需與製程二組對齊出貨批次。",
+            snippet: "樣品已進入複測階段，待確認最終測試數據與出貨時程...",
+            lastActionAt: daysFromNow(-1.1),
+            followUpAt: daysFromNow(5),
+            clientLabel: "客戶/台灣積體電路 (TSMC)",
+            logs: [
+              { id: "l-4", type: "看到信", time: daysFromNow(-1.1), summary: "收到製程二組樣品測試進度轉寄信" }
+            ]
+          },
+          {
+            id: "t-104",
+            icon: "🚨",
+            threadId: "th-104",
+            gmailUrl: "https://mail.google.com/mail/u/0/#inbox/th-104",
+            subject: "Re: Q4 設備採購報價單 #QUO-2026-089",
+            clientName: "聯發科 (MediaTek)",
+            counterpart: "採購部 <procurement@mediatek.com>",
+            category: "FollowUp/報價",
+            stage: "待回覆／待簽核",
+            notifyMode: "no-reply",
+            status: "SNOOZED",
+            hasNewReply: false,
+            nextStep: "追蹤採購審核進度，詢問是否需要補充規格文件",
+            blocker: "客戶內部簽核流程較長",
+            note: "已延後追蹤一次，若本週未回覆需升級業務主管關懷。",
+            snippet: "報價單已送交內部審核，預計本週完成階段評估...",
+            lastActionAt: daysFromNow(-3.4),
+            followUpAt: daysFromNow(-1),
+            clientLabel: "客戶/聯發科 (MediaTek)",
+            logs: [
+              { id: "l-5", type: "有回信", time: daysFromNow(-3.4), summary: "收到採購部回覆已進入內部審核" }
+            ]
+          },
+          {
+            id: "t-105",
+            icon: "📄",
+            threadId: "th-105",
+            gmailUrl: "https://mail.google.com/mail/u/0/#inbox/th-105",
+            subject: "Re: 年度維護合約續約與規格調整討論",
+            clientName: "鴻海精密 (Foxconn)",
+            counterpart: "工程部 <eng@foxconn.com>",
+            category: "FollowUp/跨單位-產品",
+            stage: "需求確認／跨單位協調",
+            notifyMode: "no-reply",
+            status: "PENDING",
+            hasNewReply: false,
+            nextStep: "與產品部確認韌體支援清單並回覆續約細節",
+            blocker: "",
+            note: "屬中長期續約追蹤案件。",
+            snippet: "客戶詢問下一年度維護方案是否包含新版本韌體更新...",
+            lastActionAt: daysFromNow(-6.0),
+            followUpAt: daysFromNow(16),
+            clientLabel: "客戶/鴻海精密 (Foxconn)",
+            logs: [
+              { id: "l-6", type: "有回信", time: daysFromNow(-6.0), summary: "客戶提出新版本韌體支援需求" }
+            ]
+          },
+          {
+            id: "t-106",
+            icon: "💼",
+            threadId: "th-106",
+            gmailUrl: "https://mail.google.com/mail/u/0/#inbox/th-106",
+            subject: "2027 季度產能預留與框架協議評估",
+            clientName: "研華科技 (Advantech)",
+            counterpart: "供應鏈管理處 <scm@advantech.com>",
+            category: "FollowUp/跨單位-業務",
+            stage: "報價／議價中",
+            notifyMode: "no-reply",
+            status: "PENDING",
+            hasNewReply: false,
+            nextStep: "整理年度出貨量預測與季度排程建議",
+            blocker: "",
+            note: "追蹤週期較長（約 1 個月後跟進）。",
+            snippet: "邀請評估 2027 年第一季與第二季的產能預留條件...",
+            lastActionAt: daysFromNow(-8.5),
+            followUpAt: daysFromNow(40),
+            clientLabel: "客戶/研華科技 (Advantech)",
+            logs: [
+              { id: "l-7", type: "看到信", time: daysFromNow(-8.5), summary: "收到 2027 產能預留評估邀請信" }
+            ]
+          },
+          {
+            id: "t-done-1",
+            threadId: "th-done-1",
+            gmailUrl: "https://mail.google.com/mail/u/0/#inbox/th-done-1",
+            subject: "【已完成驗收】智慧產線監控模組交貨簽收",
+            clientName: "聯發科 (MediaTek)",
+            counterpart: "採購部 <procurement@mediatek.com>",
+            category: "FollowUp/跨單位-生產",
+            stage: "待回覆／待簽核",
+            notifyMode: "no-reply",
+            status: "DONE",
+            hasNewReply: false,
+            nextStep: "已簽收並完成歸檔",
+            blocker: "",
+            note: "已移除 FollowUp 標籤並歸類至客戶標籤。",
+            snippet: "簽收單已回傳，本階段追蹤結案。",
+            lastActionAt: daysFromNow(-5),
+            followUpAt: daysFromNow(2),
+            clientLabel: "客戶/聯發科 (MediaTek)",
+            logs: [
+              { id: "l-8", type: "有回信", time: daysFromNow(-5), summary: "收到客戶回傳簽收單，完成結案" }
+            ]
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentActivityTaskId = null;
+    let currentCompleteTaskId = null;
+    let currentDraftTaskId = null;
+    let editingTaskId = null;
+    let selectedLogType = "看到信";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...createInitialState(),
+          ...parsed,
+          settings: { ...createInitialState().settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return createInitialState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.classList.remove("show");
+      }, 2800);
+    }
+
+    function setTheme(themeName) {
+      state.theme = themeName;
+      document.body.setAttribute("data-theme", themeName);
+      document.getElementById("themeRoseBlueBtn").classList.toggle("active", themeName === "rose-blue");
+      document.getElementById("themeBerryPinkBtn").classList.toggle("active", themeName === "berry-pink");
+      saveState();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      document.getElementById("viewListBtn").classList.toggle("btn-soft", mode === "list");
+      const rowsBtn = document.getElementById("viewRowsBtn");
+      if (rowsBtn) rowsBtn.classList.toggle("btn-soft", mode === "rows");
+      document.getElementById("viewClientBtn").classList.toggle("btn-soft", mode === "client");
+      saveState();
+      renderAll();
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return "--";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "--";
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function toInputDateTime(iso) {
+      const d = iso ? new Date(iso) : new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function getRemainingDays(followUpAt) {
+      const diffMs = new Date(followUpAt).getTime() - Date.now();
+      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    }
+
+    function getDaysSinceLastAction(lastActionAt) {
+      const diffMs = Date.now() - new Date(lastActionAt).getTime();
+      return Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+    }
+
+    function getTimeBucket(task) {
+      const days = getRemainingDays(task.followUpAt);
+      if (days <= 3) return "3D";
+      if (days <= 7) return "1W";
+      if (days <= 31) return "1M";
+      return "OVER_1M";
+    }
+
+    function getDaysBadgeInfo(task) {
+      const days = getRemainingDays(task.followUpAt);
+      if (days < 0) return { text: `逾期 ${Math.abs(days)} 天待追蹤`, cls: "overdue" };
+      if (days === 0) return { text: "剩 0 天（今日待追蹤）", cls: "overdue" };
+      if (days <= 3) return { text: `剩 ${days} 天待追蹤`, cls: "" };
+      if (days <= 7) return { text: `剩 ${days} 天待追蹤`, cls: "week" };
+      return { text: `剩 ${days} 天待追蹤`, cls: "month" };
+    }
+
+    function getStatusLabel(task) {
+      if (task.status === "DONE") return "已完成";
+      if (task.hasNewReply) return "已有新動態";
+      if (task.status === "SNOOZED") return "已延後";
+      if (getRemainingDays(task.followUpAt) < 0) return "已逾期";
+      return "待追蹤";
+    }
+
+    function getFilteredTasks(ignoreStatusTab = false) {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const clientFilter = document.getElementById("clientFilterSelect").value;
+      const sortBy = document.getElementById("sortSelect").value;
+
+      return state.tasks
+        .filter((t) => {
+          if (!ignoreStatusTab) {
+            if (state.activeStatusTab === "ALL" && t.status === "DONE") return false;
+            if (state.activeStatusTab === "PENDING" && (t.status === "DONE" || t.hasNewReply)) return false;
+            if (state.activeStatusTab === "SNOOZED" && (t.status !== "SNOOZED" || t.hasNewReply)) return false;
+            if (state.activeStatusTab === "NEW_REPLY" && (!t.hasNewReply || t.status === "DONE")) return false;
+            if (state.activeStatusTab === "DONE" && t.status !== "DONE") return false;
+          }
+
+          if (t.status !== "DONE" && state.activeTimeBucket !== "ALL") {
+            if (getTimeBucket(t) !== state.activeTimeBucket) return false;
+          }
+
+          if (state.activeCategory !== "ALL" && t.category !== state.activeCategory) {
+            return false;
+          }
+
+          if (clientFilter !== "ALL" && t.clientName !== clientFilter) {
+            return false;
+          }
+
+          if (query) {
+            const haystack = [
+              t.subject, t.clientName, t.counterpart, t.category,
+              t.stage, t.nextStep, t.blocker, t.note, t.snippet
+            ].join(" ").toLowerCase();
+            if (!haystack.includes(query)) return false;
+          }
+
+          return true;
+        })
+        .sort((a, b) => {
+          if (sortBy === "lastActionDesc") return new Date(b.lastActionAt) - new Date(a.lastActionAt);
+          if (sortBy === "followUpAsc") return new Date(a.followUpAt) - new Date(b.followUpAt);
+          return new Date(a.lastActionAt) - new Date(b.lastActionAt);
+        });
+    }
+
+    function renderFilterControls() {
+      const activeTasks = state.tasks.filter((t) => t.status !== "DONE");
+      const statusCounts = {
+        ALL: activeTasks.length,
+        PENDING: activeTasks.filter((t) => !t.hasNewReply && t.status !== "SNOOZED").length,
+        SNOOZED: activeTasks.filter((t) => !t.hasNewReply && t.status === "SNOOZED").length,
+        NEW_REPLY: activeTasks.filter((t) => t.hasNewReply).length,
+        DONE: state.tasks.filter((t) => t.status === "DONE").length
+      };
+
+      const statusTabs = [
+        { key: "ALL", label: "全部進行中" },
+        { key: "PENDING", label: "待追蹤" },
+        { key: "SNOOZED", label: "已延後" },
+        { key: "NEW_REPLY", label: "已有新動態" },
+        { key: "DONE", label: "已完成封存" }
+      ];
+
+      document.getElementById("statusTabsContainer").innerHTML =
+        `<span class="filter-caption">狀態分頁：</span>` +
+        statusTabs.map((tab) => `
+          <button type="button" class="chip ${state.activeStatusTab === tab.key ? "active" : ""}" onclick="selectStatusTab('${tab.key}')">
+            ${tab.label} <span class="count-pill">${statusCounts[tab.key]}</span>
+          </button>
+        `).join("");
+
+      const bucketCounts = {
+        ALL: activeTasks.length,
+        "3D": activeTasks.filter((t) => getTimeBucket(t) === "3D").length,
+        "1W": activeTasks.filter((t) => getTimeBucket(t) === "1W").length,
+        "1M": activeTasks.filter((t) => getTimeBucket(t) === "1M").length,
+        OVER_1M: activeTasks.filter((t) => getTimeBucket(t) === "OVER_1M").length
+      };
+
+      const buckets = [
+        { key: "ALL", label: "全部時間" },
+        { key: "3D", label: "3天內" },
+        { key: "1W", label: "1星期內" },
+        { key: "1M", label: "1個月內" },
+        { key: "OVER_1M", label: "超過1個月" }
+      ];
+
+      document.getElementById("timeBucketContainer").innerHTML =
+        `<span class="filter-caption">待追蹤時間：</span>` +
+        buckets.map((b) => `
+          <button type="button" class="chip ${state.activeTimeBucket === b.key ? "active" : ""}" onclick="selectTimeBucket('${b.key}')">
+            ${b.label} <span class="count-pill">${bucketCounts[b.key]}</span>
+          </button>
+        `).join("");
+
+      const allCats = ["ALL", ...state.categories];
+      document.getElementById("categoryChipsContainer").innerHTML =
+        `<span class="filter-caption">工作分類（FollowUp 子標籤）：</span>` +
+        allCats.map((cat) => {
+          const count = cat === "ALL" ? activeTasks.length : activeTasks.filter((t) => t.category === cat).length;
+          return `
+            <button type="button" class="chip ${state.activeCategory === cat ? "active" : ""}" onclick="selectCategory('${escapeJs(cat)}')">
+              ${escapeHtml(cat === "ALL" ? "全部分類" : cat)} <span class="count-pill">${count}</span>
+            </button>
+          `;
+        }).join("");
+
+      const clientSelect = document.getElementById("clientFilterSelect");
+      const prevClient = clientSelect.value;
+      const uniqueClients = [...new Set(activeTasks.map((t) => t.clientName).filter(Boolean))];
+      clientSelect.innerHTML = `<option value="ALL">全部客戶／對象</option>` +
+        uniqueClients.map((c) => `<option value="${escapeHtml(c)}" ${prevClient === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
+    }
+
+    function selectStatusTab(key) { state.activeStatusTab = key; saveState(); renderAll(); }
+    function selectTimeBucket(key) { state.activeTimeBucket = key; saveState(); renderAll(); }
+    function selectCategory(cat) { state.activeCategory = cat; saveState(); renderAll(); }
+
+    function renderCards() {
+      const container = document.getElementById("mainContentArea");
+      const filtered = getFilteredTasks(false);
+
+      const headingMap = {
+        ALL: "進行中追蹤事項",
+        PENDING: "待追蹤事項",
+        SNOOZED: "已延後追蹤事項",
+        NEW_REPLY: "已有新動態信件",
+        DONE: "已完成封存事項"
+      };
+
+      const modeHeading = state.viewMode === "client"
+        ? "依客戶彙總視圖"
+        : state.viewMode === "rows"
+          ? `${headingMap[state.activeStatusTab] || "追蹤事項"}（條列式）`
+          : (headingMap[state.activeStatusTab] || "追蹤事項");
+      document.getElementById("sectionHeading").textContent = modeHeading;
+      document.getElementById("sectionCountBadge").textContent = `${filtered.length} 筆`;
+
+      if (state.viewMode === "client") {
+        container.className = "client-summary-grid";
+        renderClientSummary(container, filtered);
+        return;
+      }
+
+      if (state.viewMode === "rows") {
+        container.className = "task-list-rows";
+        renderTaskRows(container, filtered);
+        return;
+      }
+
+      container.className = "cards-grid";
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:15px; font-weight:700; margin:0 0 6px;">目前沒有符合條件的追蹤事項</p>
+            <p style="margin:0; font-size:13px;">你可以切換上方時間區間、工作分類子標籤，或點擊「重設示範」還原測試資料。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((task) => {
+        const badge = getDaysBadgeInfo(task);
+        const statusLabel = getStatusLabel(task);
+        const isOverdue = getRemainingDays(task.followUpAt) < 0 && task.status !== "DONE";
+        const daysSinceLast = getDaysSinceLastAction(task.lastActionAt);
+        const latestLog = (task.logs && task.logs[0]) ? task.logs[0] : null;
+
+        let statusClass = "tag-status-pending";
+        if (isOverdue || task.hasNewReply) statusClass = "tag-status-overdue";
+        else if (task.status === "SNOOZED") statusClass = "tag-status-snoozed";
+
+        return `
+          <article class="task-card ${isOverdue ? "overdue" : "due-soon"}">
+            <div>
+              <div class="card-top-row">
+                <div class="card-status-badges">
+                  <span class="task-icon-badge" title="追蹤事項圖示">${escapeHtml(task.icon || "📌")}</span>
+                  <span class="tag-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
+                  <span class="tag-pill">${task.notifyMode === "no-reply" ? "無回覆才提醒" : "到點強制提醒"}</span>
+                  <span class="tag-pill tag-stage">${escapeHtml(task.stage || "報價／議價中")}</span>
+                </div>
+                ${task.status !== "DONE"
+                  ? `<span class="days-badge ${badge.cls}">${escapeHtml(badge.text)}</span>`
+                  : `<span class="tag-pill" style="background:var(--accent-success-soft); color:var(--accent-success); border-color:var(--accent-success);">✓ 已歸檔</span>`
+                }
+              </div>
+
+              <div class="card-category-line" style="margin-top:10px;">
+                <div>
+                  <span class="filter-caption">工作分類：</span>
+                  <span class="category-badge">${escapeHtml(task.category)}</span>
+                </div>
+                ${renderClientLogoBadge(task.clientName)}
+              </div>
+
+              <div class="card-title-row" style="margin-top:8px;">
+                <h3 class="card-subject">${escapeHtml(task.subject)}</h3>
+                <a href="${escapeHtml(task.gmailUrl || "https://mail.google.com/")}" target="_blank" rel="noopener noreferrer" class="gmail-link-btn">
+                  Gmail 原信 ↗
+                </a>
+              </div>
+
+              <div class="counterpart-line" style="margin-top:4px;">
+                往來對象：${escapeHtml(task.counterpart || "--")}
+              </div>
+
+              ${task.snippet ? `<p class="snippet-text" style="margin-top:6px;">${escapeHtml(task.snippet)}</p>` : ""}
+
+              <div class="next-step-box" style="margin-top:10px;">
+                <span class="next-step-label">➤ 下一步行動：</span>
+                <span>${escapeHtml(task.nextStep || "請確認後續追蹤動作")}</span>
+              </div>
+
+              ${task.blocker ? `<div class="blocker-line" style="margin-top:8px;">⚠ 卡關原因：${escapeHtml(task.blocker)}</div>` : ""}
+              ${task.note ? `<div class="note-line" style="margin-top:8px;">追蹤備註：${escapeHtml(task.note)}</div>` : ""}
+            </div>
+
+            <div>
+              <div class="time-grid">
+                <div>
+                  上次執行／往來：<strong>${formatDateTime(task.lastActionAt)}</strong>
+                  <span>（距今 ${daysSinceLast} 天）</span>
+                </div>
+                <div>
+                  預計追蹤：<strong>${formatDateTime(task.followUpAt)}</strong>
+                </div>
+              </div>
+
+              <div class="latest-activity-row" style="margin-top:6px;">
+                <span>${latestLog ? `最新動態：【${escapeHtml(latestLog.type)}】${escapeHtml(latestLog.summary)}` : "尚無互動紀錄"}</span>
+                <span>${latestLog ? formatDateTime(latestLog.time).slice(5) : ""}</span>
+              </div>
+
+              <div class="card-footer-actions">
+                ${task.status !== "DONE" ? `
+                  <button type="button" class="btn btn-sm btn-success" onclick="openCompleteModal('${task.id}')">✓ 已處理／完成</button>
+                  <button type="button" class="btn btn-sm" onclick="snoozeTask('${task.id}', 3)">+3天</button>
+                  <button type="button" class="btn btn-sm" onclick="snoozeTask('${task.id}', 7)">+1星期</button>
+                  <button type="button" class="btn btn-sm" onclick="snoozeTask('${task.id}', 30)">+1個月</button>
+                  <button type="button" class="btn btn-sm" onclick="openEditTaskModal('${task.id}')">編輯</button>
+                ` : `
+                  <button type="button" class="btn btn-sm btn-soft" onclick="reopenTask('${task.id}')">↺ 重新開啟追蹤</button>
+                `}
+                <button type="button" class="btn btn-sm btn-soft" onclick="openDraftModal('${task.id}')">✍ 草擬催信／回覆</button>
+                <button type="button" class="btn btn-sm" onclick="openActivityModal('${task.id}')">紀錄動態／原信 (${(task.logs || []).length})</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderTaskRows(container, tasks) {
+      if (!tasks.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="font-size:15px; font-weight:700; margin:0 0 6px;">目前沒有符合條件的追蹤事項</p>
+            <p style="margin:0; font-size:13px;">你可以切換上方時間區間、工作分類子標籤，或點擊「重設示範」還原測試資料。</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = tasks.map((task) => {
+        const badge = getDaysBadgeInfo(task);
+        const statusLabel = getStatusLabel(task);
+        const isOverdue = getRemainingDays(task.followUpAt) < 0 && task.status !== "DONE";
+        const daysSinceLast = getDaysSinceLastAction(task.lastActionAt);
+
+        let statusClass = "tag-status-pending";
+        if (isOverdue || task.hasNewReply) statusClass = "tag-status-overdue";
+        else if (task.status === "SNOOZED") statusClass = "tag-status-snoozed";
+
+        return `
+          <div class="task-row-card ${isOverdue ? "overdue" : "due-soon"}">
+            <div class="task-row-main">
+              <div class="task-row-top">
+                <span class="task-icon-badge" title="追蹤事項圖示">${escapeHtml(task.icon || "📌")}</span>
+                <span class="tag-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
+                <span class="tag-pill tag-stage">${escapeHtml(task.stage || "報價／議價中")}</span>
+                <span class="category-badge">${escapeHtml(task.category)}</span>
+                ${renderClientLogoBadge(task.clientName)}
+              </div>
+
+              <div class="task-row-title-line">
+                <h3 class="task-row-subject">${escapeHtml(task.subject)}</h3>
+                <a href="${escapeHtml(task.gmailUrl || "https://mail.google.com/")}" target="_blank" rel="noopener noreferrer" class="gmail-link-btn">
+                  Gmail 原信 ↗
+                </a>
+              </div>
+
+              <div class="task-row-submeta">
+                <span><strong>下一步：</strong>${escapeHtml(task.nextStep || "--")}</span>
+                <span>對象：${escapeHtml(task.counterpart || "--")}</span>
+                ${task.blocker ? `<span style="color:var(--accent-danger); font-weight:600;">⚠ 卡關：${escapeHtml(task.blocker)}</span>` : ""}
+              </div>
+            </div>
+
+            <div class="task-row-right">
+              <div class="task-row-times">
+                <div>上次往來：<strong>${formatDateTime(task.lastActionAt)}</strong>（${daysSinceLast}天前）</div>
+                <div>預計追蹤：<strong>${formatDateTime(task.followUpAt)}</strong></div>
+              </div>
+
+              ${task.status !== "DONE"
+                ? `<span class="days-badge ${badge.cls}">${escapeHtml(badge.text)}</span>`
+                : `<span class="tag-pill" style="background:var(--accent-success-soft); color:var(--accent-success); border-color:var(--accent-success);">✓ 已歸檔</span>`
+              }
+
+              <div class="action-group">
+                ${task.status !== "DONE" ? `
+                  <button type="button" class="btn btn-sm btn-success" onclick="openCompleteModal('${task.id}')">✓ 完成</button>
+                  <button type="button" class="btn btn-sm" onclick="snoozeTask('${task.id}', 3)">+3天</button>
+                  <button type="button" class="btn btn-sm" onclick="snoozeTask('${task.id}', 7)">+1週</button>
+                  <button type="button" class="btn btn-sm" onclick="openEditTaskModal('${task.id}')">編輯</button>
+                ` : `
+                  <button type="button" class="btn btn-sm btn-soft" onclick="reopenTask('${task.id}')">↺ 重啟</button>
+                `}
+                <button type="button" class="btn btn-sm btn-soft" onclick="openDraftModal('${task.id}')">✍ 催信</button>
+                <button type="button" class="btn btn-sm" onclick="openActivityModal('${task.id}')">動態 (${(task.logs || []).length})</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderClientSummary(container, tasks) {
+      if (!tasks.length) {
+        container.innerHTML = `<div class="empty-state">目前沒有可彙總的客戶追蹤事項。</div>`;
+        return;
+      }
+
+      const grouped = {};
+      tasks.forEach((t) => {
+        const key = t.clientName || "未指定客戶";
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(t);
+      });
+
+      container.innerHTML = Object.entries(grouped).map(([clientName, items]) => {
+        const urgentCount = items.filter((i) => getRemainingDays(i.followUpAt) <= 3).length;
+        return `
+          <div class="client-group-card">
+            <div class="client-group-header">
+              <div>
+                <h3 class="client-group-title">${escapeHtml(clientName)}</h3>
+                <div class="brand-meta">共 ${items.length} 筆追蹤｜3天內急迫 ${urgentCount} 筆</div>
+              </div>
+              <span class="category-badge">${escapeHtml(items[0].clientLabel || `客戶/${clientName}`)}</span>
+            </div>
+            <div>
+              ${items.map((item) => {
+                const b = getDaysBadgeInfo(item);
+                return `
+                  <div class="client-task-item">
+                    <div>
+                      <div style="font-weight:700; font-size:13.5px;">${escapeHtml(item.subject)}</div>
+                      <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                        ${escapeHtml(item.category)}｜下一步：${escapeHtml(item.nextStep || "--")}
+                      </div>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+                      <span class="days-badge ${b.cls}">${escapeHtml(b.text)}</span>
+                      <button type="button" class="btn btn-sm" onclick="openActivityModal('${item.id}')">動態</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function snoozeTask(taskId, days) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      const baseTime = Math.max(Date.now(), new Date(task.followUpAt).getTime());
+      task.followUpAt = new Date(baseTime + days * 24 * 3600 * 1000).toISOString();
+      task.status = "SNOOZED";
+      task.hasNewReply = false;
+      task.logs.unshift({
+        id: "l-" + Date.now(),
+        type: "排程延後",
+        time: new Date().toISOString(),
+        summary: `延後 ${days} 天追蹤，新排程為 ${formatDateTime(task.followUpAt)}`
+      });
+      saveState();
+      renderAll();
+      showToast(`已延後 ${days} 天：${task.subject}`);
+    }
+
+    function openCompleteModal(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      currentCompleteTaskId = taskId;
+      document.getElementById("completeModalSub").textContent = `事項：${task.subject}（${task.clientName}）`;
+
+      const select = document.getElementById("completeClientLabelSelect");
+      const allLabels = [...new Set([...state.clientLabels, `客戶/${task.clientName}`])];
+      select.innerHTML = allLabels
+        .map((lbl) => `<option value="${escapeHtml(lbl)}" ${task.clientLabel === lbl ? "selected" : ""}>${escapeHtml(lbl)}</option>`)
+        .join("");
+
+      document.getElementById("completeCustomClientInput").value = "";
+      document.getElementById("createFollowUpAfterDoneCheckbox").checked = false;
+      document.getElementById("nextFollowUpBox").style.display = "none";
+      document.getElementById("nextFollowUpStepInput").value = "";
+      openModal("completeModal");
+    }
+
+    function toggleNextFollowUpFields() {
+      const checked = document.getElementById("createFollowUpAfterDoneCheckbox").checked;
+      document.getElementById("nextFollowUpBox").style.display = checked ? "block" : "none";
+    }
+
+    function confirmCompleteTask() {
+      const task = state.tasks.find((t) => t.id === currentCompleteTaskId);
+      if (!task) return;
+
+      let chosenLabel = document.getElementById("completeClientLabelSelect").value;
+      const customRaw = document.getElementById("completeCustomClientInput").value.trim();
+      if (customRaw) {
+        chosenLabel = customRaw.startsWith("客戶/") ? customRaw : `客戶/${customRaw}`;
+        if (!state.clientLabels.includes(chosenLabel)) {
+          state.clientLabels.unshift(chosenLabel);
+        }
+      }
+
+      task.status = "DONE";
+      task.clientLabel = chosenLabel;
+      task.lastActionAt = new Date().toISOString();
+      task.logs.unshift({
+        id: "l-" + Date.now(),
+        type: "已完成結案",
+        time: new Date().toISOString(),
+        summary: `移出主頁、移除 FollowUp 標籤並歸類至「${chosenLabel}」`
+      });
+
+      const createNext = document.getElementById("createFollowUpAfterDoneCheckbox").checked;
+      if (createNext) {
+        const preset = document.getElementById("nextFollowUpPreset").value;
+        const daysMap = { "3d": 3, "1w": 7, "1m": 30 };
+        const nextDays = daysMap[preset] || 3;
+        const nextStepText = document.getElementById("nextFollowUpStepInput").value.trim() || `後續追蹤：${task.nextStep || task.subject}`;
+
+        state.tasks.unshift({
+          id: "t-" + Date.now(),
+          threadId: task.threadId,
+          gmailUrl: task.gmailUrl,
+          subject: `[後續追蹤] ${task.subject}`,
+          clientName: task.clientName,
+          counterpart: task.counterpart,
+          category: task.category,
+          stage: task.stage,
+          notifyMode: task.notifyMode,
+          status: "PENDING",
+          hasNewReply: false,
+          nextStep: nextStepText,
+          blocker: "",
+          note: `承接自已完成項目（${chosenLabel}）`,
+          snippet: task.snippet,
+          lastActionAt: new Date().toISOString(),
+          followUpAt: daysFromNow(nextDays),
+          clientLabel: chosenLabel,
+          logs: [{
+            id: "l-next-" + Date.now(),
+            type: "建立後續追蹤",
+            time: new Date().toISOString(),
+            summary: `於完成前案後建立，預計 ${nextDays} 天後追蹤`
+          }]
+        });
+      }
+
+      saveState();
+      closeModal("completeModal");
+      renderAll();
+      showToast(`已完成並歸類至「${chosenLabel}」，已從主頁隱藏`);
+    }
+
+    function reopenTask(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      task.status = "PENDING";
+      task.followUpAt = daysFromNow(3);
+      task.lastActionAt = new Date().toISOString();
+      task.logs.unshift({
+        id: "l-" + Date.now(),
+        type: "重新開啟",
+        time: new Date().toISOString(),
+        summary: "重新開啟追蹤並設定 3 天後提醒"
+      });
+      saveState();
+      renderAll();
+      showToast("已重新開啟追蹤項目");
+    }
+
+    function openActivityModal(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      currentActivityTaskId = taskId;
+
+      document.getElementById("activityModalTitle").textContent = `互動紀錄與信件動態 — ${task.subject}`;
+      document.getElementById("activityModalMeta").textContent =
+        `客戶：${task.clientName || "--"}｜往來對象：${task.counterpart || "--"}｜分類：${task.category}`;
+
+      document.getElementById("newReplyBanner").style.display = task.hasNewReply ? "block" : "none";
+      document.getElementById("logActionTimeInput").value = toInputDateTime(new Date().toISOString());
+
+      const stageSelect = document.getElementById("logStageSelect");
+      stageSelect.innerHTML = CRM_STAGES
+        .map((st) => `<option value="${escapeHtml(st)}" ${task.stage === st ? "selected" : ""}>${escapeHtml(st)}</option>`)
+        .join("");
+
+      document.getElementById("logSummaryInput").value = "";
+      document.getElementById("logNextStepInput").value = task.nextStep || "";
+      document.getElementById("activityGmailLink").href = task.gmailUrl || "https://mail.google.com/";
+
+      selectLogType("看到信");
+      renderActivityTimeline(task);
+      openModal("activityModal");
+    }
+
+    function selectLogType(type) {
+      selectedLogType = type;
+      document.querySelectorAll("#quickLogTypeButtons button").forEach((btn) => {
+        btn.classList.toggle("btn-soft", btn.getAttribute("data-logtype") === type);
+      });
+    }
+
+    function renderActivityTimeline(task) {
+      const listEl = document.getElementById("activityTimelineList");
+      const logs = task.logs || [];
+      if (!logs.length) {
+        listEl.innerHTML = `<div class="timeline-item">尚無互動紀錄。</div>`;
+        return;
+      }
+      listEl.innerHTML = logs.map((l) => `
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <strong>【${escapeHtml(l.type)}】</strong>
+            <span>${formatDateTime(l.time)}</span>
+          </div>
+          <div>${escapeHtml(l.summary)}</div>
+        </div>
+      `).join("");
+    }
+
+    function submitActivityLog() {
+      const task = state.tasks.find((t) => t.id === currentActivityTaskId);
+      if (!task) return;
+
+      const summary = document.getElementById("logSummaryInput").value.trim();
+      const actionTimeRaw = document.getElementById("logActionTimeInput").value;
+      const newStage = document.getElementById("logStageSelect").value;
+      const newNextStep = document.getElementById("logNextStepInput").value.trim();
+
+      if (!summary) {
+        showToast("請先填寫工作狀況或 Email 互動摘要");
+        return;
+      }
+
+      const actionIso = actionTimeRaw ? new Date(actionTimeRaw).toISOString() : new Date().toISOString();
+      task.lastActionAt = actionIso;
+      task.stage = newStage;
+      if (newNextStep) task.nextStep = newNextStep;
+      if (selectedLogType === "有回信") task.hasNewReply = true;
+
+      task.logs.unshift({
+        id: "l-" + Date.now(),
+        type: selectedLogType,
+        time: actionIso,
+        summary
+      });
+
+      saveState();
+      renderActivityTimeline(task);
+      renderAll();
+      document.getElementById("logSummaryInput").value = "";
+      showToast(`已記錄「${selectedLogType}」並更新上次執行時間`);
+    }
+
+    function simulateIncomingReply() {
+      const task = state.tasks.find((t) => t.id === currentActivityTaskId);
+      if (!task) return;
+      task.hasNewReply = true;
+      task.lastActionAt = new Date().toISOString();
+      task.logs.unshift({
+        id: "l-" + Date.now(),
+        type: "有回信",
+        time: new Date().toISOString(),
+        summary: "偵測到信件串有最新回覆，系統已標記「已有新動態」防誤催"
+      });
+      saveState();
+      document.getElementById("newReplyBanner").style.display = "block";
+      renderActivityTimeline(task);
+      renderAll();
+      showToast("已標記「已有新動態」");
+    }
+
+    function openDraftModal(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      currentDraftTaskId = taskId;
+      document.getElementById("draftModalSub").textContent = `對象：${task.counterpart}｜主旨：${task.subject}`;
+      document.getElementById("draftGmailComposeLink").href = task.gmailUrl || "https://mail.google.com/";
+      generateDraftText("polite");
+      openModal("draftModal");
+    }
+
+    function generateDraftText(tone) {
+      const task = state.tasks.find((t) => t.id === currentDraftTaskId);
+      if (!task) return;
+      const client = task.clientName || "您好";
+      const step = task.nextStep || "確認後續進度";
+
+      let text = "";
+      if (tone === "urgent") {
+        text = `${client} 您好：
+
+關於「${task.subject}」案，目前追蹤時程已近，想向您確認最新進度與「${step}」。
+若有任何需要我們配合或補充的資訊，請隨時回覆告知，我們將立即安排處理。
+
+謝謝您的協助！`;
+      } else if (tone === "crossDept") {
+        text = `各位夥伴 您好：
+
+針對「${task.subject}」（${client}），目前階段為「${task.stage}」，下一步需「${step}」。
+${task.blocker ? `目前卡關說明：${task.blocker}
+` : ""}請協助確認最新進度與可行時間，以便對外回覆。
+
+感謝協助！`;
+      } else {
+        text = `${client} 您好：
+
+想順道跟進「${task.subject}」的最新狀況，目前我們正推進「${step}」。
+不知您這邊目前是否有最新進展或需要調整的地方？歡迎隨時回信與我們聯繫。
+
+祝 順心！`;
+      }
+      document.getElementById("draftTextarea").value = text;
+    }
+
+    function copyDraftAndLog() {
+      const task = state.tasks.find((t) => t.id === currentDraftTaskId);
+      if (!task) return;
+      const draft = document.getElementById("draftTextarea").value;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(draft).catch(() => {});
+      }
+
+      const nowIso = new Date().toISOString();
+      task.lastActionAt = nowIso;
+      task.logs.unshift({
+        id: "l-" + Date.now(),
+        type: "已寄出信",
+        time: nowIso,
+        summary: "已複製催信／回覆草稿並更新執行時間"
+      });
+
+      const followAfter = document.getElementById("draftFollowUpAfterSend").value;
+      const mapDays = { "3d": 3, "1w": 7, "1m": 30 };
+      if (mapDays[followAfter]) {
+        task.followUpAt = daysFromNow(mapDays[followAfter]);
+        task.status = "PENDING";
+      }
+
+      saveState();
+      closeModal("draftModal");
+      renderAll();
+      showToast("已複製草稿並更新執行時間");
+    }
+
+
+    function toggleComposer(which) {
+      if (which === "sticky") {
+        const box = document.getElementById("stickyComposerBox");
+        box.classList.toggle("open");
+        if (box.classList.contains("open")) {
+          document.getElementById("stickyInput").focus();
+        }
+      } else if (which === "todo") {
+        const box = document.getElementById("todoComposerBox");
+        box.classList.toggle("open");
+        if (box.classList.contains("open")) {
+          document.getElementById("todoInput").focus();
+        }
+      }
+    }
+
+    function setMainTab(tabName) {
+      state.mainTab = tabName;
+      const isAnalytics = tabName === "analytics";
+      document.getElementById("mainTabBoardBtn").classList.toggle("active", !isAnalytics);
+      document.getElementById("mainTabAnalyticsBtn").classList.toggle("active", isAnalytics);
+      document.getElementById("boardWorkspaceContainer").style.display = isAnalytics ? "none" : "block";
+      document.getElementById("analyticsWorkspaceContainer").style.display = isAnalytics ? "flex" : "none";
+      saveState();
+      if (isAnalytics) {
+        renderAnalyticsTab();
+      }
+    }
+
+    function selectFunnelStage(stageName) {
+      state.selectedFunnelStage = stageName;
+      saveState();
+      renderAnalyticsTab();
+    }
+
+    function jumpToBoardWithStage(stageName) {
+      setMainTab("board");
+      if (stageName) {
+        document.getElementById("searchInput").value = stageName;
+        renderAll();
+        showToast(`已跳回看板並篩選階段：${stageName}`);
+      }
+    }
+
+    function renderAnalyticsTab() {
+      const activeTasks = state.tasks.filter((t) => t.status !== "DONE");
+      const urgent3d = activeTasks.filter((t) => getTimeBucket(t) === "3D").length;
+      const blockedTasks = activeTasks.filter((t) => Boolean((t.blocker || "").trim()) || getRemainingDays(t.followUpAt) < 0);
+      const doneTasks = state.tasks.filter((t) => t.status === "DONE");
+
+      document.getElementById("analyticsKpiGrid").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">目前進行中工作量</div>
+          <div class="kpi-value">${activeTasks.length} 筆</div>
+          <div class="kpi-sub">含待追蹤、已延後與新動態</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">3天內急迫待追</div>
+          <div class="kpi-value">${urgent3d} 筆</div>
+          <div class="kpi-sub">建議優先排入今日或明日執行</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">已卡關／待推進</div>
+          <div class="kpi-value">${blockedTasks.length} 筆</div>
+          <div class="kpi-sub">含標註卡關原因或已逾期項目</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">已完成結案歸檔</div>
+          <div class="kpi-value">${doneTasks.length} 筆</div>
+          <div class="kpi-sub">已移出主頁並歸類客戶標籤</div>
+        </div>
+      `;
+
+      const catSummaryHtml = state.categories
+        .map((c) => {
+          const cnt = activeTasks.filter((t) => t.category === c).length;
+          return `<span class="category-badge">${escapeHtml(c)}（${cnt}）</span>`;
+        })
+        .join(" ");
+
+      const blockersHtml = blockedTasks.length
+        ? blockedTasks
+            .map(
+              (bt) => `
+              <div class="drilldown-item" style="border-left:4px solid var(--accent-danger);">
+                <div>
+                  <div style="font-weight:700; font-size:13.5px;">${escapeHtml(bt.icon || "📌")} ${escapeHtml(bt.subject)}</div>
+                  <div style="font-size:12px; color:var(--accent-danger); font-weight:600; margin-top:2px;">
+                    ⚠ ${escapeHtml(bt.blocker || "已超過預計追蹤時間，待推進")}
+                  </div>
+                  <div style="font-size:12px; color:var(--text-secondary);">
+                    客戶：${escapeHtml(bt.clientName)}｜階段：${escapeHtml(bt.stage)}
+                  </div>
+                </div>
+                <div class="action-group">
+                  <button type="button" class="btn btn-sm btn-soft" onclick="openDraftModal('${bt.id}')">✍ 催信</button>
+                  <button type="button" class="btn btn-sm" onclick="openActivityModal('${bt.id}')">動態</button>
+                </div>
+              </div>
+            `
+            )
+            .join("")
+        : `<div class="note-line">目前沒有標註卡關或逾期的項目，流程順暢。</div>`;
+
+      document.getElementById("analyticsBlockersAndLoad").innerHTML = `
+        <div style="margin-bottom:14px;">
+          <div class="filter-caption" style="margin-bottom:6px;">各 FollowUp 子標籤工作量：</div>
+          <div class="action-group">${catSummaryHtml}</div>
+        </div>
+        <div>
+          <div class="filter-caption" style="margin-bottom:8px;">卡關與逾期警示清單（${blockedTasks.length} 筆）：</div>
+          <div class="drilldown-list">${blockersHtml}</div>
+        </div>
+      `;
+
+      const selectedStage = state.selectedFunnelStage && CRM_STAGES.includes(state.selectedFunnelStage)
+        ? state.selectedFunnelStage
+        : CRM_STAGES[0];
+      state.selectedFunnelStage = selectedStage;
+      document.getElementById("selectedFunnelStageBadge").textContent = `已選：${selectedStage}`;
+
+      const totalActive = Math.max(1, activeTasks.length);
+      document.getElementById("funnelStagesContainer").innerHTML = CRM_STAGES
+        .map((st, idx) => {
+          const stageItems = activeTasks.filter((t) => (t.stage || CRM_STAGES[0]) === st);
+          const stageBlocked = stageItems.filter((t) => Boolean((t.blocker || "").trim())).length;
+          const pct = Math.round((stageItems.length / totalActive) * 100);
+          const isSel = st === selectedStage;
+          return `
+            <button
+              type="button"
+              class="funnel-step-btn ${isSel ? "selected" : ""}"
+              onclick="selectFunnelStage('${escapeJs(st)}')"
+            >
+              <div>
+                <div style="font-weight:700; font-size:13.5px;">關卡 ${idx + 1}：${escapeHtml(st)}</div>
+                <div class="brand-meta" style="margin-top:2px;">
+                  占比 ${pct}% ${stageBlocked ? `｜⚠ 卡關 ${stageBlocked} 筆` : "｜流程順暢"}
+                </div>
+              </div>
+              <span class="total-badge">${stageItems.length} 筆 ▸</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      const stageMatches = activeTasks.filter((t) => (t.stage || CRM_STAGES[0]) === selectedStage);
+      document.getElementById("funnelDrilldownList").innerHTML = stageMatches.length
+        ? stageMatches
+            .map((m) => {
+              const b = getDaysBadgeInfo(m);
+              return `
+                <div class="drilldown-item">
+                  <div>
+                    <div style="font-weight:700; font-size:13.5px;">${escapeHtml(m.icon || "📌")} ${escapeHtml(m.subject)}</div>
+                    <div style="font-size:12px; color:var(--text-secondary);">
+                      ${escapeHtml(m.clientName)}｜下一步：${escapeHtml(m.nextStep || "--")}
+                    </div>
+                  </div>
+                  <div class="action-group">
+                    <span class="days-badge ${b.cls}">${escapeHtml(b.text)}</span>
+                    <button type="button" class="btn btn-sm btn-soft" onclick="jumpToBoardWithStage('${escapeJs(selectedStage)}')">前往看板 ↗</button>
+                    <button type="button" class="btn btn-sm" onclick="openActivityModal('${m.id}')">動態</button>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")
+        : `<div class="note-line">此關卡目前沒有進行中的追蹤項目，可點選其他漏斗關卡或回看板新增。</div>`;
+    }
+
+    function getClientLogoSrc(clientName) {
+      if (!state.clientProfiles) state.clientProfiles = {};
+      const prof = state.clientProfiles[clientName];
+      return (prof && prof.logoUrl) ? prof.logoUrl : "";
+    }
+
+    function renderClientLogoBadge(clientName) {
+      const name = clientName || "未指定客戶";
+      const logoSrc = getClientLogoSrc(name);
+      const initial = escapeHtml(name.replace(/^客戶\//, "").trim().charAt(0) || "客");
+      if (logoSrc) {
+        return `
+          <span class="client-logo-chip">
+            <img src="${escapeHtml(logoSrc)}" alt="${escapeHtml(name)} Logo" class="client-logo-img" />
+            <span>${escapeHtml(name)}</span>
+          </span>
+        `;
+      }
+      return `
+        <span class="client-logo-chip">
+          <span class="client-logo-mono">${initial}</span>
+          <span>${escapeHtml(name)}</span>
+        </span>
+      `;
+    }
+
+    function populateModalClientSelect(selectedClientName) {
+      if (!state.clientProfiles) state.clientProfiles = {};
+      const names = new Set([
+        ...Object.keys(state.clientProfiles),
+        ...state.tasks.map((t) => t.clientName).filter(Boolean)
+      ]);
+      const sel = document.getElementById("taskClientSelectModal");
+      if (!sel) return;
+      sel.innerHTML = `<option value="">-- 選擇既有客戶或直接輸入新客戶 --</option>` +
+        [...names].map((n) => `<option value="${escapeHtml(n)}" ${n === selectedClientName ? "selected" : ""}>${escapeHtml(n)}</option>`).join("");
+    }
+
+    function onModalClientSelectChange() {
+      const sel = document.getElementById("taskClientSelectModal");
+      const chosen = sel.value;
+      if (chosen) {
+        document.getElementById("taskClientInput").value = chosen;
+        document.getElementById("taskClientLogoUrlInput").value = getClientLogoSrc(chosen);
+      }
+      updateLogoPreviewFromForm();
+    }
+
+    function handleClientLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById("taskClientLogoUrlInput").value = e.target.result || "";
+        updateLogoPreviewFromForm();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateLogoPreviewFromForm() {
+      const name = (document.getElementById("taskClientInput").value || "客戶").trim();
+      const logoUrl = (document.getElementById("taskClientLogoUrlInput").value || "").trim();
+      const imgEl = document.getElementById("previewLogoImg");
+      const monoEl = document.getElementById("previewLogoMono");
+      const textEl = document.getElementById("previewLogoText");
+
+      monoEl.textContent = name.replace(/^客戶\//, "").charAt(0) || "客";
+      if (logoUrl) {
+        imgEl.src = logoUrl;
+        imgEl.style.display = "inline-block";
+        monoEl.style.display = "none";
+        textEl.textContent = `已載入「${name}」Logo 預覽`;
+      } else {
+        imgEl.style.display = "none";
+        monoEl.style.display = "inline-flex";
+        textEl.textContent = `尚未上傳「${name}」Logo，將以字首徽章顯示`;
+      }
+    }
+
+    function openPickEmailModal() {
+      editingTaskId = null;
+      document.getElementById("pickModalTitle").textContent = "從 Gmail 挑選信件建立追蹤";
+      populateCategoryAndStageSelects(state.categories[0] || "FollowUp/跨單位-業務", CRM_STAGES[0]);
+      populateModalClientSelect("");
+      document.getElementById("taskIconSelect").value = "📌";
+      document.getElementById("taskClientLogoFileInput").value = "";
+      document.getElementById("taskClientLogoUrlInput").value = "";
+      document.getElementById("gmailSampleSelect").value = "";
+      document.getElementById("taskSubjectInput").value = "";
+      document.getElementById("taskClientInput").value = "";
+      document.getElementById("taskCounterpartInput").value = "";
+      document.getElementById("taskNotifyModeSelect").value = "no-reply";
+      document.getElementById("taskFollowUpAtInput").value = toInputDateTime(daysFromNow(3));
+      document.getElementById("taskNextStepInput").value = "";
+      document.getElementById("taskBlockerInput").value = "";
+      document.getElementById("taskNoteInput").value = "";
+      updateLogoPreviewFromForm();
+      openModal("pickEmailModal");
+    }
+
+    function openEditTaskModal(taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      editingTaskId = taskId;
+      document.getElementById("pickModalTitle").textContent = "編輯追蹤項目與排程";
+      populateCategoryAndStageSelects(task.category, task.stage);
+      populateModalClientSelect(task.clientName || "");
+      document.getElementById("taskIconSelect").value = task.icon || "📌";
+      document.getElementById("taskClientLogoFileInput").value = "";
+      document.getElementById("taskClientLogoUrlInput").value = getClientLogoSrc(task.clientName || "");
+      document.getElementById("gmailSampleSelect").value = "";
+      document.getElementById("taskSubjectInput").value = task.subject || "";
+      document.getElementById("taskClientInput").value = task.clientName || "";
+      document.getElementById("taskCounterpartInput").value = task.counterpart || "";
+      document.getElementById("taskNotifyModeSelect").value = task.notifyMode || "no-reply";
+      document.getElementById("taskFollowUpAtInput").value = toInputDateTime(task.followUpAt);
+      document.getElementById("taskNextStepInput").value = task.nextStep || "";
+      document.getElementById("taskBlockerInput").value = task.blocker || "";
+      document.getElementById("taskNoteInput").value = task.note || "";
+      updateLogoPreviewFromForm();
+      openModal("pickEmailModal");
+    }
+
+    function populateCategoryAndStageSelects(selectedCat, selectedStage) {
+      document.getElementById("taskCategorySelect").innerHTML = state.categories
+        .map((c) => `<option value="${escapeHtml(c)}" ${c === selectedCat ? "selected" : ""}>${escapeHtml(c)}</option>`)
+        .join("");
+
+      document.getElementById("taskStageSelect").innerHTML = CRM_STAGES
+        .map((s) => `<option value="${escapeHtml(s)}" ${s === selectedStage ? "selected" : ""}>${escapeHtml(s)}</option>`)
+        .join("");
+    }
+
+    function applySampleEmail() {
+      const val = document.getElementById("gmailSampleSelect").value;
+      if (val === "sample1") {
+        document.getElementById("taskSubjectInput").value = "Re: Q4 設備報價單與交期確認";
+        document.getElementById("taskClientInput").value = "台灣積體電路 (TSMC)";
+        document.getElementById("taskCounterpartInput").value = "採購部 <procurement@tsmc.com>";
+        document.getElementById("taskCategorySelect").value = "FollowUp/報價";
+        document.getElementById("taskStageSelect").value = "報價／議價中";
+        document.getElementById("taskNextStepInput").value = "確認折扣條件後回覆最終報價單";
+      } else if (val === "sample2") {
+        document.getElementById("taskSubjectInput").value = "2026 台北自動化展洽談跟進";
+        document.getElementById("taskClientInput").value = "研華科技 (Advantech)";
+        document.getElementById("taskCounterpartInput").value = "陳處長 <contact@advantech.com>";
+        document.getElementById("taskCategorySelect").value = "FollowUp/展後追蹤";
+        document.getElementById("taskStageSelect").value = "初次聯繫／展後接觸";
+        document.getElementById("taskNextStepInput").value = "安排展後線上技術交流會議";
+      } else if (val === "sample3") {
+        document.getElementById("taskSubjectInput").value = "急件：試產樣品交期確認";
+        document.getElementById("taskClientInput").value = "鴻海精密 (Foxconn)";
+        document.getElementById("taskCounterpartInput").value = "生產部 <prod@foxconn.com>";
+        document.getElementById("taskCategorySelect").value = "FollowUp/跨單位-生產";
+        document.getElementById("taskStageSelect").value = "需求確認／跨單位協調";
+        document.getElementById("taskNextStepInput").value = "核對樣品出貨日並同步客戶";
+      }
+    }
+
+    function setQuickFollowUp(mode) {
+      let targetIso = daysFromNow(3);
+      if (mode === "1w") targetIso = daysFromNow(7);
+      else if (mode === "1m") targetIso = daysFromNow(30);
+      else if (mode === "1min") targetIso = new Date(Date.now() + 60 * 1000).toISOString();
+      document.getElementById("taskFollowUpAtInput").value = toInputDateTime(targetIso);
+    }
+
+    function saveTaskFromModal() {
+      const subject = document.getElementById("taskSubjectInput").value.trim();
+      const icon = document.getElementById("taskIconSelect").value || "📌";
+      const clientName = document.getElementById("taskClientInput").value.trim() || "未指定客戶";
+      const logoUrl = (document.getElementById("taskClientLogoUrlInput").value || "").trim();
+      if (!state.clientProfiles) state.clientProfiles = {};
+      state.clientProfiles[clientName] = {
+        name: clientName,
+        label: `客戶/${clientName}`,
+        logoUrl: logoUrl || getClientLogoSrc(clientName)
+      };
+      const counterpart = document.getElementById("taskCounterpartInput").value.trim();
+      const category = document.getElementById("taskCategorySelect").value;
+      const stage = document.getElementById("taskStageSelect").value;
+      const notifyMode = document.getElementById("taskNotifyModeSelect").value;
+      const followUpRaw = document.getElementById("taskFollowUpAtInput").value;
+      const nextStep = document.getElementById("taskNextStepInput").value.trim() || "執行後續追蹤確認";
+      const blocker = document.getElementById("taskBlockerInput").value.trim();
+      const note = document.getElementById("taskNoteInput").value.trim();
+
+      if (!subject) {
+        showToast("請填寫信件主旨");
+        return;
+      }
+
+      const followUpIso = followUpRaw ? new Date(followUpRaw).toISOString() : daysFromNow(3);
+
+      if (editingTaskId) {
+        const task = state.tasks.find((t) => t.id === editingTaskId);
+        if (task) {
+          task.icon = icon;
+          task.subject = subject;
+          task.clientName = clientName;
+          task.counterpart = counterpart;
+          task.category = category;
+          task.stage = stage;
+          task.notifyMode = notifyMode;
+          task.followUpAt = followUpIso;
+          task.nextStep = nextStep;
+          task.blocker = blocker;
+          task.note = note;
+          task.lastActionAt = new Date().toISOString();
+          task.logs.unshift({
+            id: "l-" + Date.now(),
+            type: "編輯排程",
+            time: new Date().toISOString(),
+            summary: `更新追蹤時間為 ${formatDateTime(followUpIso)} 與下一步行動`
+          });
+        }
+        showToast("已更新追蹤項目");
+      } else {
+        state.tasks.unshift({
+          id: "t-" + Date.now(),
+          threadId: "th-" + Date.now(),
+          gmailUrl: "https://mail.google.com/mail/u/0/#inbox",
+          icon,
+          subject,
+          clientName,
+          counterpart,
+          category,
+          stage,
+          notifyMode,
+          status: "PENDING",
+          hasNewReply: false,
+          nextStep,
+          blocker,
+          note,
+          snippet: note || "由追蹤工具建立之信件跟進項目。",
+          lastActionAt: new Date().toISOString(),
+          followUpAt: followUpIso,
+          clientLabel: `客戶/${clientName}`,
+          logs: [{
+            id: "l-" + Date.now(),
+            type: "建立追蹤",
+            time: new Date().toISOString(),
+            summary: `建立追蹤，預計 ${formatDateTime(followUpIso)} 執行`
+          }]
+        });
+        showToast("已建立新的追蹤項目");
+      }
+
+      saveState();
+      closeModal("pickEmailModal");
+      renderAll();
+    }
+
+    function openAddSubLabelModal() {
+      document.getElementById("newSubLabelNameInput").value = "";
+      openModal("addSubLabelModal");
+    }
+
+    function confirmAddSubLabel() {
+      const raw = document.getElementById("newSubLabelNameInput").value.trim();
+      if (!raw) {
+        showToast("請輸入子標籤名稱");
+        return;
+      }
+      const prefix = state.settings.labelPrefix || "FollowUp";
+      const fullTag = raw.startsWith(prefix + "/") ? raw : `${prefix}/${raw}`;
+      if (!state.categories.includes(fullTag)) {
+        state.categories.push(fullTag);
+      }
+      state.activeCategory = fullTag;
+      saveState();
+      closeModal("addSubLabelModal");
+      renderAll();
+      showToast(`已新增子標籤：${fullTag}`);
+    }
+
+    function syncFollowUpLabel() {
+      if (!state.settings.clientId) {
+        showToast("尚未設定 Google OAuth Client ID，先為你同步一筆示範 FollowUp 信件");
+      }
+      const nowIso = new Date().toISOString();
+      state.tasks.unshift({
+        id: "t-sync-" + Date.now(),
+        threadId: "th-sync-" + Date.now(),
+        gmailUrl: "https://mail.google.com/mail/u/0/#inbox",
+        subject: "【Gmail 同步】客戶回詢規格與交期確認",
+        clientName: "研華科技 (Advantech)",
+        counterpart: "業務窗口 <sales@advantech.com>",
+        category: state.categories[0] || "FollowUp/跨單位-業務",
+        stage: "需求確認／跨單位協調",
+        notifyMode: "no-reply",
+        status: "PENDING",
+        hasNewReply: false,
+        nextStep: "確認規格細節並回覆客戶",
+        blocker: "",
+        note: "由一鍵同步 Gmail [FollowUp] 標籤帶入",
+        snippet: "從 Gmail 標籤同步進來的最新待追蹤信件。",
+        lastActionAt: nowIso,
+        followUpAt: daysFromNow(3),
+        clientLabel: "客戶/研華科技 (Advantech)",
+        logs: [{
+          id: "l-" + Date.now(),
+          type: "Gmail 同步",
+          time: nowIso,
+          summary: "由 [FollowUp] 標籤同步建立追蹤（3天後提醒）"
+        }]
+      });
+      saveState();
+      renderAll();
+      showToast("已完成 [FollowUp] 標籤同步");
+    }
+
+    function checkAllReplies() {
+      const target = state.tasks.find((t) => t.status !== "DONE" && !t.hasNewReply);
+      if (target) {
+        target.hasNewReply = true;
+        target.lastActionAt = new Date().toISOString();
+        target.logs.unshift({
+          id: "l-" + Date.now(),
+          type: "有回信",
+          time: new Date().toISOString(),
+          summary: "檢查信件串時偵測到新回覆，已標記「已有新動態」"
+        });
+        saveState();
+        renderAll();
+        showToast(`偵測到新回覆：${target.subject}`);
+      } else {
+        showToast("已檢查所有進行中信件串");
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById("oauthClientIdInput").value = state.settings.clientId || "";
+      document.getElementById("gmailLabelPrefixInput").value = state.settings.labelPrefix || "FollowUp";
+      document.getElementById("webhookUrlInput").value = state.settings.webhookUrl || "";
+      document.getElementById("browserNotifyCheckbox").checked = state.settings.browserNotify !== false;
+      openModal("settingsModal");
+    }
+
+    function saveSettingsModal() {
+      state.settings.clientId = document.getElementById("oauthClientIdInput").value.trim();
+      state.settings.labelPrefix = document.getElementById("gmailLabelPrefixInput").value.trim() || "FollowUp";
+      state.settings.webhookUrl = document.getElementById("webhookUrlInput").value.trim();
+      state.settings.browserNotify = document.getElementById("browserNotifyCheckbox").checked;
+      state.settings.gmailConnected = Boolean(state.settings.clientId);
+      saveState();
+      updateConnectionBadge();
+      closeModal("settingsModal");
+      showToast("已儲存 Gmail API 與提醒設定");
+    }
+
+    function updateConnectionBadge() {
+      const badge = document.getElementById("connectionStatusBadge");
+      if (state.settings.clientId) {
+        badge.textContent = "已設定 Gmail OAuth Client ID";
+        badge.classList.remove("demo");
+      } else {
+        badge.textContent = "示範模式（可接真實 Gmail API）";
+        badge.classList.add("demo");
+      }
+    }
+
+    function requestBrowserNotifyPermission() {
+      if (!("Notification" in window)) {
+        showToast("此瀏覽器不支援桌面通知");
+        return;
+      }
+      Notification.requestPermission().then((perm) => {
+        if (perm === "granted") {
+          new Notification("Gmail 工作追蹤提醒", { body: "通知測試成功！到期追蹤項目將在此提醒您。" });
+          showToast("已啟用瀏覽器桌面通知");
+        } else {
+          showToast("尚未允許通知權限");
+        }
+      });
+    }
+
+
+    function exportBackupJson() {
+      try {
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          app: "gmail-crm-followup-tracker",
+          state: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, "0");
+        const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+        a.href = url;
+        a.download = `gmail-followup-backup-${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("已匯出 JSON 備份檔，可存至雲端硬碟供另一台電腦匯入");
+      } catch (err) {
+        showToast("匯出備份檔失敗，請再試一次");
+      }
+    }
+
+    function triggerImportBackupJson() {
+      const input = document.getElementById("importBackupFileInput");
+      if (input) {
+        input.value = "";
+        input.click();
+      }
+    }
+
+    function handleImportBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result || "{}");
+          const incomingState = parsed.state ? parsed.state : parsed;
+          if (!incomingState || typeof incomingState !== "object" || !Array.isArray(incomingState.tasks)) {
+            showToast("備份檔格式不正確，無法匯入");
+            return;
+          }
+          const base = createInitialState();
+          state = {
+            ...base,
+            ...incomingState,
+            settings: { ...base.settings, ...(incomingState.settings || {}) }
+          };
+          saveState();
+          setTheme(state.theme || "rose-blue");
+          setViewMode(state.viewMode || "list");
+          setTodoFilter(state.todoFilter || "active");
+          setMainTab(state.mainTab || "board");
+          updateConnectionBadge();
+          renderAll();
+          showToast("已成功還原備份資料（含追蹤事項、便利貼、To-do 與設定）");
+        } catch (err) {
+          showToast("讀取 JSON 備份檔失敗，請確認檔案是否完整");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function resetDemoData() {
+      state = createInitialState();
+      saveState();
+      setTheme(state.theme);
+      setViewMode(state.viewMode);
+      setTodoFilter(state.todoFilter);
+      renderAll();
+      showToast("已重設示範資料");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeModalOnBackdrop(event, id) { if (event.target.id === id) closeModal(id); }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeJs(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+    }
+
+    function updateClockAndScheduler() {
+      document.getElementById("liveClock").textContent = formatDateTime(new Date().toISOString());
+      if (state.settings.browserNotify && "Notification" in window && Notification.permission === "granted") {
+        const dueNow = state.tasks.filter(
+          (t) => t.status === "PENDING" && !t.hasNewReply && new Date(t.followUpAt).getTime() <= Date.now() && !t._notifiedOnce
+        );
+        dueNow.forEach((t) => {
+          t._notifiedOnce = true;
+          new Notification(`追蹤提醒：${t.subject}`, {
+            body: `客戶：${t.clientName}｜下一步：${t.nextStep || "請執行追蹤"}`
+          });
+        });
+      }
+    }
+
+    function addStickyNote() {
+      const input = document.getElementById("stickyInput");
+      const colorSel = document.getElementById("stickyColorSelect");
+      const text = input.value.trim();
+      if (!text) { showToast("請先輸入便利貼內容"); return; }
+      if (!Array.isArray(state.stickyNotes)) state.stickyNotes = [];
+      state.stickyNotes.unshift({
+        id: "sn-" + Date.now(),
+        text,
+        color: colorSel.value || "note-rose",
+        updatedAt: new Date().toISOString()
+      });
+      input.value = "";
+      saveState();
+      renderStickyNotes();
+      showToast("已貼上便利貼");
+    }
+
+    function cycleStickyColor(noteId) {
+      const colors = ["note-rose", "note-blue", "note-butter", "note-berry"];
+      const note = (state.stickyNotes || []).find((n) => n.id === noteId);
+      if (!note) return;
+      const idx = colors.indexOf(note.color);
+      note.color = colors[(idx + 1) % colors.length];
+      note.updatedAt = new Date().toISOString();
+      saveState();
+      renderStickyNotes();
+    }
+
+    function deleteStickyNote(noteId) {
+      state.stickyNotes = (state.stickyNotes || []).filter((n) => n.id !== noteId);
+      saveState();
+      renderStickyNotes();
+      showToast("已撕除便利貼");
+    }
+
+    function renderStickyNotes() {
+      const grid = document.getElementById("stickyNotesGrid");
+      const badge = document.getElementById("stickyCountBadge");
+      const notes = state.stickyNotes || [];
+      if (badge) badge.textContent = `${notes.length} 張`;
+      if (!grid) return;
+
+      if (!notes.length) {
+        grid.innerHTML = `<div class="empty-state" style="padding:20px;">目前沒有便利貼，在上方輸入文字即可貼上。</div>`;
+        return;
+      }
+
+      grid.innerHTML = notes.map((n) => `
+        <div class="sticky-note ${escapeHtml(n.color || "note-rose")}">
+          <div class="sticky-body">${escapeHtml(n.text)}</div>
+          <div class="sticky-footer">
+            <span>${formatDateTime(n.updatedAt).slice(5)}</span>
+            <div class="sticky-actions">
+              <button type="button" class="sticky-mini-btn" title="換色" onclick="cycleStickyColor('${n.id}')">換色</button>
+              <button type="button" class="sticky-mini-btn" title="刪除" onclick="deleteStickyNote('${n.id}')">✕</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function setTodoFilter(mode) {
+      state.todoFilter = mode;
+      document.getElementById("todoFilterActiveBtn").classList.toggle("btn-soft", mode === "active");
+      document.getElementById("todoFilterAllBtn").classList.toggle("btn-soft", mode === "all");
+      document.getElementById("todoFilterDoneBtn").classList.toggle("btn-soft", mode === "done");
+      saveState();
+      renderTodos();
+    }
+
+    function addTodoItem() {
+      const input = document.getElementById("todoInput");
+      const prioSel = document.getElementById("todoPrioritySelect");
+      const title = input.value.trim();
+      if (!title) { showToast("請先輸入需要執行的任務"); return; }
+      if (!Array.isArray(state.todos)) state.todos = [];
+      state.todos.unshift({
+        id: "td-" + Date.now(),
+        title,
+        priority: prioSel.value || "normal",
+        done: false,
+        createdAt: new Date().toISOString()
+      });
+      input.value = "";
+      saveState();
+      renderTodos();
+      showToast("已加入 To Do List");
+    }
+
+    function toggleTodoItem(todoId) {
+      const item = (state.todos || []).find((t) => t.id === todoId);
+      if (!item) return;
+      item.done = !item.done;
+      saveState();
+      renderTodos();
+    }
+
+    function deleteTodoItem(todoId) {
+      state.todos = (state.todos || []).filter((t) => t.id !== todoId);
+      saveState();
+      renderTodos();
+    }
+
+    function clearCompletedTodos() {
+      state.todos = (state.todos || []).filter((t) => !t.done);
+      saveState();
+      renderTodos();
+      showToast("已清除已完成的待辦任務");
+    }
+
+    function renderTodos() {
+      const listEl = document.getElementById("todoListContainer");
+      const badge = document.getElementById("todoPendingBadge");
+      const allTodos = state.todos || [];
+      const pendingCount = allTodos.filter((t) => !t.done).length;
+      if (badge) badge.textContent = `${pendingCount} 項待執行`;
+      if (!listEl) return;
+
+      const mode = state.todoFilter || "active";
+      const filtered = allTodos.filter((t) => {
+        if (mode === "active") return !t.done;
+        if (mode === "done") return t.done;
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state" style="padding:18px;">目前沒有${mode === "done" ? "已完成" : "待執行"}的 To Do 任務。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((t) => `
+        <div class="todo-item ${t.done ? "done" : ""}">
+          <div class="todo-left">
+            <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTodoItem('${t.id}')" aria-label="完成任務" />
+            <span class="todo-title-text">${escapeHtml(t.title)}</span>
+            <span class="todo-meta-tag ${t.priority === "urgent" ? "urgent" : ""}">
+              ${t.priority === "urgent" ? "優先執行" : "一般執行"}
+            </span>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="deleteTodoItem('${t.id}')">刪除</button>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderStickyNotes();
+      renderTodos();
+      renderFilterControls();
+      renderCards();
+      if (state.mainTab === "analytics") renderAnalyticsTab();
+    }
+
+    setTheme(state.theme || "rose-blue");
+    setViewMode(state.viewMode || "list");
+    setTodoFilter(state.todoFilter || "active");
+    setMainTab(state.mainTab || "board");
+    updateConnectionBadge();
+    updateClockAndScheduler();
+    renderAll();
+    setInterval(updateClockAndScheduler, 15000);
+  </script>
+</body>
+</html>
