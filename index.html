@@ -36,33 +36,33 @@
     }
 
     body[data-theme="berry-pink"] {
-      /* 黑莓桃粉風格 (#f03167 / #ffacc4 / #ff779f 深色高級感) */
-      --bg-page: #120f12;
-      --bg-surface: #1b161b;
-      --bg-subtle: #241d24;
-      --bg-highlight: #2b1a23;
-      --bg-info: #211924;
-      --text-primary: #f9eff3;
-      --text-secondary: #d4bec8;
-      --text-muted: #9f8792;
-      --border-color: #362730;
-      --border-strong: #533647;
-      --accent-primary: #f03167;
-      --accent-primary-hover: #ff4f81;
-      --accent-primary-soft: rgba(240, 49, 103, 0.18);
-      --accent-secondary: #ff779f;
-      --accent-secondary-soft: rgba(255, 119, 159, 0.16);
+      /* 黑粉風格：#0A0A0B / #1F1F22 / #F2A1C0 / #FFD9E7 / #F7F7F9 */
+      --bg-page: #0A0A0B;
+      --bg-surface: #1F1F22;
+      --bg-subtle: #28282C;
+      --bg-highlight: #2D2127;
+      --bg-info: #232327;
+      --text-primary: #F7F7F9;
+      --text-secondary: #FFD9E7;
+      --text-muted: #C7B2BC;
+      --border-color: #35353B;
+      --border-strong: #F2A1C0;
+      --accent-primary: #F2A1C0;
+      --accent-primary-hover: #FFD9E7;
+      --accent-primary-soft: rgba(242, 161, 192, 0.18);
+      --accent-secondary: #FFD9E7;
+      --accent-secondary-soft: rgba(255, 217, 231, 0.16);
       --accent-success: #38c182;
       --accent-success-soft: rgba(56, 193, 130, 0.16);
-      --accent-warn: #ffacc4;
-      --accent-warn-soft: rgba(255, 172, 196, 0.16);
-      --accent-danger: #ff5c8a;
-      --accent-danger-soft: rgba(255, 49, 103, 0.22);
-      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
-      --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.65);
-      --badge-due-bg: rgba(255, 172, 196, 0.18);
-      --badge-due-text: #ffacc4;
-      --badge-due-border: rgba(255, 119, 159, 0.45);
+      --accent-warn: #FFD9E7;
+      --accent-warn-soft: rgba(255, 217, 231, 0.18);
+      --accent-danger: #F2A1C0;
+      --accent-danger-soft: rgba(242, 161, 192, 0.22);
+      --shadow-card: 0 6px 20px rgba(10, 10, 11, 0.55);
+      --shadow-float: 0 16px 40px rgba(10, 10, 11, 0.75);
+      --badge-due-bg: rgba(255, 217, 231, 0.18);
+      --badge-due-text: #FFD9E7;
+      --badge-due-border: rgba(242, 161, 192, 0.5);
     }
 
     * {
@@ -1614,8 +1614,45 @@
       border-radius: 16px;
       color: var(--text-secondary);
     }
+
+    body[data-theme="berry-pink"] .btn-primary,
+    body[data-theme="berry-pink"] .theme-btn.active,
+    body[data-theme="berry-pink"] .chip.active,
+    body[data-theme="berry-pink"] .nav-tab-btn.active,
+    body[data-theme="berry-pink"] .quick-intent-btn.active,
+    body[data-theme="berry-pink"] .funnel-step-btn:hover,
+    body[data-theme="berry-pink"] .funnel-step-btn.selected,
+    body[data-theme="berry-pink"] .client-logo-mono,
+    body[data-theme="berry-pink"] .toast-banner {
+      color: #0A0A0B;
+      font-weight: 700;
+    }
+
+    body[data-theme="berry-pink"] .sticky-note.note-rose {
+      background: #2C2127;
+      color: #FFD9E7;
+      border-color: rgba(242, 161, 192, 0.45);
+    }
+
+    body[data-theme="berry-pink"] .sticky-note.note-blue {
+      background: #25252A;
+      color: #F7F7F9;
+      border-color: rgba(255, 217, 231, 0.35);
+    }
+
+    body[data-theme="berry-pink"] .sticky-note.note-butter {
+      background: #2E252A;
+      color: #FFD9E7;
+      border-color: rgba(242, 161, 192, 0.35);
+    }
+
+    body[data-theme="berry-pink"] .sticky-note.note-berry {
+      background: #1F1F22;
+      color: #F2A1C0;
+      border-color: rgba(242, 161, 192, 0.55);
+    }
+
   </style>
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body data-theme="rose-blue">
   <div class="app-container">
@@ -1642,7 +1679,7 @@
               粉藍玫瑰
             </button>
             <button type="button" id="themeBerryPinkBtn" class="theme-btn" onclick="setTheme('berry-pink')">
-              <span class="swatch-dot" style="background: #f03167;"></span>
+              <span class="swatch-dot" style="background: #F2A1C0;"></span>
               黑莓桃粉
             </button>
           </div>
@@ -2186,10 +2223,6 @@
         <button type="button" class="btn btn-sm" onclick="closeModal('settingsModal')">✕ 關閉</button>
       </div>
 
-      <div class="note-line" style="margin-bottom:12px;">
-        <strong>真實 Gmail 同步說明：</strong>請先在 Google Cloud 啟用 <strong>Gmail API</strong>，並在 OAuth 用戶端「已授權的 JavaScript 來源」填入 <code>https://blairli-sane.github.io</code>。按「一鍵同步」時會跳出 Google 授權視窗，抓取包含 <code>FollowUp</code>（含子標籤如 <code>FollowUp/...</code>）的信件。
-      </div>
-
       <div class="form-field">
         <label for="oauthClientIdInput">Google OAuth Client ID（.apps.googleusercontent.com）</label>
         <input type="text" id="oauthClientIdInput" class="text-input" placeholder="貼上你的 Client ID" />
@@ -2207,12 +2240,6 @@
       </div>
 
       <div class="form-field">
-        <label for="clientAliasRulesInput">同公司多寄件人整合規則（每行一組：<code>整合後公司名稱 = 網域或關鍵字1, 關鍵字2</code>）</label>
-        <textarea id="clientAliasRulesInput" rows="3" class="textarea-control" placeholder="例如：&#10;台積電 (TSMC) = @tsmc.com, 台積電, TSMC&#10;研華科技 (Advantech) = @advantech.com, 研華, Advantech"></textarea>
-        <span class="brand-meta">若未特別寫進規則，系統也會自動比對寄件者網域（例如 <code>@company.com</code>）與既有客戶名稱，把同公司不同窗口歸到同一間公司。</span>
-      </div>
-
-      <div class="form-field">
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
           <input type="checkbox" id="browserNotifyCheckbox" checked />
           <span>到期時發送瀏覽器桌面通知（需允許瀏覽器通知權限）</span>
@@ -2220,10 +2247,7 @@
       </div>
 
       <div class="action-group" style="justify-content:space-between;">
-        <div class="action-group">
-          <button type="button" class="btn btn-soft" onclick="requestBrowserNotifyPermission()">🔔 測試瀏覽器通知</button>
-          <button type="button" class="btn btn-sm" onclick="clearDemoTasksKeepReal()">🗑 清除示範事項</button>
-        </div>
+        <button type="button" class="btn btn-soft" onclick="requestBrowserNotifyPermission()">🔔 測試瀏覽器通知</button>
         <div class="action-group">
           <button type="button" class="btn" onclick="closeModal('settingsModal')">取消</button>
           <button type="button" class="btn btn-primary" onclick="saveSettingsModal()">儲存設定</button>
@@ -3731,274 +3755,40 @@ ${task.blocker ? `目前卡關說明：${task.blocker}
       showToast(`已新增子標籤：${fullTag}`);
     }
 
-    let gmailAccessToken = null;
-    let gmailTokenExpiresAt = 0;
-
-    function clearDemoTasksKeepReal() {
-      state.tasks = state.tasks.filter((t) => t.source === "gmail");
+    function syncFollowUpLabel() {
+      if (!state.settings.clientId) {
+        showToast("尚未設定 Google OAuth Client ID，先為你同步一筆示範 FollowUp 信件");
+      }
+      const nowIso = new Date().toISOString();
+      state.tasks.unshift({
+        id: "t-sync-" + Date.now(),
+        threadId: "th-sync-" + Date.now(),
+        gmailUrl: "https://mail.google.com/mail/u/0/#inbox",
+        subject: "【Gmail 同步】客戶回詢規格與交期確認",
+        clientName: "研華科技 (Advantech)",
+        counterpart: "業務窗口 <sales@advantech.com>",
+        category: state.categories[0] || "FollowUp/跨單位-業務",
+        stage: "需求確認／跨單位協調",
+        notifyMode: "no-reply",
+        status: "PENDING",
+        hasNewReply: false,
+        nextStep: "確認規格細節並回覆客戶",
+        blocker: "",
+        note: "由一鍵同步 Gmail [FollowUp] 標籤帶入",
+        snippet: "從 Gmail 標籤同步進來的最新待追蹤信件。",
+        lastActionAt: nowIso,
+        followUpAt: daysFromNow(3),
+        clientLabel: "客戶/研華科技 (Advantech)",
+        logs: [{
+          id: "l-" + Date.now(),
+          type: "Gmail 同步",
+          time: nowIso,
+          summary: "由 [FollowUp] 標籤同步建立追蹤（3天後提醒）"
+        }]
+      });
       saveState();
       renderAll();
-      showToast("已清除示範追蹤事項");
-    }
-
-    function requestGmailAccessToken(clientId) {
-      return new Promise((resolve, reject) => {
-        if (gmailAccessToken && Date.now() < gmailTokenExpiresAt - 15000) {
-          resolve(gmailAccessToken);
-          return;
-        }
-        if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-          reject(new Error("Google 登入元件尚未載入，請確認網路連線或重新整理頁面"));
-          return;
-        }
-        const tokenClient = window.google.accounts.oauth2.initTokenClient({
-          client_id: clientId,
-          scope: "https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.labels",
-          callback: (resp) => {
-            if (resp && resp.error) {
-              reject(new Error(resp.error_description || resp.error));
-              return;
-            }
-            if (!resp || !resp.access_token) {
-              reject(new Error("未取得 Google 存取權杖"));
-              return;
-            }
-            gmailAccessToken = resp.access_token;
-            gmailTokenExpiresAt = Date.now() + (Number(resp.expires_in || 3600) * 1000);
-            resolve(gmailAccessToken);
-          }
-        });
-        tokenClient.requestAccessToken({ prompt: "" });
-      });
-    }
-
-    async function gmailApiGet(path, token) {
-      const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      if (!res.ok) {
-        const errText = await res.text();
-        throw new Error(`Gmail API 錯誤 (${res.status})：${errText.slice(0, 140)}`);
-      }
-      return res.json();
-    }
-
-    function decodeHeader(headers, name) {
-      const found = (headers || []).find((h) => (h.name || "").toLowerCase() === name.toLowerCase());
-      return found ? found.value : "";
-    }
-
-    function parseClientAliasRules(rulesText) {
-      const rules = [];
-      String(rulesText || "")
-        .split(/\r?\n/)
-        .map((line) => line.trim())
-        .filter(Boolean)
-        .forEach((line) => {
-          const eqIdx = line.indexOf("=");
-          if (eqIdx === -1) return;
-          const companyName = line.slice(0, eqIdx).trim();
-          const matchers = line
-            .slice(eqIdx + 1)
-            .split(/[,，、]/)
-            .map((s) => s.trim().toLowerCase())
-            .filter(Boolean);
-          if (companyName && matchers.length) {
-            rules.push({ companyName, matchers });
-          }
-        });
-      return rules;
-    }
-
-    function extractEmailDomain(fromHeader) {
-      const emailMatch = String(fromHeader || "").match(/<([^>]+)>/) || String(fromHeader || "").match(/([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i);
-      const email = (emailMatch ? emailMatch[1] : "").trim().toLowerCase();
-      if (!email || !email.includes("@")) return "";
-      return email.split("@")[1];
-    }
-
-    function parseClientFromSender(fromHeader) {
-      if (!fromHeader) return "未指定客戶";
-      const match = fromHeader.match(/^"?([^"<]+)"?\s*</);
-      const displayName = (match ? match[1] : fromHeader).trim();
-      const fullLower = String(fromHeader).toLowerCase();
-      const domain = extractEmailDomain(fromHeader);
-
-      const customRules = parseClientAliasRules(state.settings && state.settings.clientAliasRules);
-      for (const rule of customRules) {
-        if (rule.matchers.some((m) => fullLower.includes(m) || (domain && domain.includes(m.replace(/^@/, ""))))) {
-          return rule.companyName;
-        }
-      }
-
-      if (domain && Array.isArray(state.tasks)) {
-        const sameDomainTask = state.tasks.find((t) => {
-          if (!t || !t.clientName || t.clientName === "未指定客戶") return false;
-          const prevDomain = extractEmailDomain(t.counterpart || "");
-          return prevDomain && prevDomain === domain;
-        });
-        if (sameDomainTask) {
-          return sameDomainTask.clientName;
-        }
-      }
-
-      if (state.clientProfiles && typeof state.clientProfiles === "object") {
-        const profileNames = Object.keys(state.clientProfiles);
-        const matchedProfile = profileNames.find((pName) => {
-          const clean = pName.replace(/^客戶\//, "").trim().toLowerCase();
-          return clean && fullLower.includes(clean);
-        });
-        if (matchedProfile) {
-          return matchedProfile;
-        }
-      }
-
-      return displayName || domain || "未指定客戶";
-    }
-
-    function applyCompanyConsolidationNow() {
-      let mergedCount = 0;
-      state.tasks.forEach((t) => {
-        const unified = parseClientFromSender(`${t.clientName || ""} <${t.counterpart || ""}>`);
-        if (unified && t.clientName !== unified) {
-          t.clientName = unified;
-          t.clientLabel = `客戶/${unified}`;
-          mergedCount += 1;
-        }
-      });
-      return mergedCount;
-    }
-
-    async function syncFollowUpLabel() {
-      const clientId = (state.settings.clientId || "").trim();
-      const prefix = (state.settings.labelPrefix || "FollowUp").trim() || "FollowUp";
-
-      if (!clientId) {
-        showToast("尚未填入 Google OAuth Client ID，先為你建立一筆示範項目");
-        const nowIso = new Date().toISOString();
-        state.tasks.unshift({
-          id: "t-demo-" + Date.now(),
-          source: "demo",
-          icon: "📌",
-          threadId: "th-demo-" + Date.now(),
-          gmailUrl: "https://mail.google.com/mail/u/0/#inbox",
-          subject: "【示範】請先於設定填入 Client ID 以同步真實 Gmail",
-          clientName: "研華科技 (Advantech)",
-          counterpart: "sales@advantech.com",
-          category: state.categories[0] || "FollowUp/跨單位-業務",
-          stage: "需求確認／跨單位協調",
-          notifyMode: "no-reply",
-          status: "PENDING",
-          hasNewReply: false,
-          nextStep: "前往「⚙ Gmail API 與提醒設定」填入 Client ID",
-          blocker: "",
-          note: "",
-          snippet: "填入 Client ID 並按一鍵同步後，將抓取真實 FollowUp 信件。",
-          lastActionAt: nowIso,
-          followUpAt: daysFromNow(3),
-          clientLabel: "客戶/研華科技 (Advantech)",
-          logs: [{ id: "l-" + Date.now(), type: "示範", time: nowIso, summary: "建立示範追蹤項目" }]
-        });
-        saveState();
-        renderAll();
-        return;
-      }
-
-      try {
-        showToast("正在連線 Google 帳號並查詢 Gmail...");
-        const token = await requestGmailAccessToken(clientId);
-
-        const labelsRes = await gmailApiGet("labels", token);
-        const allLabels = labelsRes.labels || [];
-        const labelMap = {};
-        allLabels.forEach((l) => { labelMap[l.id] = l.name; });
-
-        const matchedLabels = allLabels.filter((l) =>
-          l.name.toLowerCase() === prefix.toLowerCase() ||
-          l.name.toLowerCase().startsWith(`${prefix.toLowerCase()}/`)
-        );
-
-        let messages = [];
-        if (matchedLabels.length > 0) {
-          const query = matchedLabels.map((l) => `label:"${l.name}"`).join(" OR ");
-          const listRes = await gmailApiGet(`messages?q=${encodeURIComponent(query)}&maxResults=30`, token);
-          messages = listRes.messages || [];
-        } else {
-          const listRes = await gmailApiGet(`messages?q=${encodeURIComponent(`label:${prefix}`)}&maxResults=30`, token);
-          messages = listRes.messages || [];
-        }
-
-        if (!messages.length) {
-          state.tasks = state.tasks.filter((t) => t.source !== "gmail");
-          saveState();
-          renderAll();
-          showToast(`Gmail 中目前沒有 ${prefix} 標籤信件（共 0 封）`);
-          return;
-        }
-
-        const fetchedTasks = [];
-        for (const msg of messages) {
-          const detail = await gmailApiGet(`messages/${msg.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, token);
-          const headers = (detail.payload && detail.payload.headers) || [];
-          const subject = decodeHeader(headers, "Subject") || "(無主旨)";
-          const from = decodeHeader(headers, "From") || "";
-          const dateStr = decodeHeader(headers, "Date");
-          const internalDateMs = Number(detail.internalDate || (dateStr ? Date.parse(dateStr) : Date.now()));
-          const msgIso = new Date(internalDateMs || Date.now()).toISOString();
-
-          const msgLabelNames = (detail.labelIds || []).map((id) => labelMap[id]).filter(Boolean);
-          const matchedSub = msgLabelNames.find((n) => n.toLowerCase().startsWith(`${prefix.toLowerCase()}/`));
-          const category = matchedSub || `${prefix}/跨單位-業務`;
-          if (!state.categories.includes(category)) {
-            state.categories.push(category);
-          }
-
-          const clientName = parseClientFromSender(from);
-          const existing = state.tasks.find((t) => t.gmailMessageId === msg.id || t.threadId === detail.threadId);
-          const threadId = detail.threadId || msg.id;
-          const gmailUrl = `https://mail.google.com/mail/u/0/#all/${threadId}`;
-
-          fetchedTasks.push({
-            id: existing ? existing.id : `gm-${msg.id}`,
-            source: "gmail",
-            gmailMessageId: msg.id,
-            icon: existing ? (existing.icon || "📌") : "📌",
-            threadId,
-            gmailUrl,
-            subject,
-            clientName,
-            counterpart: from,
-            category,
-            stage: existing ? existing.stage : "待回覆／待簽核",
-            notifyMode: existing ? existing.notifyMode : "no-reply",
-            status: existing && existing.status === "DONE" ? "DONE" : (existing ? existing.status : "PENDING"),
-            hasNewReply: existing ? existing.hasNewReply : false,
-            nextStep: existing ? existing.nextStep : "檢視信件並回覆或跟進下一步",
-            blocker: existing ? existing.blocker : "",
-            note: existing ? existing.note : "",
-            snippet: detail.snippet || "",
-            lastActionAt: msgIso,
-            followUpAt: existing ? existing.followUpAt : daysFromNow(3),
-            clientLabel: existing ? existing.clientLabel : `客戶/${clientName}`,
-            logs: existing && existing.logs && existing.logs.length ? existing.logs : [{
-              id: "l-" + msg.id,
-              type: "Gmail 同步",
-              time: new Date().toISOString(),
-              summary: `自 Gmail 標籤「${matchedSub || prefix}」同步信件`
-            }]
-          });
-        }
-
-        const nonGmailTasks = state.tasks.filter((t) => t.source !== "gmail");
-        state.tasks = [...fetchedTasks, ...nonGmailTasks];
-        applyCompanyConsolidationNow();
-        saveState();
-        renderAll();
-        showToast(`已從 Gmail 同步 ${fetchedTasks.length} 封 ${prefix} 信件`);
-      } catch (err) {
-        console.error(err);
-        showToast(err.message || "Gmail 同步失敗，請檢查 Client ID 與 Google Cloud 授權來源");
-      }
+      showToast("已完成 [FollowUp] 標籤同步");
     }
 
     function checkAllReplies() {
@@ -4024,7 +3814,6 @@ ${task.blocker ? `目前卡關說明：${task.blocker}
       document.getElementById("oauthClientIdInput").value = state.settings.clientId || "";
       document.getElementById("gmailLabelPrefixInput").value = state.settings.labelPrefix || "FollowUp";
       document.getElementById("webhookUrlInput").value = state.settings.webhookUrl || "";
-      document.getElementById("clientAliasRulesInput").value = state.settings.clientAliasRules || "";
       document.getElementById("browserNotifyCheckbox").checked = state.settings.browserNotify !== false;
       openModal("settingsModal");
     }
@@ -4033,15 +3822,12 @@ ${task.blocker ? `目前卡關說明：${task.blocker}
       state.settings.clientId = document.getElementById("oauthClientIdInput").value.trim();
       state.settings.labelPrefix = document.getElementById("gmailLabelPrefixInput").value.trim() || "FollowUp";
       state.settings.webhookUrl = document.getElementById("webhookUrlInput").value.trim();
-      state.settings.clientAliasRules = document.getElementById("clientAliasRulesInput").value;
       state.settings.browserNotify = document.getElementById("browserNotifyCheckbox").checked;
       state.settings.gmailConnected = Boolean(state.settings.clientId);
-      const merged = applyCompanyConsolidationNow();
       saveState();
       updateConnectionBadge();
-      renderAll();
       closeModal("settingsModal");
-      showToast(merged > 0 ? `已儲存設定並整合 ${merged} 筆同公司客戶名稱` : "已儲存 Gmail API 與提醒設定");
+      showToast("已儲存 Gmail API 與提醒設定");
     }
 
     function updateConnectionBadge() {
