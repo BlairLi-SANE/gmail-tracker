@@ -2207,6 +2207,12 @@
       </div>
 
       <div class="form-field">
+        <label for="clientAliasRulesInput">同公司多寄件人整合規則（每行一組：<code>整合後公司名稱 = 網域或關鍵字1, 關鍵字2</code>）</label>
+        <textarea id="clientAliasRulesInput" rows="3" class="textarea-control" placeholder="例如：&#10;台積電 (TSMC) = @tsmc.com, 台積電, TSMC&#10;研華科技 (Advantech) = @advantech.com, 研華, Advantech"></textarea>
+        <span class="brand-meta">若未特別寫進規則，系統也會自動比對寄件者網域（例如 <code>@company.com</code>）與既有客戶名稱，把同公司不同窗口歸到同一間公司。</span>
+      </div>
+
+      <div class="form-field">
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
           <input type="checkbox" id="browserNotifyCheckbox" checked />
           <span>到期時發送瀏覽器桌面通知（需允許瀏覽器通知權限）</span>
@@ -3782,11 +3788,85 @@ ${task.blocker ? `目前卡關說明：${task.blocker}
       return found ? found.value : "";
     }
 
+    function parseClientAliasRules(rulesText) {
+      const rules = [];
+      String(rulesText || "")
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter(Boolean)
+        .forEach((line) => {
+          const eqIdx = line.indexOf("=");
+          if (eqIdx === -1) return;
+          const companyName = line.slice(0, eqIdx).trim();
+          const matchers = line
+            .slice(eqIdx + 1)
+            .split(/[,，、]/)
+            .map((s) => s.trim().toLowerCase())
+            .filter(Boolean);
+          if (companyName && matchers.length) {
+            rules.push({ companyName, matchers });
+          }
+        });
+      return rules;
+    }
+
+    function extractEmailDomain(fromHeader) {
+      const emailMatch = String(fromHeader || "").match(/<([^>]+)>/) || String(fromHeader || "").match(/([A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,})/i);
+      const email = (emailMatch ? emailMatch[1] : "").trim().toLowerCase();
+      if (!email || !email.includes("@")) return "";
+      return email.split("@")[1];
+    }
+
     function parseClientFromSender(fromHeader) {
       if (!fromHeader) return "未指定客戶";
       const match = fromHeader.match(/^"?([^"<]+)"?\s*</);
-      const raw = match ? match[1].trim() : fromHeader.trim();
-      return raw || "未指定客戶";
+      const displayName = (match ? match[1] : fromHeader).trim();
+      const fullLower = String(fromHeader).toLowerCase();
+      const domain = extractEmailDomain(fromHeader);
+
+      const customRules = parseClientAliasRules(state.settings && state.settings.clientAliasRules);
+      for (const rule of customRules) {
+        if (rule.matchers.some((m) => fullLower.includes(m) || (domain && domain.includes(m.replace(/^@/, ""))))) {
+          return rule.companyName;
+        }
+      }
+
+      if (domain && Array.isArray(state.tasks)) {
+        const sameDomainTask = state.tasks.find((t) => {
+          if (!t || !t.clientName || t.clientName === "未指定客戶") return false;
+          const prevDomain = extractEmailDomain(t.counterpart || "");
+          return prevDomain && prevDomain === domain;
+        });
+        if (sameDomainTask) {
+          return sameDomainTask.clientName;
+        }
+      }
+
+      if (state.clientProfiles && typeof state.clientProfiles === "object") {
+        const profileNames = Object.keys(state.clientProfiles);
+        const matchedProfile = profileNames.find((pName) => {
+          const clean = pName.replace(/^客戶\//, "").trim().toLowerCase();
+          return clean && fullLower.includes(clean);
+        });
+        if (matchedProfile) {
+          return matchedProfile;
+        }
+      }
+
+      return displayName || domain || "未指定客戶";
+    }
+
+    function applyCompanyConsolidationNow() {
+      let mergedCount = 0;
+      state.tasks.forEach((t) => {
+        const unified = parseClientFromSender(`${t.clientName || ""} <${t.counterpart || ""}>`);
+        if (unified && t.clientName !== unified) {
+          t.clientName = unified;
+          t.clientLabel = `客戶/${unified}`;
+          mergedCount += 1;
+        }
+      });
+      return mergedCount;
     }
 
     async function syncFollowUpLabel() {
@@ -3911,6 +3991,7 @@ ${task.blocker ? `目前卡關說明：${task.blocker}
 
         const nonGmailTasks = state.tasks.filter((t) => t.source !== "gmail");
         state.tasks = [...fetchedTasks, ...nonGmailTasks];
+        applyCompanyConsolidationNow();
         saveState();
         renderAll();
         showToast(`已從 Gmail 同步 ${fetchedTasks.length} 封 ${prefix} 信件`);
@@ -3943,6 +4024,7 @@ ${task.blocker ? `目前卡關說明：${task.blocker}
       document.getElementById("oauthClientIdInput").value = state.settings.clientId || "";
       document.getElementById("gmailLabelPrefixInput").value = state.settings.labelPrefix || "FollowUp";
       document.getElementById("webhookUrlInput").value = state.settings.webhookUrl || "";
+      document.getElementById("clientAliasRulesInput").value = state.settings.clientAliasRules || "";
       document.getElementById("browserNotifyCheckbox").checked = state.settings.browserNotify !== false;
       openModal("settingsModal");
     }
@@ -3951,12 +4033,15 @@ ${task.blocker ? `目前卡關說明：${task.blocker}
       state.settings.clientId = document.getElementById("oauthClientIdInput").value.trim();
       state.settings.labelPrefix = document.getElementById("gmailLabelPrefixInput").value.trim() || "FollowUp";
       state.settings.webhookUrl = document.getElementById("webhookUrlInput").value.trim();
+      state.settings.clientAliasRules = document.getElementById("clientAliasRulesInput").value;
       state.settings.browserNotify = document.getElementById("browserNotifyCheckbox").checked;
       state.settings.gmailConnected = Boolean(state.settings.clientId);
+      const merged = applyCompanyConsolidationNow();
       saveState();
       updateConnectionBadge();
+      renderAll();
       closeModal("settingsModal");
-      showToast("已儲存 Gmail API 與提醒設定");
+      showToast(merged > 0 ? `已儲存設定並整合 ${merged} 筆同公司客戶名稱` : "已儲存 Gmail API 與提醒設定");
     }
 
     function updateConnectionBadge() {
