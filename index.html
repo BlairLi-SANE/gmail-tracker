@@ -96,6 +96,22 @@
       --badge-due-border: rgba(242, 161, 192, 0.5);
     }
 
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .app-container, .top-header, .filter-panel, .panel-box, .fest-calendar-panel,
+    .crm-company-card, .task-card, .task-row-card, .drilldown-item, .client-group-card {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .drilldown-item > div, .task-row-main, .card-title-row, .crm-kv-grid > div {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -3434,9 +3450,50 @@
 
       <div id="crmModalContactsContainer" class="drilldown-list" style="margin-bottom:14px;"></div>
 
+      <div class="action-group" style="justify-content:space-between;">
+        <div>
+          <button type="button" id="crmModalDeleteBtn" class="btn btn-sm" style="background:var(--accent-danger-soft); color:var(--accent-danger); border-color:var(--accent-danger);" onclick="deleteCurrentEditingCrmItem()">🗑 刪除</button>
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn" onclick="closeModal('crmCompanyModal')">取消</button>
+          <button type="button" class="btn btn-primary" onclick="saveCrmCompanyFromModal()">儲存客戶資料</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div id="confirmDeleteModal" class="modal-backdrop" style="z-index:1100;" onclick="closeModalOnBackdrop(event, 'confirmDeleteModal')">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <div>
+          <h3>刪除確認提醒</h3>
+          <div class="brand-meta">請確認是否執行此刪除動作</div>
+        </div>
+        
+      </div>
+      <p id="confirmDeleteMessage" class="snippet-text" style="margin-bottom:18px; font-weight:600; color:var(--text-primary);">
+        是否確定要刪除？
+      </p>
       <div class="action-group" style="justify-content:flex-end;">
-        <button type="button" class="btn" onclick="closeModal('crmCompanyModal')">取消</button>
-        <button type="button" class="btn btn-primary" onclick="saveCrmCompanyFromModal()">儲存客戶資料</button>
+        
+        
+      </div>
+    </div>
+  </div>
+
+
+  <div id="photoLightboxModal" class="modal-backdrop" style="z-index:1150;" onclick="closeModalOnBackdrop(event, 'photoLightboxModal')">
+    <div class="modal-card" style="max-width:820px; text-align:center;">
+      <div class="modal-header" style="text-align:left;">
+        <div>
+          <h3 id="photoLightboxTitle">交流照片檢視</h3>
+          <div id="photoLightboxMeta" class="brand-meta"></div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('photoLightboxModal')">✕ 關閉</button>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
+        <img id="photoLightboxImg" src="" alt="放大交流照片" style="max-width:100%; max-height:70vh; border-radius:10px; object-fit:contain;" />
       </div>
     </div>
   </div>
@@ -5222,7 +5279,7 @@
             <div>
               <div class="card-top-row">
                 <div class="card-status-badges">
-                  <span class="task-icon-badge" title="追蹤事項圖示">${escapeHtml(task.icon || "📌")}</span>
+                  <span class="task-icon-badge" title="追蹤事項圖示">${escapeHtml(sanitizeReadableText(task.icon) || "📌")}</span>
                   <span class="tag-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
                   <span class="tag-pill">${task.notifyMode === "no-reply" ? "無回覆才提醒" : "到點強制提醒"}</span>
                   <span class="tag-pill tag-stage">${escapeHtml(task.stage || "報價／議價中")}</span>
@@ -5242,7 +5299,7 @@
               </div>
 
               <div class="card-title-row" style="margin-top:8px;">
-                <h3 class="card-subject">${escapeHtml(task.subject)}</h3>
+                <h3 class="card-subject">${escapeHtml(sanitizeReadableText(task.subject))}</h3>
                 <a href="${escapeHtml(task.gmailUrl || "https://mail.google.com/")}" target="_blank" rel="noopener noreferrer" class="gmail-link-btn">
                   Gmail 原信 ↗
                 </a>
@@ -5337,7 +5394,7 @@
           <div class="task-row-card ${isOverdue ? "overdue" : "due-soon"}">
             <div class="task-row-main">
               <div class="task-row-top">
-                <span class="task-icon-badge" title="追蹤事項圖示">${escapeHtml(task.icon || "📌")}</span>
+                <span class="task-icon-badge" title="追蹤事項圖示">${escapeHtml(sanitizeReadableText(task.icon) || "📌")}</span>
                 <span class="tag-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
                 <span class="tag-pill tag-stage">${escapeHtml(task.stage || "報價／議價中")}</span>
                 <span class="category-badge">${escapeHtml(task.category)}</span>
@@ -5345,7 +5402,7 @@
               </div>
 
               <div class="task-row-title-line">
-                <h3 class="task-row-subject">${escapeHtml(task.subject)}</h3>
+                <h3 class="task-row-subject">${escapeHtml(sanitizeReadableText(task.subject))}</h3>
                 <a href="${escapeHtml(task.gmailUrl || "https://mail.google.com/")}" target="_blank" rel="noopener noreferrer" class="gmail-link-btn">
                   Gmail 原信 ↗
                 </a>
@@ -5840,9 +5897,9 @@ Best regards,`;
         ? blockedTasks
             .map(
               (bt) => `
-              <div class="drilldown-item" style="border-left:4px solid var(--accent-danger);">
+              <div class="drilldown-item" style="min-width:0;" style="border-left:4px solid var(--accent-danger);">
                 <div>
-                  <div style="font-weight:700; font-size:13.5px;">${escapeHtml(bt.icon || "📌")} ${escapeHtml(bt.subject)}</div>
+                  <div style="font-weight:700; font-size:13.5px; min-width:0; overflow-wrap:anywhere; word-break:break-word;">${escapeHtml(sanitizeReadableText(bt.icon) || "📌")} ${escapeHtml(sanitizeReadableText(bt.subject))}</div>
                   <div style="font-size:12px; color:var(--accent-danger); font-weight:600; margin-top:2px;">
                     ⚠ ${escapeHtml(bt.blocker || "已超過預計追蹤時間，待推進")}
                   </div>
@@ -5908,9 +5965,9 @@ Best regards,`;
             .map((m) => {
               const b = getDaysBadgeInfo(m);
               return `
-                <div class="drilldown-item">
+                <div class="drilldown-item" style="min-width:0;">
                   <div>
-                    <div style="font-weight:700; font-size:13.5px;">${escapeHtml(m.icon || "📌")} ${escapeHtml(m.subject)}</div>
+                    <div style="font-weight:700; font-size:13.5px; min-width:0; overflow-wrap:anywhere; word-break:break-word;">${escapeHtml(sanitizeReadableText(m.icon) || "📌")} ${escapeHtml(sanitizeReadableText(m.subject))}</div>
                     <div style="font-size:12px; color:var(--text-secondary);">
                       ${escapeHtml(m.clientName)}｜下一步：${escapeHtml(m.nextStep || "--")}
                     </div>
@@ -6741,6 +6798,15 @@ Best regards,`;
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function closeModalOnBackdrop(event, id) { if (event.target.id === id) closeModal(id); }
+
+    function sanitizeReadableText(val) {
+      let s = String(val || "");
+      // Replace raw <img ...> tags or base64 data URIs with a clean flag/icon or short label
+      s = s.replace(/<img[^>]*alt=["']([^"']*)["'][^>]*>/gi, (_, altTxt) => altTxt ? `【${altTxt}】` : "");
+      s = s.replace(/<img[^>]*>/gi, "");
+      s = s.replace(/data:image\/[a-zA-Z0-9+.-]+;base64,[A-Za-z0-9+/=]+/g, "[圖片]");
+      return s.trim();
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -8516,12 +8582,86 @@ Best regards,`;
       showToast(addedCount > 0 ? `已帶入 ${addedCount} 家看板客戶至客戶資料庫` : "已同步追蹤看板中的窗口 Email 至客戶資料庫");
     }
 
-    function openCrmCompanyModal(companyId) {
+    let crmEditMode = "company";
+    let crmTargetContactId = "";
+    let pendingDeleteAction = null;
+
+    function requestConfirmDelete(kind, id, messageText) {
+      pendingDeleteAction = { kind, id };
+      const msgEl = document.getElementById("confirmDeleteMessage");
+      if (msgEl) msgEl.textContent = messageText || "是否確定要刪除？";
+      openModal("confirmDeleteModal");
+    }
+
+    function executeConfirmedDelete() {
+      if (!pendingDeleteAction) return;
+      const { kind, id } = pendingDeleteAction;
+      pendingDeleteAction = null;
+      closeModal("confirmDeleteModal");
+
+      if (kind === "company") {
+        const list = ensureCrmClientsInitialized();
+        state.crmClients = list.filter((c) => c.id !== id);
+        saveState();
+        closeModal("crmCompanyModal");
+        renderCrmRagicTab();
+        showToast("已刪除客戶公司紀錄");
+        return;
+      }
+
+      if (kind === "contact") {
+        const compId = document.getElementById("crmEditCompanyIdHidden").value;
+        const list = ensureCrmClientsInitialized();
+        const comp = list.find((c) => c.id === compId);
+        if (comp && Array.isArray(comp.contacts)) {
+          if (comp.contacts.length <= 1) {
+            showToast("公司至少需保留一位窗口，若要整筆移除請刪除公司");
+            return;
+          }
+          comp.contacts = comp.contacts.filter((ct) => ct.id !== id);
+          if (!comp.contacts.some((ct) => ct.id === comp.activeContactId)) {
+            comp.activeContactId = comp.contacts[0].id;
+          }
+          saveState();
+          closeModal("crmCompanyModal");
+          renderCrmRagicTab();
+          showToast("已刪除該窗口資料");
+        }
+      }
+    }
+
+    function deleteCurrentEditingCrmItem() {
+      const compId = document.getElementById("crmEditCompanyIdHidden").value;
+      const compName = (document.getElementById("crmCompanyNameInput").value || "此項目").trim();
+      if (!compId) {
+        closeModal("crmCompanyModal");
+        return;
+      }
+      if (crmEditMode === "contact" && crmTargetContactId) {
+        const list = ensureCrmClientsInitialized();
+        const comp = list.find((c) => c.id === compId);
+        const ct = comp && Array.isArray(comp.contacts) ? comp.contacts.find((x) => x.id === crmTargetContactId) : null;
+        const label = ct ? `${ct.title || "窗口"}：${ct.name || ""}` : "此窗口";
+        requestConfirmDelete("contact", crmTargetContactId, `確定要刪除「${compName}」的「${label}」窗口嗎？`);
+        return;
+      }
+      requestConfirmDelete("company", compId, `確定要刪除公司「${compName}」及旗下所有窗口資料嗎？`);
+    }
+
+    function openCrmCompanyModal(companyId, mode = "company", contactId = "") {
+      crmEditMode = mode === "contact" ? "contact" : "company";
+      crmTargetContactId = contactId || "";
       const list = ensureCrmClientsInitialized();
       const comp = companyId ? list.find((c) => c.id === companyId) : null;
 
       document.getElementById("crmEditCompanyIdHidden").value = comp ? comp.id : "";
-      document.getElementById("crmCompanyModalTitle").textContent = comp ? `編輯客戶公司 — ${comp.companyName}` : "新增客戶公司與窗口";
+      if (crmEditMode === "contact" && comp) {
+        const targetCt = (comp.contacts || []).find((x) => x.id === crmTargetContactId) || (comp.contacts || [])[0];
+        crmTargetContactId = targetCt ? targetCt.id : "";
+        document.getElementById("crmCompanyModalTitle").textContent = `編輯窗口 — ${comp.companyName}${targetCt ? `（${targetCt.title || "窗口"}：${targetCt.name || ""}）` : ""}`;
+      } else {
+        document.getElementById("crmCompanyModalTitle").textContent = comp ? `編輯客戶公司 — ${comp.companyName}` : "新增客戶公司與窗口";
+      }
       document.getElementById("crmCompanyNameInput").value = comp ? (comp.companyName || "") : "";
       document.getElementById("crmRelationTypeSelect").value = comp ? (comp.relationType || "現有客戶") : "現有客戶";
       const initRegion = comp ? (comp.region || "") : "";
@@ -8585,7 +8725,8 @@ Best regards,`;
                   date: ex.date || "",
                   desc: ex.desc || "",
                   result: ex.result || "",
-                  remark: ex.remark || ""
+                  remark: ex.remark || "",
+                  photoUrl: ex.photoUrl || ""
                 }))
               : []
           }))
@@ -8605,6 +8746,55 @@ Best regards,`;
 
       renderCrmModalCustomFields();
       renderCrmModalContacts();
+      const companySectionIds = [
+        "crmCompanyNameInput",
+        "crmRelationTypeSelect",
+        "crmRegionPickerTrigger",
+        "crmCompanyStageInput",
+        "crmCompanyIndustryInput",
+        "crmCompanyHeadcountInput",
+        "crmCompanyLeadSourceInput",
+        "crmCompanyCampaignInput",
+        "crmCompanyCodeInput",
+        "crmCompanyOwnerInput",
+        "crmCompanyLeadStatusInput",
+        "crmCompanyCityDistrictInput",
+        "crmCompanyZipCodeInput",
+        "crmCompanyStreetAddressInput",
+        "crmCompanyFullAddressInput",
+        "crmPaymentTermsSelect",
+        "crmCompanyWebsiteInput",
+        "crmProductLinesChips",
+        "crmCompanyPhotoFile",
+        "crmModalCustomFieldsList"
+      ];
+      const isContactOnly = (crmEditMode === "contact" && Boolean(comp));
+      const isCompanyOnly = (crmEditMode === "company" && Boolean(comp));
+      companySectionIds.forEach((elId) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        const wrapField = el.closest(".form-field");
+        if (wrapField) wrapField.style.display = isContactOnly ? "none" : "";
+      });
+      const contactsWrap = document.getElementById("crmModalContactsContainer");
+      const contactsHeadingWrap = contactsWrap ? contactsWrap.previousElementSibling : null;
+      const contactsDivider = contactsHeadingWrap ? contactsHeadingWrap.previousElementSibling : null;
+      if (contactsHeadingWrap) contactsHeadingWrap.style.display = isCompanyOnly ? "none" : "";
+      if (contactsDivider && contactsDivider.tagName === "HR") contactsDivider.style.display = isCompanyOnly ? "none" : "";
+      if (contactsWrap) {
+        contactsWrap.style.display = isCompanyOnly ? "none" : "";
+        const allCards = Array.from(contactsWrap.children || []);
+        if (isContactOnly && crmTargetContactId) {
+          const idxMatch = crmDraftContacts.findIndex((c) => c.id === crmTargetContactId);
+          allCards.forEach((cardEl, idx) => {
+            cardEl.style.display = (idx === idxMatch) ? "" : "none";
+          });
+        } else {
+          allCards.forEach((cardEl) => {
+            cardEl.style.display = "";
+          });
+        }
+      }
       openModal("crmCompanyModal");
     }
 
@@ -8680,7 +8870,7 @@ Best regards,`;
       const wrap = document.getElementById("crmModalContactsContainer");
       if (!wrap) return;
       wrap.innerHTML = crmDraftContacts.map((ct, idx) => `
-        <div class="drilldown-item" style="flex-direction:column; align-items:stretch; gap:8px;">
+        <div class="drilldown-item" style="min-width:0;" style="flex-direction:column; align-items:stretch; gap:8px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <strong>窗口 ${idx + 1}（職稱小分頁）</strong>
             <button type="button" class="btn btn-sm" onclick="removeCrmContactDraftRow(${idx})">移除窗口</button>
@@ -8712,16 +8902,26 @@ Best regards,`;
           </div>
           <div style="margin-top:4px; padding:8px 10px; border-radius:9px; background:var(--bg-surface); border:1px dashed var(--border-strong);">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-              <strong style="font-size:12px;">交流整理（日期、敘述、結果、備註）</strong>
+              <strong style="font-size:12px;">交流整理（日期、敘述、結果、備註、照片）</strong>
               <button type="button" class="btn btn-sm" onclick="addCrmContactExchangeRow(${idx})">+ 新增交流紀錄</button>
             </div>
             <div class="drilldown-list">
               ${(Array.isArray(ct.exchanges) ? ct.exchanges : []).map((ex, eIdx) => `
-                <div style="display:grid; grid-template-columns:135px 1fr 1fr 1fr auto; gap:6px; align-items:center;">
+                <div style="display:grid; grid-template-columns:135px 1fr 1fr 1fr 140px auto; gap:6px; align-items:center;">
                   <input type="date" class="text-input" value="${escapeHtml(ex.date || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'date', this.value)" />
                   <input type="text" class="text-input" placeholder="敘述" value="${escapeHtml(ex.desc || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'desc', this.value)" />
                   <input type="text" class="text-input" placeholder="結果" value="${escapeHtml(ex.result || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'result', this.value)" />
                   <input type="text" class="text-input" placeholder="備註" value="${escapeHtml(ex.remark || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'remark', this.value)" />
+                  <div style="display:flex; align-items:center; gap:4px;">
+                    <label class="btn btn-sm" style="padding:5px 8px; cursor:pointer; white-space:nowrap;">
+                      <span>${ex.photoUrl ? "換照" : "放照"}</span>
+                      <input type="file" accept="image/*" style="display:none;" onchange="handleCrmExchangePhotoUpload(event, ${idx}, ${eIdx})" />
+                    </label>
+                    ${ex.photoUrl
+                      ? `<img src="${escapeHtml(ex.photoUrl)}" alt="交流照片" title="點選放大" style="width:28px; height:28px; border-radius:6px; object-fit:cover; cursor:pointer; border:1px solid var(--border-strong);" onclick="openPhotoLightbox('${escapeJs(ex.photoUrl)}', '${escapeJs((ex.date || '') + ' ' + (ex.desc || '交流照片'))}', '${escapeJs(ex.result || '')}')" />`
+                      : `<span style="font-size:11px; color:var(--text-muted);">無</span>`
+                    }
+                  </div>
                   <button type="button" class="btn btn-sm" onclick="removeCrmContactExchangeRow(${idx}, ${eIdx})">✕</button>
                 </div>
               `).join("")}
@@ -8785,12 +8985,13 @@ Best regards,`;
           note: (c.note || "").trim(),
           caution: (c.caution || "").trim(),
           exchanges: (Array.isArray(c.exchanges) ? c.exchanges : [])
-            .filter((ex) => (ex.date || "").trim() || (ex.desc || "").trim() || (ex.result || "").trim() || (ex.remark || "").trim())
+            .filter((ex) => (ex.date || "").trim() || (ex.desc || "").trim() || (ex.result || "").trim() || (ex.remark || "").trim() || (ex.photoUrl || "").trim())
             .map((ex) => ({
               date: (ex.date || "").trim(),
               desc: (ex.desc || "").trim(),
               result: (ex.result || "").trim(),
-              remark: (ex.remark || "").trim()
+              remark: (ex.remark || "").trim(),
+              photoUrl: (ex.photoUrl || "").trim()
             }))
         }));
 
@@ -8911,6 +9112,38 @@ Best regards,`;
       if (!crmDraftContacts[contactIdx] || !Array.isArray(crmDraftContacts[contactIdx].exchanges)) return;
       if (!crmDraftContacts[contactIdx].exchanges[exIdx]) return;
       crmDraftContacts[contactIdx].exchanges[exIdx][field] = val;
+    }
+
+    function handleCrmExchangePhotoUpload(event, contactIdx, exIdx) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!crmDraftContacts[contactIdx] || !Array.isArray(crmDraftContacts[contactIdx].exchanges) || !crmDraftContacts[contactIdx].exchanges[exIdx]) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        crmDraftContacts[contactIdx].exchanges[exIdx].photoUrl = e.target.result || "";
+        renderCrmModalContacts();
+        const contactsWrap = document.getElementById("crmModalContactsContainer");
+        if (contactsWrap && crmEditMode === "contact" && crmTargetContactId) {
+          const allCards = Array.from(contactsWrap.children || []);
+          const idxMatch = crmDraftContacts.findIndex((c) => c.id === crmTargetContactId);
+          allCards.forEach((cardEl, idx) => {
+            cardEl.style.display = (idx === idxMatch) ? "" : "none";
+          });
+        }
+        showToast("已加入交流照片");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function openPhotoLightbox(photoUrl, titleText, metaText) {
+      if (!photoUrl) return;
+      const imgEl = document.getElementById("photoLightboxImg");
+      const titleEl = document.getElementById("photoLightboxTitle");
+      const metaEl = document.getElementById("photoLightboxMeta");
+      if (imgEl) imgEl.src = photoUrl;
+      if (titleEl) titleEl.textContent = titleText || "交流照片檢視";
+      if (metaEl) metaEl.textContent = metaText || "";
+      openModal("photoLightboxModal");
     }
 
 
@@ -9043,6 +9276,39 @@ Best regards,`;
       renderCrmRagicTab();
     }
 
+    const CRM_COUNTRY_FLAGS = {
+      "台灣": "🇹🇼", "taiwan": "🇹🇼",
+      "日本": "🇯🇵", "japan": "🇯🇵",
+      "韓國": "🇰🇷", "korea": "🇰🇷", "south korea": "🇰🇷",
+      "中國": "🇨🇳", "china": "🇨🇳",
+      "美國": "🇺🇸", "usa": "🇺🇸", "united states": "🇺🇸",
+      "加拿大": "🇨🇦", "canada": "🇨🇦",
+      "德國": "🇩🇪", "germany": "🇩🇪",
+      "義大利": "🇮🇹", "italy": "🇮🇹",
+      "西班牙": "🇪🇸", "spain": "🇪🇸",
+      "英國": "🇬🇧", "uk": "🇬🇧", "united kingdom": "🇬🇧",
+      "法國": "🇫🇷", "france": "🇫🇷",
+      "荷蘭": "🇳🇱", "netherlands": "🇳🇱",
+      "澳洲": "🇦🇺", "australia": "🇦🇺",
+      "紐西蘭": "🇳🇿", "new zealand": "🇳🇿",
+      "印度": "🇮🇳", "india": "🇮🇳",
+      "新加坡": "🇸🇬", "singapore": "🇸🇬",
+      "馬來西亞": "🇲🇾", "malaysia": "🇲🇾",
+      "泰國": "🇹🇭", "thailand": "🇹🇭",
+      "越南": "🇻🇳", "vietnam": "🇻🇳",
+      "巴西": "🇧🇷", "brazil": "🇧🇷",
+      "墨西哥": "🇲🇽", "mexico": "🇲🇽"
+    };
+
+    function getCrmCountryFlagEmoji(regionText) {
+      const s = String(regionText || "").trim().toLowerCase();
+      if (!s) return "🌐";
+      for (const [k, em] of Object.entries(CRM_COUNTRY_FLAGS)) {
+        if (s.includes(k.toLowerCase())) return em;
+      }
+      return "🌐";
+    }
+
     function renderCrmRagicTab() {
       const container = document.getElementById("crmCompaniesListContainer");
       const badge = document.getElementById("crmCompanyCountBadge");
@@ -9127,6 +9393,7 @@ Best regards,`;
                     <th>敘述</th>
                     <th>結果</th>
                     <th>備註</th>
+                    <th>照片</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -9136,6 +9403,12 @@ Best regards,`;
                       <td>${escapeHtml(ex.desc || "--")}</td>
                       <td>${escapeHtml(ex.result || "--")}</td>
                       <td>${escapeHtml(ex.remark || "--")}</td>
+                      <td>
+                        ${ex.photoUrl
+                          ? `<img src="${escapeHtml(ex.photoUrl)}" alt="交流照片" title="點選放大觀賞" style="width:42px; height:42px; border-radius:7px; object-fit:cover; cursor:pointer; border:1px solid var(--border-strong);" onclick="openPhotoLightbox('${escapeJs(ex.photoUrl)}', '${escapeJs(comp.companyName + ' - ' + (activeCt.name || ''))}', '${escapeJs((ex.date || '') + '｜' + (ex.desc || '') + (ex.result ? '（' + ex.result + '）' : ''))}')" />`
+                          : "--"
+                        }
+                      </td>
                     </tr>
                   `).join("")}
                 </tbody>
@@ -9189,7 +9462,7 @@ Best regards,`;
                   <span class="crm-rel-badge ${relCls}">${escapeHtml(comp.relationType || "現有客戶")}</span>
                   <span class="tag-pill tag-stage">${escapeHtml(comp.stage || "初次聯繫")}</span>
                   <span class="category-badge">${escapeHtml(compIndustryVal)}</span>
-                  <span>${escapeHtml(comp.region || "--")}</span>
+                  <span>${getCrmCountryFlagEmoji(comp.region)} ${escapeHtml(comp.region || "--")}</span>
                 </div>
                 <div class="task-row-title-line">
                   <h3 class="task-row-subject">${escapeHtml(comp.companyName)}</h3>
@@ -9202,8 +9475,9 @@ Best regards,`;
                 </div>
               </div>
               <div class="task-row-right">
-                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}')">✎ 編輯公司與窗口</button>
-                <button type="button" class="btn btn-sm" onclick="deleteCrmCompany('${escapeJs(comp.id)}')">刪除</button>
+                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'company')">✎ 編輯公司</button>
+                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'contact', '${escapeJs(activeCt.id)}')">✎ 編輯窗口</button>
+                
               </div>
             </div>
           `;
@@ -9234,8 +9508,9 @@ Best regards,`;
               </div>
 
               <div class="action-group">
-                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}')">✎ 編輯公司與窗口</button>
-                <button type="button" class="btn btn-sm" onclick="deleteCrmCompany('${escapeJs(comp.id)}')">刪除</button>
+                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'company')">✎ 編輯公司</button>
+                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'contact', '${escapeJs(activeCt.id)}')">✎ 編輯窗口</button>
+                
               </div>
             </div>
 
@@ -9247,7 +9522,13 @@ Best regards,`;
               ${subtabsHtml}
             </div>
 
-            <div class="crm-contact-detail-panel">
+            <div class="crm-contact-detail-panel" style="position:relative;">
+              <button
+                type="button"
+                class="btn btn-sm"
+                style="position:absolute; top:10px; right:10px;"
+                onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'contact', '${escapeJs(activeCt.id)}')"
+              >✎ 編輯</button>
               ${activeCt.photoUrl
                 ? `<img src="${escapeHtml(activeCt.photoUrl)}" alt="${escapeHtml(activeCt.name)}" class="crm-contact-photo" />`
                 : `<div class="crm-contact-photo-mono">${ctMonoChar}</div>`
