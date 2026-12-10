@@ -2772,6 +2772,10 @@
             oninput="renderCrmRagicTab()"
           />
 
+          <div class="action-group" style="margin-right:4px;">
+            <button type="button" id="crmViewCardsBtn" class="btn btn-sm btn-soft" onclick="setCrmViewMode('cards')">卡片式</button>
+            <button type="button" id="crmViewListBtn" class="btn btn-sm" onclick="setCrmViewMode('list')">列表示</button>
+          </div>
           <button type="button" class="btn btn-sm" onclick="importClientsFromBoardTasks()">↻ 帶入看板客戶</button>
           <button type="button" class="btn btn-sm btn-primary" onclick="openCrmCompanyModal(null)">+ 新增客戶公司</button>
         </div>
@@ -3319,6 +3323,66 @@
           <label for="crmCompanyStageInput">CRM 跟進階段</label>
           <input type="text" id="crmCompanyStageInput" class="text-input" placeholder="例如：報價／議價中 或 初次聯繫" />
         </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="crmCompanyIndustryInput">產業</label>
+          <input type="text" id="crmCompanyIndustryInput" class="text-input" placeholder="例如：半導體 / 工業電腦" />
+        </div>
+        <div class="form-field">
+          <label for="crmCompanyHeadcountInput">公司人數</label>
+          <input type="text" id="crmCompanyHeadcountInput" class="text-input" placeholder="例如：500-1000人" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="crmCompanyLeadSourceInput">潛在客戶來源</label>
+          <input type="text" id="crmCompanyLeadSourceInput" class="text-input" placeholder="例如：參展" />
+        </div>
+        <div class="form-field">
+          <label for="crmCompanyCampaignInput">來自行銷活動</label>
+          <input type="text" id="crmCompanyCampaignInput" class="text-input" placeholder="例如：Computex" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="crmCompanyCodeInput">客戶編號</label>
+          <input type="text" id="crmCompanyCodeInput" class="text-input" placeholder="例如：CUS-001" />
+        </div>
+        <div class="form-field">
+          <label for="crmCompanyOwnerInput">負責人</label>
+          <input type="text" id="crmCompanyOwnerInput" class="text-input" placeholder="例如：負責業務姓名" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="crmCompanyLeadStatusInput">狀態</label>
+          <input type="text" id="crmCompanyLeadStatusInput" class="text-input" placeholder="例如：合格" />
+        </div>
+        <div class="form-field">
+          <label for="crmCompanyCityDistrictInput">縣市及鄉鎮市區</label>
+          <input type="text" id="crmCompanyCityDistrictInput" class="text-input" placeholder="例如：新竹市東區" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="crmCompanyZipCodeInput">郵遞區號</label>
+          <input type="text" id="crmCompanyZipCodeInput" class="text-input" placeholder="例如：300" />
+        </div>
+        <div class="form-field">
+          <label for="crmCompanyStreetAddressInput">地址</label>
+          <input type="text" id="crmCompanyStreetAddressInput" class="text-input" placeholder="例如：力行六路8號" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="crmCompanyFullAddressInput">完整地址</label>
+        <input type="text" id="crmCompanyFullAddressInput" class="text-input" placeholder="例如：300新竹市東區力行六路8號" />
       </div>
 
       <div class="form-grid">
@@ -8463,6 +8527,18 @@ Best regards,`;
       const initRegion = comp ? (comp.region || "") : "";
       document.getElementById("crmCompanyRegionInput").value = initRegion;
       document.getElementById("crmCompanyStageInput").value = comp ? (comp.stage || "初次聯繫") : "初次聯繫";
+      const firstCt = comp && Array.isArray(comp.contacts) && comp.contacts[0] ? comp.contacts[0] : {};
+      document.getElementById("crmCompanyIndustryInput").value = comp ? (comp.industry || firstCt.industry || "") : "";
+      document.getElementById("crmCompanyHeadcountInput").value = comp ? (comp.headcount || firstCt.headcount || "") : "";
+      document.getElementById("crmCompanyLeadSourceInput").value = comp ? (comp.leadSource || firstCt.leadSource || "") : "";
+      document.getElementById("crmCompanyCampaignInput").value = comp ? (comp.campaign || firstCt.campaign || "") : "";
+      document.getElementById("crmCompanyCodeInput").value = comp ? (comp.code || firstCt.code || "") : "";
+      document.getElementById("crmCompanyOwnerInput").value = comp ? (comp.owner || firstCt.owner || "") : "";
+      document.getElementById("crmCompanyLeadStatusInput").value = comp ? (comp.leadStatus || firstCt.leadStatus || "") : "";
+      document.getElementById("crmCompanyCityDistrictInput").value = comp ? (comp.cityDistrict || firstCt.cityDistrict || "") : "";
+      document.getElementById("crmCompanyZipCodeInput").value = comp ? (comp.zipCode || firstCt.zipCode || "") : "";
+      document.getElementById("crmCompanyStreetAddressInput").value = comp ? (comp.streetAddress || firstCt.streetAddress || "") : "";
+      document.getElementById("crmCompanyFullAddressInput").value = comp ? (comp.fullAddress || firstCt.fullAddress || "") : "";
       document.getElementById("crmPaymentTermsSelect").value = comp ? (comp.paymentTerms || "") : "";
       document.getElementById("crmCompanyWebsiteInput").value = comp ? (comp.website || "") : "";
       crmDraftProductLines = comp && Array.isArray(comp.productLines) ? [...comp.productLines] : [];
@@ -8625,27 +8701,7 @@ Best regards,`;
             <input type="text" class="text-input" placeholder="部門" value="${escapeHtml(ct.department || '')}" oninput="crmDraftContacts[${idx}].department = this.value" />
             <input type="text" class="text-input" placeholder="直屬主管" value="${escapeHtml(ct.supervisor || '')}" oninput="crmDraftContacts[${idx}].supervisor = this.value" />
           </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="產業" value="${escapeHtml(ct.industry || '')}" oninput="crmDraftContacts[${idx}].industry = this.value" />
-            <input type="text" class="text-input" placeholder="公司人數" value="${escapeHtml(ct.headcount || '')}" oninput="crmDraftContacts[${idx}].headcount = this.value" />
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="潛在客戶來源（例如：參展）" value="${escapeHtml(ct.leadSource || '')}" oninput="crmDraftContacts[${idx}].leadSource = this.value" />
-            <input type="text" class="text-input" placeholder="來自行銷活動（例如：Computex）" value="${escapeHtml(ct.campaign || '')}" oninput="crmDraftContacts[${idx}].campaign = this.value" />
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="客戶編號" value="${escapeHtml(ct.code || '')}" oninput="crmDraftContacts[${idx}].code = this.value" />
-            <input type="text" class="text-input" placeholder="負責人" value="${escapeHtml(ct.owner || '')}" oninput="crmDraftContacts[${idx}].owner = this.value" />
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="狀態（例如：合格）" value="${escapeHtml(ct.leadStatus || '')}" oninput="crmDraftContacts[${idx}].leadStatus = this.value" />
-            <input type="text" class="text-input" placeholder="縣市及鄉鎮市區" value="${escapeHtml(ct.cityDistrict || '')}" oninput="crmDraftContacts[${idx}].cityDistrict = this.value" />
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="郵遞區號" value="${escapeHtml(ct.zipCode || '')}" oninput="crmDraftContacts[${idx}].zipCode = this.value" />
-            <input type="text" class="text-input" placeholder="地址" value="${escapeHtml(ct.streetAddress || '')}" oninput="crmDraftContacts[${idx}].streetAddress = this.value" />
-          </div>
-          <input type="text" class="text-input" placeholder="完整地址" value="${escapeHtml(ct.fullAddress || '')}" oninput="crmDraftContacts[${idx}].fullAddress = this.value" />
+
           <div class="action-group">
             <input type="file" accept="image/*" class="text-input" style="flex:1;" onchange="handleDraftContactPhotoUpload(event, ${idx})" />
             <input type="text" class="text-input" style="flex:1;" placeholder="窗口照片網址（選填）" value="${escapeHtml(ct.photoUrl)}" oninput="crmDraftContacts[${idx}].photoUrl = this.value" />
@@ -8686,6 +8742,17 @@ Best regards,`;
       const relationType = document.getElementById("crmRelationTypeSelect").value || "現有客戶";
       const region = (document.getElementById("crmCompanyRegionInput").value || "").trim();
       const stage = (document.getElementById("crmCompanyStageInput").value || "").trim() || "初次聯繫";
+      const industry = (document.getElementById("crmCompanyIndustryInput").value || "").trim();
+      const headcount = (document.getElementById("crmCompanyHeadcountInput").value || "").trim();
+      const leadSource = (document.getElementById("crmCompanyLeadSourceInput").value || "").trim();
+      const campaign = (document.getElementById("crmCompanyCampaignInput").value || "").trim();
+      const code = (document.getElementById("crmCompanyCodeInput").value || "").trim();
+      const owner = (document.getElementById("crmCompanyOwnerInput").value || "").trim();
+      const leadStatus = (document.getElementById("crmCompanyLeadStatusInput").value || "").trim();
+      const cityDistrict = (document.getElementById("crmCompanyCityDistrictInput").value || "").trim();
+      const zipCode = (document.getElementById("crmCompanyZipCodeInput").value || "").trim();
+      const streetAddress = (document.getElementById("crmCompanyStreetAddressInput").value || "").trim();
+      const fullAddress = (document.getElementById("crmCompanyFullAddressInput").value || "").trim();
       const paymentTerms = (document.getElementById("crmPaymentTermsSelect").value || "").trim();
       const website = (document.getElementById("crmCompanyWebsiteInput").value || "").trim();
       const productLines = [...crmDraftProductLines];
@@ -8746,6 +8813,17 @@ Best regards,`;
           comp.relationType = relationType;
           comp.region = region;
           comp.stage = stage;
+          comp.industry = industry;
+          comp.headcount = headcount;
+          comp.leadSource = leadSource;
+          comp.campaign = campaign;
+          comp.code = code;
+          comp.owner = owner;
+          comp.leadStatus = leadStatus;
+          comp.cityDistrict = cityDistrict;
+          comp.zipCode = zipCode;
+          comp.streetAddress = streetAddress;
+          comp.fullAddress = fullAddress;
           comp.paymentTerms = paymentTerms;
           comp.website = website;
           comp.productLines = productLines;
@@ -8763,6 +8841,17 @@ Best regards,`;
           relationType,
           region,
           stage,
+          industry,
+          headcount,
+          leadSource,
+          campaign,
+          code,
+          owner,
+          leadStatus,
+          cityDistrict,
+          zipCode,
+          streetAddress,
+          fullAddress,
           paymentTerms,
           website,
           productLines,
@@ -8944,6 +9033,16 @@ Best regards,`;
       }).join("");
     }
 
+    function setCrmViewMode(mode) {
+      state.crmViewMode = mode === "list" ? "list" : "cards";
+      const cBtn = document.getElementById("crmViewCardsBtn");
+      const lBtn = document.getElementById("crmViewListBtn");
+      if (cBtn) cBtn.classList.toggle("btn-soft", state.crmViewMode !== "list");
+      if (lBtn) lBtn.classList.toggle("btn-soft", state.crmViewMode === "list");
+      saveState();
+      renderCrmRagicTab();
+    }
+
     function renderCrmRagicTab() {
       const container = document.getElementById("crmCompaniesListContainer");
       const badge = document.getElementById("crmCompanyCountBadge");
@@ -9045,6 +9144,71 @@ Best regards,`;
           `
           : `<div style="margin-top:10px; font-size:12px; color:var(--text-muted);">交流整理（子表格）：尚無過去交流紀錄，可按「✎ 編輯公司與窗口」新增。</div>`;
 
+        const compIndustryVal = comp.industry || activeCt.industry || "--";
+        const compHeadcountVal = comp.headcount || activeCt.headcount || "--";
+        const compLeadSourceVal = comp.leadSource || activeCt.leadSource || "--";
+        const compCampaignVal = comp.campaign || activeCt.campaign || "--";
+        const compCodeVal = comp.code || activeCt.code || "--";
+        const compOwnerVal = comp.owner || activeCt.owner || "--";
+        const compLeadStatusVal = comp.leadStatus || activeCt.leadStatus || "--";
+        const compCityDistrictVal = comp.cityDistrict || activeCt.cityDistrict || "--";
+        const compZipCodeVal = comp.zipCode || activeCt.zipCode || "--";
+        const compStreetAddrVal = comp.streetAddress || activeCt.streetAddress || "--";
+        const compFullAddrVal = comp.fullAddress || activeCt.fullAddress || "--";
+
+        const companyInfoBlockHtml = `
+          <div style="padding:10px 12px; border-radius:11px; background:var(--bg-info); border:1px solid var(--border-color); font-size:12.5px;">
+            <div style="font-weight:700; margin-bottom:6px; color:var(--accent-primary);">公司基本資料與地址</div>
+            <div class="crm-kv-grid">
+              <div><strong>產業：</strong>${escapeHtml(compIndustryVal)}</div>
+              <div><strong>公司人數：</strong>${escapeHtml(compHeadcountVal)}</div>
+              <div><strong>潛在客戶來源：</strong>${escapeHtml(compLeadSourceVal)}</div>
+              <div><strong>來自行銷活動：</strong>${escapeHtml(compCampaignVal)}</div>
+              <div><strong>客戶編號：</strong>${escapeHtml(compCodeVal)}</div>
+              <div><strong>負責人：</strong>${escapeHtml(compOwnerVal)}</div>
+              <div><strong>狀態：</strong>${escapeHtml(compLeadStatusVal)}</div>
+              <div><strong>縣市及鄉鎮市區：</strong>${escapeHtml(compCityDistrictVal)}</div>
+              <div><strong>郵遞區號：</strong>${escapeHtml(compZipCodeVal)}</div>
+              <div><strong>地址：</strong>${escapeHtml(compStreetAddrVal)}</div>
+            </div>
+            <div style="margin-top:6px;"><strong>完整地址：</strong>${escapeHtml(compFullAddrVal)}</div>
+          </div>
+        `;
+
+        const isListView = state.crmViewMode === "list";
+        const cBtnEl = document.getElementById("crmViewCardsBtn");
+        const lBtnEl = document.getElementById("crmViewListBtn");
+        if (cBtnEl) cBtnEl.classList.toggle("btn-soft", !isListView);
+        if (lBtnEl) lBtnEl.classList.toggle("btn-soft", isListView);
+
+        if (isListView) {
+          return `
+            <div class="task-row-card">
+              <div class="task-row-main">
+                <div class="task-row-top">
+                  <span class="crm-rel-badge ${relCls}">${escapeHtml(comp.relationType || "現有客戶")}</span>
+                  <span class="tag-pill tag-stage">${escapeHtml(comp.stage || "初次聯繫")}</span>
+                  <span class="category-badge">${escapeHtml(compIndustryVal)}</span>
+                  <span>${escapeHtml(comp.region || "--")}</span>
+                </div>
+                <div class="task-row-title-line">
+                  <h3 class="task-row-subject">${escapeHtml(comp.companyName)}</h3>
+                  <span class="brand-meta">編號：${escapeHtml(compCodeVal)}｜負責人：${escapeHtml(compOwnerVal)}</span>
+                </div>
+                <div class="task-row-submeta">
+                  <span>主窗口：${escapeHtml(activeCt.name || "--")}（${escapeHtml(activeCt.title || "--")}）</span>
+                  <span>Email：${escapeHtml(activeCt.email || "--")}</span>
+                  <span>地址：${escapeHtml(compFullAddrVal)}</span>
+                </div>
+              </div>
+              <div class="task-row-right">
+                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}')">✎ 編輯公司與窗口</button>
+                <button type="button" class="btn btn-sm" onclick="deleteCrmCompany('${escapeJs(comp.id)}')">刪除</button>
+              </div>
+            </div>
+          `;
+        }
+
         return `
           <article class="crm-company-card">
             <div class="crm-company-top">
@@ -9077,6 +9241,8 @@ Best regards,`;
 
             ${customHtml}
 
+            ${companyInfoBlockHtml}
+
             <div class="crm-contact-subtabs" role="tablist" aria-label="${escapeHtml(comp.companyName)} 窗口職稱分頁">
               ${subtabsHtml}
             </div>
@@ -9089,30 +9255,14 @@ Best regards,`;
               <div>
                 <div class="crm-kv-grid">
                   <div><strong>姓名：</strong>${escapeHtml(activeCt.name || "--")}</div>
-                  <div><strong>部門：</strong>${escapeHtml(activeCt.department || "--")}</div>
-                  <div><strong>客戶編號：</strong>${escapeHtml(activeCt.code || "--")}</div>
                   <div><strong>職稱：</strong>${escapeHtml(activeCt.title || "--")}</div>
+                  <div><strong>部門：</strong>${escapeHtml(activeCt.department || "--")}</div>
                   <div><strong>直屬主管：</strong>${escapeHtml(activeCt.supervisor || "--")}</div>
-                  <div><strong>負責人：</strong>${escapeHtml(activeCt.owner || "--")}</div>
                   <div><strong>E-mail：</strong>${escapeHtml(activeCt.email || "--")}</div>
-                  <div><strong>產業：</strong>${escapeHtml(activeCt.industry || "--")}</div>
-                  <div><strong>上次聯絡日期：</strong>${escapeHtml(latestContactDate)}</div>
                   <div><strong>聯絡電話：</strong>${escapeHtml(activeCt.phone || "--")}</div>
-                  <div><strong>公司人數：</strong>${escapeHtml(activeCt.headcount || "--")}</div>
-                  <div><strong>狀態：</strong>${escapeHtml(activeCt.leadStatus || "--")}</div>
                   <div><strong>手機：</strong>${escapeHtml(activeCt.mobile || "--")}</div>
-                  <div><strong>潛在客戶來源：</strong>${escapeHtml(activeCt.leadSource || "--")}</div>
                   <div><strong>傳真：</strong>${escapeHtml(activeCt.fax || "--")}</div>
-                  <div><strong>來自行銷活動：</strong>${escapeHtml(activeCt.campaign || "--")}</div>
-                </div>
-                <div style="margin-top:10px; padding:9px 11px; border-radius:9px; background:var(--bg-surface); border:1px solid var(--border-color); font-size:12.5px;">
-                  <div style="font-weight:700; margin-bottom:4px; color:var(--accent-primary);">地址資訊</div>
-                  <div class="crm-kv-grid">
-                    <div><strong>縣市及鄉鎮市區：</strong>${escapeHtml(activeCt.cityDistrict || "--")}</div>
-                    <div><strong>郵遞區號：</strong>${escapeHtml(activeCt.zipCode || "--")}</div>
-                    <div><strong>地址：</strong>${escapeHtml(activeCt.streetAddress || "--")}</div>
-                    <div><strong>完整地址：</strong>${escapeHtml(activeCt.fullAddress || "--")}</div>
-                  </div>
+                  <div><strong>上次聯絡日期：</strong>${escapeHtml(latestContactDate)}</div>
                 </div>
                 <div style="margin-top:8px; font-size:12.5px; color:var(--text-secondary);">
                   <strong>備註：</strong>${escapeHtml(activeCt.note || "尚無備註")}
