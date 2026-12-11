@@ -112,6 +112,25 @@
       word-break: break-word;
     }
 
+
+    button, a, .btn, .chip, .nav-tab-btn, .theme-btn, .funnel-step-btn,
+    .crm-contact-subtab-btn, .fest-cal-chip-btn, .quick-intent-btn,
+    .crm-region-trigger, .crm-zone-header, .crm-country-option-btn,
+    .crm-multichoice-chip, .sticky-mini-btn, .fest-stepper-arrow, .fest-stepper-num {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(200, 131, 156, 0.25);
+      pointer-events: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .btn:hover, .chip:hover, .task-card:hover, .task-row-card:hover,
+      .sticky-note:hover, .fest-cal-chip-btn:hover {
+        transform: none !important;
+      }
+    }
+
     * {
       box-sizing: border-box;
     }
@@ -2792,6 +2811,8 @@
             <button type="button" id="crmViewCardsBtn" class="btn btn-sm btn-soft" onclick="setCrmViewMode('cards')">卡片式</button>
             <button type="button" id="crmViewListBtn" class="btn btn-sm" onclick="setCrmViewMode('list')">列表示</button>
           </div>
+          <button type="button" class="btn btn-sm btn-soft" onclick="triggerCrmFileImport()">⬆ 匯入 Excel / Ragic 檔</button>
+          <input type="file" id="crmImportFileInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xls" style="display:none;" onchange="handleCrmFileImport(event)" />
           <button type="button" class="btn btn-sm" onclick="importClientsFromBoardTasks()">↻ 帶入看板客戶</button>
           <button type="button" class="btn btn-sm btn-primary" onclick="openCrmCompanyModal(null)">+ 新增客戶公司</button>
         </div>
@@ -3445,7 +3466,11 @@
         <div class="panel-title-group">
           <h3 style="font-size:15px;">👤 窗口人員與職稱分頁清單（變動時可用 Email 紀錄）</h3>
         </div>
-        <button type="button" class="btn btn-sm btn-soft" onclick="addCrmContactDraftRow()">+ 新增窗口</button>
+        <div class="action-group">
+          <button type="button" class="btn btn-sm btn-soft" onclick="triggerBusinessCardUpload()">🪪 上傳名片自動填入</button>
+          <input type="file" id="crmBusinessCardFileInput" accept="image/*" style="display:none;" onchange="handleBusinessCardUpload(event)" />
+          <button type="button" class="btn btn-sm btn-soft" onclick="addCrmContactDraftRow()">+ 新增窗口</button>
+        </div>
       </div>
 
       <div id="crmModalContactsContainer" class="drilldown-list" style="margin-bottom:14px;"></div>
@@ -3494,6 +3519,91 @@
       </div>
       <div style="background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
         <img id="photoLightboxImg" src="" alt="放大交流照片" style="max-width:100%; max-height:70vh; border-radius:10px; object-fit:contain;" />
+      </div>
+    </div>
+  </div>
+
+
+  <div id="festivalPromptModal" class="modal-backdrop" style="z-index:1160;" onclick="closeModalOnBackdrop(event, 'festivalPromptModal')">
+    <div class="modal-card" style="max-width:820px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="festPromptModalTitle">🎊 節慶行銷 Prompt 叫醒與多版本生成</h3>
+          <div id="festPromptModalSub" class="brand-meta"></div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('festivalPromptModal')">✕ 關閉</button>
+      </div>
+
+      <div class="note-line" style="margin-bottom:12px;">
+        <strong>提醒時間：</strong>每天 <strong>10:00</strong>（可調整）。填寫目標對象、地區、核心目的、視覺與文案風格等條件後，系統會同時產出 <strong>多組版本（商務穩重版／溫暖關懷版／精簡業務跟進版）</strong> 供你比較，並組裝成可直接送出的 Gemini Prompt！
+      </div>
+
+      <input type="hidden" id="festPromptItemIdHidden" />
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="festPromptTimeInput">每日叫醒提醒時間（預設 10:00）</label>
+          <input type="time" id="festPromptTimeInput" class="text-input" value="10:00" onchange="saveFestPromptScheduleConfig()" />
+        </div>
+        <div class="form-field">
+          <label for="festPromptTargetAudienceInput">目標對象</label>
+          <input type="text" id="festPromptTargetAudienceInput" class="text-input" placeholder="例如：現有客戶／潛在客戶／B2B 採購與工程窗口" oninput="rebuildFestivalGeminiPrompt()" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="festPromptRegionInput">地區／文化重點</label>
+          <input type="text" id="festPromptRegionInput" class="text-input" placeholder="例如：日本、美國、德國、台灣或全球" oninput="rebuildFestivalGeminiPrompt()" />
+        </div>
+        <div class="form-field">
+          <label for="festPromptPurposeInput">核心目的</label>
+          <input type="text" id="festPromptPurposeInput" class="text-input" placeholder="例如：維繫關係、提醒休假與交期、帶動檔期詢問" oninput="rebuildFestivalGeminiPrompt()" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="festPromptNeedCardInput">卡片／素材需求</label>
+          <input type="text" id="festPromptNeedCardInput" class="text-input" placeholder="例如：節慶賀卡、LinkedIn 貼文圖卡、EDM 主視覺" oninput="rebuildFestivalGeminiPrompt()" />
+        </div>
+        <div class="form-field">
+          <label for="festPromptStyleInput">視覺風格</label>
+          <input type="text" id="festPromptStyleInput" class="text-input" placeholder="例如：日系溫暖、極簡商務、喜慶俐落、科技現代" oninput="rebuildFestivalGeminiPrompt()" />
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="festPromptToneInput">文案口氣／建議方向</label>
+          <input type="text" id="festPromptToneInput" class="text-input" placeholder="例如：誠懇專業、親切溫馨、精簡不推銷" oninput="rebuildFestivalGeminiPrompt()" />
+        </div>
+        <div class="form-field">
+          <label for="festPromptIdeaInput">今年這個節日的想法或補充需求</label>
+          <input type="text" id="festPromptIdeaInput" class="text-input" placeholder="例如：順便確認年前/年後交期與新年度合作方向" oninput="rebuildFestivalGeminiPrompt()" />
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label>多版本比較切換（一次提供 3 種方向供你比較）</label>
+        <div class="action-group" id="festVersionSwitchGroup">
+          <button type="button" class="btn btn-sm btn-soft" data-fver="business" onclick="selectFestivalPromptVersion('business')">版本 A：誠懇商務穩重版</button>
+          <button type="button" class="btn btn-sm" data-fver="warm" onclick="selectFestivalPromptVersion('warm')">版本 B：溫暖親切關懷版</button>
+          <button type="button" class="btn btn-sm" data-fver="concise" onclick="selectFestivalPromptVersion('concise')">版本 C：精簡業務跟進版</button>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="festPromptOutputBox">選定版本之完整方案與 Gemini Prompt（確認後複製或送出即可執行）</label>
+        <textarea id="festPromptOutputBox" rows="9" class="textarea-control" style="background:var(--bg-subtle);"></textarea>
+      </div>
+
+      <div class="action-group" style="justify-content:space-between;">
+        <button type="button" class="btn btn-sm" onclick="copyFestivalPromptText()">📋 複製目前版本 Prompt</button>
+        <div class="action-group">
+          <button type="button" class="btn btn-sm btn-soft" onclick="sendFestivalPromptToChatAndGenerate()">⚡ 存為便條並準備送出</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="saveFestPromptDraftOnly()">✓ 儲存我的條件與想法</button>
+        </div>
       </div>
     </div>
   </div>
@@ -4844,6 +4954,9 @@
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
+
+
+    document.addEventListener("touchstart", function() {}, { passive: true });
 
     function showToast(msg) {
       const el = document.getElementById("toastBanner");
@@ -6564,17 +6677,33 @@ Best regards,`;
         }
 
         const fetchedTasks = [];
+        const seenThreadIds = new Set();
         for (const msg of messages) {
           const detail = await gmailApiGet(`messages/${msg.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, token);
-          const headers = (detail.payload && detail.payload.headers) || [];
+          const threadId = detail.threadId || msg.id;
+          if (seenThreadIds.has(threadId)) continue;
+          seenThreadIds.add(threadId);
+
+          let latestDetail = detail;
+          try {
+            const threadObj = await gmailApiGet(`threads/${encodeURIComponent(threadId)}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, token);
+            const tMsgs = threadObj.messages || [];
+            if (tMsgs.length > 0) {
+              latestDetail = tMsgs[tMsgs.length - 1];
+            }
+          } catch (tErr) {
+            console.warn("讀取信件串最新訊息失敗，改用單封信件:", threadId, tErr);
+          }
+
+          const headers = (latestDetail.payload && latestDetail.payload.headers) || [];
           const subject = decodeHeader(headers, "Subject") || "(無主旨)";
           const from = decodeHeader(headers, "From") || "";
-          const snippetText = detail.snippet || "";
+          const snippetText = latestDetail.snippet || "";
           if (isIgnoredSender(from, subject, snippetText)) {
             continue;
           }
           const dateStr = decodeHeader(headers, "Date");
-          const internalDateMs = Number(detail.internalDate || (dateStr ? Date.parse(dateStr) : Date.now()));
+          const internalDateMs = Number(latestDetail.internalDate || (dateStr ? Date.parse(dateStr) : Date.now()));
           const msgIso = new Date(internalDateMs || Date.now()).toISOString();
 
           const msgLabelNames = (detail.labelIds || []).map((id) => labelMap[id]).filter(Boolean);
@@ -6585,14 +6714,16 @@ Best regards,`;
           }
 
           const clientName = parseClientFromSender(from, `${subject} ${snippetText}`);
-          const existing = state.tasks.find((t) => t.gmailMessageId === msg.id || t.threadId === detail.threadId);
-          const threadId = detail.threadId || msg.id;
+          const existing = state.tasks.find((t) => t.gmailMessageId === latestDetail.id || t.threadId === threadId);
           const gmailUrl = `https://mail.google.com/mail/u/0/#all/${threadId}`;
 
+          const prevMs = existing && existing.lastActionAt ? new Date(existing.lastActionAt).getTime() : 0;
+          const gotNewerReply = existing && internalDateMs > prevMs + 1000 && !isSelfSender(from);
+
           fetchedTasks.push({
-            id: existing ? existing.id : `gm-${msg.id}`,
+            id: existing ? existing.id : `gm-${latestDetail.id}`,
             source: "gmail",
-            gmailMessageId: msg.id,
+            gmailMessageId: latestDetail.id,
             icon: existing ? (existing.icon || "📌") : "📌",
             threadId,
             gmailUrl,
@@ -6603,19 +6734,19 @@ Best regards,`;
             stage: existing ? existing.stage : "待回覆／待簽核",
             notifyMode: existing ? existing.notifyMode : "no-reply",
             status: existing && existing.status === "DONE" ? "DONE" : (existing ? existing.status : "PENDING"),
-            hasNewReply: existing ? existing.hasNewReply : false,
+            hasNewReply: gotNewerReply ? true : (existing ? existing.hasNewReply : false),
             nextStep: existing ? existing.nextStep : "檢視信件並回覆或跟進下一步",
             blocker: existing ? existing.blocker : "",
             note: existing ? existing.note : "",
-            snippet: detail.snippet || "",
+            snippet: snippetText,
             lastActionAt: msgIso,
             followUpAt: existing ? existing.followUpAt : daysFromNow(3),
             clientLabel: existing ? existing.clientLabel : `客戶/${clientName}`,
             logs: existing && existing.logs && existing.logs.length ? existing.logs : [{
-              id: "l-" + msg.id,
+              id: "l-" + latestDetail.id,
               type: "Gmail 同步",
               time: new Date().toISOString(),
-              summary: `自 Gmail 標籤「${matchedSub || prefix}」同步信件`
+              summary: `自 Gmail 標籤「${matchedSub || prefix}」同步最新往來信件`
             }]
           });
         }
@@ -6645,22 +6776,93 @@ Best regards,`;
       }
     }
 
-    function checkAllReplies() {
-      const target = state.tasks.find((t) => t.status !== "DONE" && !t.hasNewReply);
-      if (target) {
-        target.hasNewReply = true;
-        target.lastActionAt = new Date().toISOString();
-        target.logs.unshift({
-          id: "l-" + Date.now(),
-          type: "有回信",
-          time: new Date().toISOString(),
-          summary: "檢查信件串時偵測到新回覆，已標記「已有新動態」"
-        });
+    async function checkAllReplies() {
+      const clientId = (state.settings && state.settings.clientId || "").trim();
+      const activeTasks = state.tasks.filter((t) => t.status !== "DONE");
+
+      if (!clientId) {
+        const target = activeTasks.find((t) => !t.hasNewReply);
+        if (target) {
+          target.hasNewReply = true;
+          target.lastActionAt = new Date().toISOString();
+          target.logs = target.logs || [];
+          target.logs.unshift({
+            id: "l-" + Date.now(),
+            type: "有回信",
+            time: new Date().toISOString(),
+            summary: "檢查信件串時偵測到新回覆，已標記「已有新動態」"
+          });
+          saveState();
+          renderAll();
+          showToast(`偵測到新回覆：${target.subject}`);
+        } else {
+          showToast("已檢查所有進行中信件串");
+        }
+        return;
+      }
+
+      try {
+        showToast("正在向 Gmail 檢查信件串最新往來與回信...");
+        const token = await requestGmailAccessToken(clientId);
+        let updatedCount = 0;
+
+        for (const task of activeTasks) {
+          if (!task.threadId) continue;
+          try {
+            const threadData = await gmailApiGet(`threads/${encodeURIComponent(task.threadId)}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, token);
+            const msgs = threadData.messages || [];
+            if (!msgs.length) continue;
+
+            const latestMsg = msgs[msgs.length - 1];
+            const headers = (latestMsg.payload && latestMsg.payload.headers) || [];
+            const latestFrom = decodeHeader(headers, "From") || "";
+            const latestSubject = decodeHeader(headers, "Subject") || task.subject;
+            const latestDateStr = decodeHeader(headers, "Date");
+            const latestMs = Number(latestMsg.internalDate || (latestDateStr ? Date.parse(latestDateStr) : Date.now()));
+            const latestIso = new Date(latestMs || Date.now()).toISOString();
+            const latestSnippet = latestMsg.snippet || task.snippet;
+
+            const prevMs = task.lastActionAt ? new Date(task.lastActionAt).getTime() : 0;
+            const isNewerMsg = latestMs > prevMs + 1000;
+            const isFromCounterpart = !isSelfSender(latestFrom);
+
+            if (isNewerMsg || (isFromCounterpart && latestSnippet !== task.snippet)) {
+              task.subject = latestSubject;
+              task.snippet = latestSnippet;
+              task.lastActionAt = latestIso;
+              if (isFromCounterpart) {
+                task.hasNewReply = true;
+              }
+              task.logs = task.logs || [];
+              const alreadyLoggedSameMsg = task.logs.some((l) => l.gmailMsgId === latestMsg.id);
+              if (!alreadyLoggedSameMsg) {
+                task.logs.unshift({
+                  id: "l-" + Date.now() + "-" + latestMsg.id,
+                  gmailMsgId: latestMsg.id,
+                  type: isFromCounterpart ? "有回信" : "信件更新",
+                  time: latestIso,
+                  summary: isFromCounterpart
+                    ? `收到對方最新信件（${latestFrom}）：${latestSnippet.slice(0, 60)}`
+                    : `同步最新往來信件（${latestFrom}）：${latestSnippet.slice(0, 60)}`
+                });
+              }
+              updatedCount += 1;
+            }
+          } catch (innerErr) {
+            console.warn("檢查單一信件串失敗:", task.threadId, innerErr);
+          }
+        }
+
         saveState();
         renderAll();
-        showToast(`偵測到新回覆：${target.subject}`);
-      } else {
-        showToast("已檢查所有進行中信件串");
+        if (updatedCount > 0) {
+          showToast(`已偵測並更新 ${updatedCount} 筆信件串的最新來信／往來`);
+        } else {
+          showToast(`已檢查 ${activeTasks.length} 筆進行中信件串，目前無新增來信`);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || "檢查新回覆失敗，請重新授權 Gmail");
       }
     }
 
@@ -6821,8 +7023,207 @@ Best regards,`;
       return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
     }
 
+
+    if (!state.festivalPromptConfig) {
+      state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
+    }
+
+    function saveFestPromptScheduleConfig() {
+      if (!state.festivalPromptConfig) {
+        state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
+      }
+      const tEl = document.getElementById("festPromptTimeInput");
+      if (tEl && tEl.value) {
+        state.festivalPromptConfig.wakeTime = tEl.value;
+      }
+      saveState();
+      rebuildFestivalGeminiPrompt();
+    }
+
+    let activeFestPromptVersion = "business";
+
+    function selectFestivalPromptVersion(verKey) {
+      activeFestPromptVersion = verKey || "business";
+      document.querySelectorAll("#festVersionSwitchGroup button").forEach((b) => {
+        b.classList.toggle("btn-soft", b.getAttribute("data-fver") === activeFestPromptVersion);
+      });
+      rebuildFestivalGeminiPrompt();
+    }
+
+    function openFestivalPromptModal(festId, yearStr) {
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const item = items.find((x) => x.id === festId) || items[0];
+      if (!item) return;
+
+      const yr = String(yearStr || state.festivalScheduleYear || "2027");
+      const festDate = getDateForSelectedYear(item, yr);
+      if (!state.festivalPromptConfig) {
+        state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
+      }
+      if (!state.festivalPromptConfig.draftsByFestId) {
+        state.festivalPromptConfig.draftsByFestId = {};
+      }
+      const savedDraft = state.festivalPromptConfig.draftsByFestId[item.id] || {};
+
+      document.getElementById("festPromptItemIdHidden").value = item.id;
+      document.getElementById("festPromptModalTitle").textContent = `🎊 ${item.name}（${yr} 年）— Prompt 叫醒與多版本生成`;
+      document.getElementById("festPromptModalSub").textContent =
+        `節慶日期：${festDate}｜國家範圍：${item.region || "全球"}｜建議提醒：${item.prep || "提前 2 週"}`;
+
+      document.getElementById("festPromptTimeInput").value = state.festivalPromptConfig.wakeTime || "10:00";
+      document.getElementById("festPromptTargetAudienceInput").value = savedDraft.audience || "現有客戶與潛在客戶";
+      document.getElementById("festPromptRegionInput").value = savedDraft.region || (item.region || "全球");
+      document.getElementById("festPromptPurposeInput").value = savedDraft.purpose || "表達節慶關懷、維繫合作並提醒檔期／交期";
+      document.getElementById("festPromptNeedCardInput").value = savedDraft.needCard || "節慶賀卡、LinkedIn 貼文圖卡與 EDM";
+      document.getElementById("festPromptStyleInput").value = savedDraft.style || "溫暖質感、乾淨留白且符合在地文化";
+      document.getElementById("festPromptToneInput").value = savedDraft.tone || "誠懇專業、親切自然、不硬式推銷";
+      document.getElementById("festPromptIdeaInput").value = savedDraft.idea || item.focus || "";
+
+      selectFestivalPromptVersion(activeFestPromptVersion || "business");
+      openModal("festivalPromptModal");
+    }
+
+    function rebuildFestivalGeminiPrompt() {
+      const idVal = document.getElementById("festPromptItemIdHidden")?.value;
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const item = items.find((x) => x.id === idVal) || items[0];
+      if (!item) return;
+
+      const yr = String(state.festivalScheduleYear || "2027");
+      const festDate = getDateForSelectedYear(item, yr);
+      const audience = (document.getElementById("festPromptTargetAudienceInput")?.value || "").trim() || "現有客戶與潛在客戶";
+      const region = (document.getElementById("festPromptRegionInput")?.value || "").trim() || (item.region || "全球");
+      const purpose = (document.getElementById("festPromptPurposeInput")?.value || "").trim() || "維繫關係與提醒重要時程";
+      const needCard = (document.getElementById("festPromptNeedCardInput")?.value || "").trim() || "節慶卡片／社群圖卡與文案";
+      const style = (document.getElementById("festPromptStyleInput")?.value || "").trim() || "依節慶與受眾建議合適風格";
+      const tone = (document.getElementById("festPromptToneInput")?.value || "").trim() || "誠懇專業且具溫度";
+      const idea = (document.getElementById("festPromptIdeaInput")?.value || "").trim() || (item.focus || "");
+
+      const versionSpecMap = {
+        business: {
+          title: "【版本 A：誠懇商務穩重版】",
+          vStyle: `${style}、偏俐落商務質感與清楚層次`,
+          vTone: `${tone}、穩重得體、適合企業客戶與正式問候`
+        },
+        warm: {
+          title: "【版本 B：溫暖親切關懷版】",
+          vStyle: `${style}、偏柔和溫暖、重視人情與節慶氛圍`,
+          vTone: `${tone}、親切自然、重在關懷與感謝不推銷`
+        },
+        concise: {
+          title: "【版本 C：精簡業務跟進版】",
+          vStyle: `${style}、重點突出、適合快速閱讀與社群/信件延伸`,
+          vTone: `${tone}、精簡直接、方便業務 1 對 1 接續跟進`
+        }
+      };
+
+      const vSpec = versionSpecMap[activeFestPromptVersion] || versionSpecMap.business;
+
+      const promptText = [
+        `${vSpec.title} 針對「${item.name}（${item.nameEn || ""}）」（${yr} 年日期：${festDate}）：`,
+        `- 目標對象：${audience}｜地區／文化：${region}`,
+        `- 核心目的：${purpose}`,
+        `- 今年想法與需求：${idea}`,
+        `- 卡片／素材與視覺風格：${needCard}｜風格：${vSpec.vStyle}`,
+        `- 文案口氣與建議：${vSpec.vTone}`,
+        `- 參考核心重點：${item.focus || ""}`,
+        `請一次提供「版本 A 商務穩重版」、「版本 B 溫暖關懷版」與「版本 C 精簡業務跟進版」的文案草稿、卡片／PO 文圖片設計指令與執行建議，讓我比較後做最後確認與送出。`
+      ].join("\n");
+
+      const box = document.getElementById("festPromptOutputBox");
+      if (box) box.value = promptText;
+    }
+
+    function saveFestPromptDraftOnly() {
+      const idVal = document.getElementById("festPromptItemIdHidden")?.value;
+      if (!idVal) return;
+      if (!state.festivalPromptConfig) {
+        state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
+      }
+      if (!state.festivalPromptConfig.draftsByFestId) {
+        state.festivalPromptConfig.draftsByFestId = {};
+      }
+      state.festivalPromptConfig.draftsByFestId[idVal] = {
+        audience: (document.getElementById("festPromptTargetAudienceInput")?.value || "").trim(),
+        region: (document.getElementById("festPromptRegionInput")?.value || "").trim(),
+        purpose: (document.getElementById("festPromptPurposeInput")?.value || "").trim(),
+        needCard: (document.getElementById("festPromptNeedCardInput")?.value || "").trim(),
+        style: (document.getElementById("festPromptStyleInput")?.value || "").trim(),
+        tone: (document.getElementById("festPromptToneInput")?.value || "").trim(),
+        idea: (document.getElementById("festPromptIdeaInput")?.value || "").trim()
+      };
+      saveState();
+      showToast("已儲存今年節慶的條件與想法");
+    }
+
+    function copyFestivalPromptText() {
+      saveFestPromptDraftOnly();
+      const box = document.getElementById("festPromptOutputBox");
+      const txt = box ? box.value : "";
+      if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      showToast("已複製目前版本的 Prompt，送出即可由 AI 生成");
+    }
+
+    function sendFestivalPromptToChatAndGenerate() {
+      saveFestPromptDraftOnly();
+      const box = document.getElementById("festPromptOutputBox");
+      const txt = box ? box.value : "";
+      if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const idVal = document.getElementById("festPromptItemIdHidden")?.value;
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const item = items.find((x) => x.id === idVal) || items[0];
+      const audience = (document.getElementById("festPromptTargetAudienceInput")?.value || "").trim();
+      const style = (document.getElementById("festPromptStyleInput")?.value || "").trim();
+
+      closeModal("festivalPromptModal");
+      if (typeof addStickyNote === "function") {
+        const sInp = document.getElementById("stickyInput");
+        if (sInp && item) {
+          sInp.value = `[${item.name} 多版本 Prompt] 對象：${audience}｜風格：${style}`;
+          addStickyNote();
+        }
+      }
+      showToast("已複製多版本 Prompt 至剪貼簿並貼上記錄便條，送出即可執行");
+    }
+
+    function checkDailyFestivalWakeUp() {
+      if (!state.festivalPromptConfig) {
+        state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
+      }
+      const wakeTime = state.festivalPromptConfig.wakeTime || "10:00";
+      const [wHour, wMin] = wakeTime.split(":").map((n) => parseInt(n, 10));
+      if (isNaN(wHour) || isNaN(wMin)) return;
+
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      if (state.festivalPromptConfig.lastAutoWakeDate === todayStr) return;
+
+      if (now.getHours() > wHour || (now.getHours() === wHour && now.getMinutes() >= wMin)) {
+        const yrStr = String(now.getFullYear());
+        const mStr = pad(now.getMonth() + 1);
+        const dStr = pad(now.getDate());
+        const targetSlash = `${yrStr}/${mStr}/${dStr}`;
+        const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+        const matched = items.find((it) => {
+          const dVal = getDateForSelectedYear(it, yrStr);
+          return String(dVal || "").includes(targetSlash);
+        });
+        if (matched) {
+          state.festivalPromptConfig.lastAutoWakeDate = todayStr;
+          saveState();
+          openFestivalPromptModal(matched.id, yrStr);
+        }
+      }
+    }
+
     function updateClockAndScheduler() {
       document.getElementById("liveClock").textContent = formatDateTime(new Date().toISOString());
+      if (typeof checkDailyFestivalWakeUp === "function") checkDailyFestivalWakeUp();
       if (state.settings.browserNotify && "Notification" in window && Notification.permission === "granted") {
         const dueNow = state.tasks.filter(
           (t) => t.status === "PENDING" && !t.hasNewReply && new Date(t.followUpAt).getTime() <= Date.now() && !t._notifiedOnce
@@ -8392,6 +8793,274 @@ Best regards,`;
 
     let crmDraftContacts = [];
     let crmDraftCustomFields = [];
+
+
+    function triggerCrmFileImport() {
+      const inp = document.getElementById("crmImportFileInput");
+      if (inp) {
+        inp.value = "";
+        inp.click();
+      }
+    }
+
+    function parseDelimitedLine(line, delim) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === delim && !inQuotes) {
+          out.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    function mapRowToCrmCompany(rowObj) {
+      const pick = (keys) => {
+        for (const k of keys) {
+          for (const rk of Object.keys(rowObj || {})) {
+            if (rk.trim().toLowerCase() === k.trim().toLowerCase() && String(rowObj[rk] || "").trim()) {
+              return String(rowObj[rk]).trim();
+            }
+          }
+        }
+        return "";
+      };
+
+      const companyName = pick(["公司名稱", "公司", "客戶公司", "Company", "Company Name", "Account"]);
+      if (!companyName) return null;
+
+      const relRaw = pick(["客戶屬性", "客戶類型", "類型", "Type", "Relation"]);
+      const relationType = relRaw.includes("潛在") || relRaw.toLowerCase().includes("prospect") || relRaw.toLowerCase().includes("lead")
+        ? "潛在客戶"
+        : "現有客戶";
+
+      const ctName = pick(["姓名", "窗口", "窗口姓名", "聯絡人", "Name", "Contact"]);
+      const ctTitle = pick(["職稱", "Title", "Position", "Role"]);
+      const ctEmail = pick(["E-mail", "Email", "Mail", "信箱"]);
+      const ctPhone = pick(["聯絡電話", "電話", "Phone", "Tel"]);
+      const ctMobile = pick(["手機", "Mobile", "Cell"]);
+      const ctDept = pick(["部門", "Department", "Dept"]);
+
+      const contactObj = {
+        id: "ct-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        name: ctName || "主要窗口",
+        title: ctTitle || "窗口",
+        department: ctDept,
+        supervisor: pick(["直屬主管", "Supervisor"]),
+        email: ctEmail,
+        phone: ctPhone,
+        mobile: ctMobile,
+        fax: pick(["傳真", "Fax"]),
+        photoUrl: pick(["窗口照片網址", "照片", "Photo"]),
+        notes: pick(["備註", "Notes", "Remark"]),
+        cautions: pick(["注意事項", "Caution"]),
+        exchanges: []
+      };
+
+      return {
+        id: "crm-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        companyName,
+        relationType,
+        region: pick(["國家／地區", "國家", "地區", "Country", "Region"]) || "台灣 (Taiwan)",
+        stage: pick(["CRM 跟進階段", "跟進階段", "階段", "Stage"]) || "初次聯繫／展後接觸",
+        industry: pick(["產業", "Industry"]),
+        headcount: pick(["公司人數", "人數", "Headcount", "Employees"]),
+        leadSource: pick(["潛在客戶來源", "來源", "Lead Source"]),
+        campaign: pick(["來自行銷活動", "行銷活動", "Campaign"]),
+        code: pick(["客戶編號", "編號", "Code", "Client ID"]),
+        owner: pick(["負責人", "業務", "Owner"]),
+        leadStatus: pick(["狀態", "Status"]),
+        cityDistrict: pick(["縣市及鄉鎮市區", "縣市", "City"]),
+        zipCode: pick(["郵遞區號", "Zip", "Postal Code"]),
+        streetAddress: pick(["地址", "Address", "Street"]),
+        fullAddress: pick(["完整地址", "Full Address"]),
+        paymentTerms: pick(["付款條件", "Payment Terms"]),
+        website: pick(["公司網址", "網址", "Website", "URL"]),
+        productLines: [],
+        photoUrl: pick(["公司照片", "Logo", "公司 Logo"]),
+        customFields: [],
+        activeContactId: contactObj.id,
+        contacts: [contactObj]
+      };
+    }
+
+    function upsertImportedCrmCompanies(importedList) {
+      const existingList = ensureCrmClientsInitialized();
+      let added = 0;
+      let mergedContacts = 0;
+
+      importedList.forEach((inc) => {
+        if (!inc || !inc.companyName) return;
+        const found = existingList.find(
+          (c) => String(c.companyName || "").trim().toLowerCase() === inc.companyName.trim().toLowerCase()
+        );
+        if (found) {
+          found.contacts = Array.isArray(found.contacts) ? found.contacts : [];
+          (inc.contacts || []).forEach((ct) => {
+            const existsCt = found.contacts.some(
+              (x) => (x.email && ct.email && x.email.toLowerCase() === ct.email.toLowerCase()) ||
+                     (x.name && ct.name && x.name.toLowerCase() === ct.name.toLowerCase() && x.title === ct.title)
+            );
+            if (!existsCt) {
+              found.contacts.push(ct);
+              mergedContacts += 1;
+            }
+          });
+          ["industry", "headcount", "leadSource", "campaign", "code", "owner", "leadStatus", "cityDistrict", "zipCode", "streetAddress", "fullAddress", "paymentTerms", "website", "region"].forEach((k) => {
+            if (!found[k] && inc[k]) found[k] = inc[k];
+          });
+        } else {
+          existingList.unshift(inc);
+          added += 1;
+        }
+      });
+
+      saveState();
+      renderCrmRagicTab();
+      return { added, mergedContacts };
+    }
+
+    function handleCrmFileImport(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const fname = (file.name || "").toLowerCase();
+
+      if (fname.endsWith(".xlsx") || fname.endsWith(".xls")) {
+        showToast("提示：若為 Excel (.xlsx/.xls)，建議另存為 CSV 或 Ragic 匯出檔（.csv/.json）可直接匯入，或直接在此對話傳送檔案讓我幫你整理");
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const text = String(e.target.result || "").trim();
+          if (!text) {
+            showToast("檔案內容為空");
+            return;
+          }
+
+          let parsedCompanies = [];
+          if (fname.endsWith(".json") || text.startsWith("[") || text.startsWith("{")) {
+            const jsonData = JSON.parse(text);
+            const arr = Array.isArray(jsonData)
+              ? jsonData
+              : (Array.isArray(jsonData.records) ? jsonData.records : (Array.isArray(jsonData.data) ? jsonData.data : [jsonData]));
+            parsedCompanies = arr.map(mapRowToCrmCompany).filter(Boolean);
+          } else {
+            const lines = text.split(/\r?\n/).filter((l) => l.trim());
+            if (lines.length < 2) {
+              showToast("CSV/文字檔至少需包含標題列與一筆資料列");
+              return;
+            }
+            const delim = lines[0].includes("\t") ? "\t" : ",";
+            const headers = parseDelimitedLine(lines[0], delim);
+            for (let i = 1; i < lines.length; i++) {
+              const cols = parseDelimitedLine(lines[i], delim);
+              const obj = {};
+              headers.forEach((h, idx) => {
+                obj[h] = cols[idx] !== undefined ? cols[idx] : "";
+              });
+              const mapped = mapRowToCrmCompany(obj);
+              if (mapped) parsedCompanies.push(mapped);
+            }
+          }
+
+          if (!parsedCompanies.length) {
+            showToast("未在檔案中辨識出包含「公司名稱」的資料列");
+            return;
+          }
+
+          const res = upsertImportedCrmCompanies(parsedCompanies);
+          showToast(`已匯入完成：新增 ${res.added} 家公司，合併 ${res.mergedContacts} 位新窗口`);
+        } catch (err) {
+          showToast("解析檔案失敗，請確認格式或直接傳送檔案給我看");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    function triggerBusinessCardUpload() {
+      const inp = document.getElementById("crmBusinessCardFileInput");
+      if (inp) {
+        inp.value = "";
+        inp.click();
+      }
+    }
+
+    function handleBusinessCardUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result || "";
+        const baseName = String(file.name || "")
+          .replace(/\.[^.]+$/, "")
+          .replace(/[_-]+/g, " ")
+          .trim();
+
+        const emailMatch = baseName.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+        const phoneMatch = baseName.match(/(?:\+?\d[\d\s-]{6,}\d)/);
+        const extractedEmail = emailMatch ? emailMatch[0] : "";
+        const extractedPhone = phoneMatch ? phoneMatch[0].trim() : "";
+
+        const cleanedName = baseName
+          .replace(extractedEmail, "")
+          .replace(extractedPhone, "")
+          .replace(/名片|card|business/gi, "")
+          .trim();
+
+        if (!Array.isArray(crmDraftContacts)) crmDraftContacts = [];
+        const targetIdx = crmDraftContacts.length ? crmDraftContacts.length - 1 : 0;
+        if (!crmDraftContacts[targetIdx]) {
+          crmDraftContacts.push({
+            id: "ct-" + Date.now(),
+            name: "",
+            title: "",
+            department: "",
+            supervisor: "",
+            email: "",
+            phone: "",
+            mobile: "",
+            fax: "",
+            photoUrl: "",
+            notes: "",
+            cautions: "",
+            exchanges: []
+          });
+        }
+
+        const ct = crmDraftContacts[targetIdx];
+        ct.photoUrl = dataUrl;
+        if (extractedEmail && !ct.email) ct.email = extractedEmail;
+        if (extractedPhone && !ct.phone) ct.phone = extractedPhone;
+        if (cleanedName && !ct.name) ct.name = cleanedName;
+
+        const compNameInput = document.getElementById("crmCompanyNameInput");
+        if (compNameInput && !compNameInput.value.trim() && extractedEmail && extractedEmail.includes("@")) {
+          const dom = extractedEmail.split("@")[1] || "";
+          const root = dom.split(".")[0] || "";
+          if (root) {
+            compNameInput.value = root.charAt(0).toUpperCase() + root.slice(1);
+          }
+        }
+
+        renderCrmModalContacts();
+        showToast("已將名片圖片放入窗口照片並帶入可辨識資訊，請核對或微調欄位");
+      };
+      reader.readAsDataURL(file);
+    }
 
     function ensureCrmClientsInitialized() {
       if (Array.isArray(state.crmClients) && state.crmClients.length > 0) {
