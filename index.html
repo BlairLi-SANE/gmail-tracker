@@ -2940,13 +2940,17 @@
 
       <div class="form-grid">
         <div class="form-field">
-          <label for="logActionTimeInput">執行時間（將更新「上次執行／往來時間」）</label>
+          <label for="logActionTimeInput">執行時間（更新「上次執行／往來時間」）</label>
           <input type="datetime-local" id="logActionTimeInput" class="text-input" />
         </div>
         <div class="form-field">
-          <label for="logStageSelect">更新 CRM 跟進階段</label>
-          <select id="logStageSelect" class="select-control"></select>
+          <label for="logFollowUpTimeInput">預計追蹤時間（更新主畫面「預計追蹤」）</label>
+          <input type="datetime-local" id="logFollowUpTimeInput" class="text-input" step="900" onchange="snapFollowUpInputTo15Min(this)" onblur="snapFollowUpInputTo15Min(this)" />
         </div>
+      </div>
+      <div class="form-field">
+        <label for="logStageSelect">更新 CRM 跟進階段</label>
+        <select id="logStageSelect" class="select-control"></select>
       </div>
 
       <div class="form-field">
@@ -5739,6 +5743,10 @@
 
       document.getElementById("newReplyBanner").style.display = task.hasNewReply ? "block" : "none";
       document.getElementById("logActionTimeInput").value = toInputDateTime(new Date().toISOString());
+      const logFollowEl = document.getElementById("logFollowUpTimeInput");
+      if (logFollowEl) {
+        logFollowEl.value = toInputDateTime(task.followUpAt || daysFromNow(3), true);
+      }
 
       const stageSelect = document.getElementById("logStageSelect");
       stageSelect.innerHTML = CRM_STAGES
@@ -5846,6 +5854,7 @@
 
       const summary = document.getElementById("logSummaryInput").value.trim();
       const actionTimeRaw = document.getElementById("logActionTimeInput").value;
+      const logFollowRaw = document.getElementById("logFollowUpTimeInput") ? document.getElementById("logFollowUpTimeInput").value : "";
       const newStage = document.getElementById("logStageSelect").value;
       const newNextStep = document.getElementById("logNextStepInput").value.trim();
 
@@ -5856,6 +5865,9 @@
 
       const actionIso = actionTimeRaw ? new Date(actionTimeRaw).toISOString() : new Date().toISOString();
       task.lastActionAt = actionIso;
+      if (logFollowRaw) {
+        task.followUpAt = roundTo15MinDate(new Date(logFollowRaw)).toISOString();
+      }
       task.stage = newStage;
       if (newNextStep) task.nextStep = newNextStep;
       if (selectedLogType === "有回信") task.hasNewReply = true;
@@ -5864,14 +5876,14 @@
         id: "l-" + Date.now(),
         type: selectedLogType,
         time: actionIso,
-        summary
+        summary: logFollowRaw ? `${summary}（預計追蹤更新為 ${formatDateTime(task.followUpAt)}）` : summary
       });
 
       saveState();
       renderActivityTimeline(task);
       renderAll();
       document.getElementById("logSummaryInput").value = "";
-      showToast(`已記錄「${selectedLogType}」並更新上次執行時間`);
+      showToast(`已記錄「${selectedLogType}」並同步更新主畫面時間`);
     }
 
     function simulateIncomingReply() {
