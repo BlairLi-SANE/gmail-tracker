@@ -5768,15 +5768,76 @@
         listEl.innerHTML = `<div class="timeline-item">尚無互動紀錄。</div>`;
         return;
       }
-      listEl.innerHTML = logs.map((l) => `
+      listEl.innerHTML = logs.map((l, idx) => {
+        const isEditing = Boolean(l && l._isEditing);
+        return `
         <div class="timeline-item">
-          <div class="timeline-meta">
-            <strong>【${escapeHtml(l.type)}】</strong>
-            <span>${formatDateTime(l.time)}</span>
+          <div class="timeline-meta" style="align-items:center; gap:8px;">
+            <strong>【${escapeHtml(l.type || "互動紀錄")}】</strong>
+            <div style="margin-left:auto; display:inline-flex; align-items:center; gap:6px;">
+              <button type="button" class="btn btn-sm" onclick="toggleTimelineLogEdit('${task.id}', ${idx})">${isEditing ? "完成" : "修改"}</button>
+              <button type="button" class="btn btn-sm" style="color:var(--accent-danger); border-color:var(--accent-danger);" onclick="deleteTimelineLogItem('${task.id}', ${idx})">刪除</button>
+              <span>${formatDateTime(l.time)}</span>
+            </div>
           </div>
-          <div>${escapeHtml(l.summary)}</div>
+          <textarea
+            id="tl-textarea-${task.id}-${idx}"
+            rows="2"
+            class="inline-next-step-input"
+            aria-label="修改時間軸紀錄內容"
+            ${isEditing ? "" : "readonly"}
+            onblur="updateTimelineLogInline('${task.id}', ${idx}, this.value)"
+          >${escapeHtml(l.summary || "")}</textarea>
         </div>
-      `).join("");
+      `;
+      }).join("");
+    }
+
+    function toggleTimelineLogEdit(taskId, logIndex) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task || !Array.isArray(task.logs) || !task.logs[logIndex]) return;
+      const item = task.logs[logIndex];
+      const nextEditing = !Boolean(item._isEditing);
+      item._isEditing = nextEditing;
+      if (!nextEditing) {
+        const ta = document.getElementById(`tl-textarea-${taskId}-${logIndex}`);
+        if (ta) {
+          item.summary = String(ta.value || "").trim();
+          task.lastActionAt = new Date().toISOString();
+          saveState();
+          renderAll();
+        }
+      }
+      renderActivityTimeline(task);
+      if (nextEditing) {
+        setTimeout(() => {
+          const ta = document.getElementById(`tl-textarea-${taskId}-${logIndex}`);
+          if (ta) ta.focus();
+        }, 0);
+      }
+    }
+
+    function deleteTimelineLogItem(taskId, logIndex) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task || !Array.isArray(task.logs) || !task.logs[logIndex]) return;
+      task.logs.splice(logIndex, 1);
+      task.lastActionAt = new Date().toISOString();
+      saveState();
+      renderActivityTimeline(task);
+      renderAll();
+      showToast("已刪除該筆時間軸紀錄");
+    }
+
+    function updateTimelineLogInline(taskId, logIndex, newSummaryValue) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task || !Array.isArray(task.logs) || !task.logs[logIndex]) return;
+      const cleaned = String(newSummaryValue || "").trim();
+      if ((task.logs[logIndex].summary || "") === cleaned) return;
+      task.logs[logIndex].summary = cleaned;
+      task.lastActionAt = new Date().toISOString();
+      saveState();
+      renderAll();
+      showToast("已更新時間軸紀錄內容");
     }
 
     function submitActivityLog() {
@@ -6318,7 +6379,8 @@ Best regards,`;
       state.clientProfiles[clientName] = {
         name: clientName,
         label: `客戶/${clientName}`,
-        logoUrl: logoUrl || getClientLogoSrc(clientName)
+        logoUrl: logoUrl || getClientLogoSrc(clientName),
+        manualOverride: true
       };
       const counterpart = document.getElementById("taskCounterpartInput").value.trim();
       const category = document.getElementById("taskCategorySelect").value;
@@ -6342,6 +6404,8 @@ Best regards,`;
           task.icon = icon;
           task.subject = subject;
           task.clientName = clientName;
+          task.clientLabel = `客戶/${clientName}`;
+          task.manualClientOverride = true;
           task.counterpart = counterpart;
           task.category = category;
           task.stage = stage;
@@ -6571,6 +6635,15 @@ Best regards,`;
       }
 
       if (domain && Array.isArray(state.tasks)) {
+        const overriddenDomainTask = state.tasks.find((t) => {
+          if (!t || !t.manualClientOverride || !t.clientName) return false;
+          const prevDomain = extractEmailDomain(t.counterpart || "");
+          return prevDomain && prevDomain === domain;
+        });
+        if (overriddenDomainTask) {
+          return overriddenDomainTask.clientName;
+        }
+
         const sameDomainTask = state.tasks.find((t) => {
           if (!t || !t.clientName || t.clientName === "未指定客戶" || t.clientName === "我方寄出（待歸類客戶）") return false;
           const prevDomain = extractEmailDomain(t.counterpart || "");
@@ -6597,7 +6670,29 @@ Best regards,`;
       });
       mergedCount += Math.max(0, beforeLen - state.tasks.length);
 
+      const manualDomainMap = new Map();
       state.tasks.forEach((t) => {
+        if (t && t.manualClientOverride && t.clientName) {
+          const dom = extractEmailDomain(t.counterpart || "");
+          if (dom) manualDomainMap.set(dom, t.clientName);
+        }
+      });
+
+      state.tasks.forEach((t) => {
+        if (t && t.manualClientOverride && t.clientName) {
+          t.clientLabel = `客戶/${t.clientName}`;
+          return;
+        }
+        const dom = extractEmailDomain(t.counterpart || "");
+        if (dom && manualDomainMap.has(dom)) {
+          const mappedName = manualDomainMap.get(dom);
+          if (t.clientName !== mappedName) {
+            t.clientName = mappedName;
+            t.clientLabel = `客戶/${mappedName}`;
+            mergedCount += 1;
+          }
+          return;
+        }
         const context = `${t.subject || ""} ${t.snippet || ""} ${t.counterpart || ""}`;
         const unified = parseClientFromSender(t.counterpart || t.clientName || "", context);
         if (unified && t.clientName !== unified) {
@@ -6713,7 +6808,14 @@ Best regards,`;
             state.categories.push(category);
           }
 
-          const clientName = parseClientFromSender(from, `${subject} ${snippetText}`);
+          const prevTask = state.tasks.find((t) => t.gmailMessageId === latestDetail.id || t.threadId === threadId);
+          const fromDom = extractEmailDomain(from);
+          const sameDomManual = fromDom
+            ? state.tasks.find((t) => t && t.manualClientOverride && t.clientName && extractEmailDomain(t.counterpart || "") === fromDom)
+            : null;
+          const clientName = (prevTask && prevTask.manualClientOverride && prevTask.clientName)
+            ? prevTask.clientName
+            : (sameDomManual ? sameDomManual.clientName : parseClientFromSender(from, `${subject} ${snippetText}`));
           const existing = state.tasks.find((t) => t.gmailMessageId === latestDetail.id || t.threadId === threadId);
           const gmailUrl = `https://mail.google.com/mail/u/0/#all/${threadId}`;
 
@@ -6729,6 +6831,7 @@ Best regards,`;
             gmailUrl,
             subject,
             clientName,
+            manualClientOverride: Boolean((prevTask && prevTask.manualClientOverride) || sameDomManual),
             counterpart: from,
             category,
             stage: existing ? existing.stage : "待回覆／待簽核",
@@ -7221,19 +7324,65 @@ Best regards,`;
       }
     }
 
+    const TWO_HOURS_MS = 2 * 60 * 60 * 1000;
+
+    function triggerTaskReminderNotification(task) {
+      const targetUrl = task.gmailUrl || "https://mail.google.com/";
+      const titleText = `尚未執行提醒：${sanitizeReadableText(task.subject)}`;
+      const bodyText = `客戶：${task.clientName || "--"}｜下一步：${(task.nextStep || "請執行追蹤").replace(/\n+/g, " / ")}（點選開啟信件）`;
+
+      if (state.settings && state.settings.browserNotify && "Notification" in window && Notification.permission === "granted") {
+        try {
+          const notif = new Notification(titleText, {
+            body: bodyText,
+            data: { url: targetUrl }
+          });
+          notif.onclick = function(ev) {
+            ev.preventDefault();
+            window.focus();
+            window.open(targetUrl, "_blank", "noopener,noreferrer");
+            notif.close();
+          };
+        } catch (err) {
+          console.warn("桌面通知建立失敗:", err);
+        }
+      }
+
+      const toastEl = document.getElementById("toastBanner");
+      if (toastEl) {
+        toastEl.style.pointerEvents = "auto";
+        toastEl.innerHTML = `
+          <div style="display:flex; align-items:center; gap:10px; max-width:420px;">
+            <span style="line-height:1.4;">⏰ ${escapeHtml(titleText)}（每 2 小時提醒）</span>
+            <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" style="color:#ffffff; background:rgba(0,0,0,0.22); padding:4px 8px; border-radius:7px; text-decoration:underline; font-weight:700; white-space:nowrap;">開啟信件 ↗</a>
+          </div>
+        `;
+        toastEl.classList.add("show");
+        clearTimeout(window.__toastTimer);
+        window.__toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+          toastEl.style.pointerEvents = "none";
+        }, 12000);
+      }
+    }
+
     function updateClockAndScheduler() {
       document.getElementById("liveClock").textContent = formatDateTime(new Date().toISOString());
       if (typeof checkDailyFestivalWakeUp === "function") checkDailyFestivalWakeUp();
-      if (state.settings.browserNotify && "Notification" in window && Notification.permission === "granted") {
-        const dueNow = state.tasks.filter(
-          (t) => t.status === "PENDING" && !t.hasNewReply && new Date(t.followUpAt).getTime() <= Date.now() && !t._notifiedOnce
-        );
-        dueNow.forEach((t) => {
+
+      const nowMs = Date.now();
+      const pendingUnexecuted = (state.tasks || []).filter(
+        (t) => t && t.status === "PENDING" && !t.hasNewReply && new Date(t.followUpAt).getTime() <= nowMs
+      );
+
+      for (const t of pendingUnexecuted) {
+        const lastAlertMs = Number(t._lastTwoHourAlertAt || 0);
+        if (!lastAlertMs || (nowMs - lastAlertMs) >= TWO_HOURS_MS) {
+          t._lastTwoHourAlertAt = nowMs;
           t._notifiedOnce = true;
-          new Notification(`追蹤提醒：${t.subject}`, {
-            body: `客戶：${t.clientName}｜下一步：${t.nextStep || "請執行追蹤"}`
-          });
-        });
+          triggerTaskReminderNotification(t);
+          break;
+        }
       }
     }
 
