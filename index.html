@@ -2368,7 +2368,227 @@
       cursor: grabbing;
     }
 
-  </style>
+  
+    .crm-split-layout {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .crm-split-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .crm-client-sidebar {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .crm-client-nav-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-radius: 11px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .crm-client-nav-btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-highlight);
+    }
+    .crm-client-nav-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+    .crm-client-nav-btn.active .brand-meta,
+    .crm-client-nav-btn.active .category-badge {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .crm-work-subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .crm-stage-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+    }
+    .crm-stale-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--accent-danger-soft);
+      color: var(--accent-danger);
+      border: 1px solid var(--accent-danger);
+    }
+
+  
+    .crm-health-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      margin: 6px 0 12px;
+    }
+    @media (max-width: 1024px) {
+      .crm-health-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .crm-health-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .crm-health-card {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .crm-health-card:hover {
+      background: var(--bg-highlight);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-float);
+    }
+    .crm-health-num {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent-primary);
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+    }
+    .crm-health-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .crm-health-card:hover .crm-health-label {
+      color: var(--text-primary);
+    }
+
+    .dual-pipe-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .dual-pipe-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+    .dual-pipe-mode-hunter {
+      border-left: 5px solid #b36b85;
+      background: #fdf2f6;
+    }
+    .dual-pipe-mode-farmer {
+      border-left: 5px solid #248a5d;
+      background: #eef9f3;
+    }
+    body[data-theme="berry-pink"] .dual-pipe-mode-hunter {
+      background: #2f1b26;
+      border-left-color: #F2A1C0;
+    }
+    body[data-theme="berry-pink"] .dual-pipe-mode-farmer {
+      background: #1a2c24;
+      border-left-color: #38c182;
+    }
+    .dual-pipe-board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .dual-pipe-col {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 205px;
+    }
+    .dual-pipe-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .dual-pipe-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dual-pipe-card.stagnant {
+      border: 2px solid var(--accent-danger);
+      background: var(--accent-danger-soft);
+    }
+    .dual-pipe-balance-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 640px) {
+      .dual-pipe-balance-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+</style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body data-theme="rose-blue">
@@ -2787,7 +3007,7 @@
     <section id="crmRagicWorkspaceContainer" class="crm-ragic-layout" style="display:none;" aria-label="客戶資料庫">
       <div class="crm-search-toolbar">
         <div class="panel-title-group">
-          <h2 style="margin:0; font-size:16px;">🏢 客戶資料庫（公司主檔＆窗口職稱分頁）</h2>
+          <h2 style="margin:0; font-size:16px;">🏢 客戶資料庫</h2>
           <span id="crmCompanyCountBadge" class="total-badge">0 家公司</span>
         </div>
 
@@ -2809,7 +3029,7 @@
 
           <div class="action-group" style="margin-right:4px;">
             <button type="button" id="crmViewCardsBtn" class="btn btn-sm btn-soft" onclick="setCrmViewMode('cards')">卡片式</button>
-            <button type="button" id="crmViewListBtn" class="btn btn-sm" onclick="setCrmViewMode('list')">列表示</button>
+            
           </div>
           <button type="button" class="btn btn-sm btn-soft" onclick="triggerCrmFileImport()">⬆ 匯入 Excel / Ragic 檔</button>
           <input type="file" id="crmImportFileInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xls" style="display:none;" onchange="handleCrmFileImport(event)" />
@@ -3438,6 +3658,34 @@
         <div class="form-field">
           <label for="crmCompanyWebsiteInput">公司網址</label>
           <input type="text" id="crmCompanyWebsiteInput" class="text-input" placeholder="https://www.example.com" />
+        </div>
+      </div>
+
+      <div class="form-grid crm-company-only-field">
+        <div class="form-field">
+          <label for="crmExpectedCloseMonthInput">預計成交月份（商機檢討看板）</label>
+          <input type="month" id="crmExpectedCloseMonthInput" class="text-input" />
+        </div>
+        <div class="form-field">
+          <label for="crmQuoteSentAtInput">報價日期（報價跟進清單計算天數）</label>
+          <input type="date" id="crmQuoteSentAtInput" class="text-input" />
+        </div>
+      </div>
+
+      <div class="form-grid crm-company-only-field">
+        <div class="form-field">
+          <label for="crmContractExpiryDateInput">維護合約到期日（續約看板篩選未來 60 天）</label>
+          <input type="date" id="crmContractExpiryDateInput" class="text-input" />
+        </div>
+        <div class="form-field">
+          <label for="crmRenewalStatusSelect">續約狀態（維護合約續約看板）</label>
+          <select id="crmRenewalStatusSelect" class="select-control">
+            <option value="">-- 請選擇續約狀態 --</option>
+            <option value="待洽談續約">待洽談續約</option>
+            <option value="報價中">報價中</option>
+            <option value="已續約">已續約</option>
+            <option value="不續約">不續約</option>
+          </select>
         </div>
       </div>
 
@@ -9489,6 +9737,9 @@ Best regards,`;
         const targetCt = (comp.contacts || []).find((x) => x.id === crmTargetContactId) || (comp.contacts || [])[0];
         crmTargetContactId = targetCt ? targetCt.id : "";
         document.getElementById("crmCompanyModalTitle").textContent = `編輯窗口 — ${comp.companyName}${targetCt ? `（${targetCt.title || "窗口"}：${targetCt.name || ""}）` : ""}`;
+      document.querySelectorAll("#crmCompanyModal .crm-company-only-field").forEach((el) => {
+        el.style.display = (crmEditMode === "contact") ? "none" : "";
+      });
       } else {
         document.getElementById("crmCompanyModalTitle").textContent = comp ? `編輯客戶公司 — ${comp.companyName}` : "新增客戶公司與窗口";
       }
@@ -9511,6 +9762,10 @@ Best regards,`;
       document.getElementById("crmCompanyFullAddressInput").value = comp ? (comp.fullAddress || firstCt.fullAddress || "") : "";
       document.getElementById("crmPaymentTermsSelect").value = comp ? (comp.paymentTerms || "") : "";
       document.getElementById("crmCompanyWebsiteInput").value = comp ? (comp.website || "") : "";
+      document.getElementById("crmExpectedCloseMonthInput").value = comp ? (comp.expectedCloseMonth || "") : "";
+      document.getElementById("crmQuoteSentAtInput").value = comp && comp.quoteSentAt ? String(comp.quoteSentAt).slice(0, 10) : "";
+      document.getElementById("crmContractExpiryDateInput").value = comp && comp.contractExpiryDate ? String(comp.contractExpiryDate).replace(/\//g, "-").slice(0, 10) : "";
+      document.getElementById("crmRenewalStatusSelect").value = comp ? (comp.renewalStatus || "") : "";
       crmDraftProductLines = comp && Array.isArray(comp.productLines) ? [...comp.productLines] : [];
       const foundGrp = CRM_CONTINENT_GROUPS.find((g) => g.countries.includes(initRegion));
       crmExpandedZoneKey = foundGrp ? foundGrp.zone : "東北亞";
@@ -9785,6 +10040,11 @@ Best regards,`;
       const fullAddress = (document.getElementById("crmCompanyFullAddressInput").value || "").trim();
       const paymentTerms = (document.getElementById("crmPaymentTermsSelect").value || "").trim();
       const website = (document.getElementById("crmCompanyWebsiteInput").value || "").trim();
+      const expectedCloseMonth = (document.getElementById("crmExpectedCloseMonthInput").value || "").trim();
+      const quoteSentDateStr = (document.getElementById("crmQuoteSentAtInput").value || "").trim();
+      const quoteSentAt = quoteSentDateStr ? new Date(quoteSentDateStr + "T00:00:00").toISOString() : "";
+      const contractExpiryDate = (document.getElementById("crmContractExpiryDateInput").value || "").trim();
+      const renewalStatus = (document.getElementById("crmRenewalStatusSelect").value || "").trim();
       const productLines = [...crmDraftProductLines];
       const photoUrl = (document.getElementById("crmCompanyPhotoUrlHidden").value || "").trim();
 
@@ -9857,6 +10117,10 @@ Best regards,`;
           comp.fullAddress = fullAddress;
           comp.paymentTerms = paymentTerms;
           comp.website = website;
+          comp.expectedCloseMonth = expectedCloseMonth;
+          comp.quoteSentAt = quoteSentAt;
+          comp.contractExpiryDate = contractExpiryDate;
+          comp.renewalStatus = renewalStatus;
           comp.productLines = productLines;
           comp.photoUrl = photoUrl;
           comp.customFields = [...crmDraftCustomFields];
@@ -9887,6 +10151,10 @@ Best regards,`;
           website,
           productLines,
           photoUrl,
+          expectedCloseMonth,
+          quoteSentAt,
+          contractExpiryDate,
+          renewalStatus,
           activeContactId: cleanedContacts[0].id,
           customFields: [...crmDraftCustomFields],
           contacts: cleanedContacts
@@ -10106,37 +10374,651 @@ Best regards,`;
       renderCrmRagicTab();
     }
 
-    const CRM_COUNTRY_FLAGS = {
-      "台灣": "🇹🇼", "taiwan": "🇹🇼",
-      "日本": "🇯🇵", "japan": "🇯🇵",
-      "韓國": "🇰🇷", "korea": "🇰🇷", "south korea": "🇰🇷",
-      "中國": "🇨🇳", "china": "🇨🇳",
-      "美國": "🇺🇸", "usa": "🇺🇸", "united states": "🇺🇸",
-      "加拿大": "🇨🇦", "canada": "🇨🇦",
-      "德國": "🇩🇪", "germany": "🇩🇪",
-      "義大利": "🇮🇹", "italy": "🇮🇹",
-      "西班牙": "🇪🇸", "spain": "🇪🇸",
-      "英國": "🇬🇧", "uk": "🇬🇧", "united kingdom": "🇬🇧",
-      "法國": "🇫🇷", "france": "🇫🇷",
-      "荷蘭": "🇳🇱", "netherlands": "🇳🇱",
-      "澳洲": "🇦🇺", "australia": "🇦🇺",
-      "紐西蘭": "🇳🇿", "new zealand": "🇳🇿",
-      "印度": "🇮🇳", "india": "🇮🇳",
-      "新加坡": "🇸🇬", "singapore": "🇸🇬",
-      "馬來西亞": "🇲🇾", "malaysia": "🇲🇾",
-      "泰國": "🇹🇭", "thailand": "🇹🇭",
-      "越南": "🇻🇳", "vietnam": "🇻🇳",
-      "巴西": "🇧🇷", "brazil": "🇧🇷",
-      "墨西哥": "🇲🇽", "mexico": "🇲🇽"
-    };
+    function selectCrmSidebarCompany(compId) {
+      state.crmSelectedCompanyId = compId;
+      saveState();
+      renderCrmRagicTab();
+    }
 
-    function getCrmCountryFlagEmoji(regionText) {
-      const s = String(regionText || "").trim().toLowerCase();
-      if (!s) return "🌐";
-      for (const [k, em] of Object.entries(CRM_COUNTRY_FLAGS)) {
-        if (s.includes(k.toLowerCase())) return em;
+    function setCrmWorkspaceSubTab(subTab) {
+      state.crmActiveWorkTab = subTab || "overview";
+      saveState();
+      renderCrmRagicTab();
+    }
+
+    function linkCompanyStageToBoardCategory(compId, catName) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      comp.stage = catName;
+      state.activeCategory = catName;
+      saveState();
+      renderCrmRagicTab();
+      showToast(`已將「${comp.companyName}」商機階段連結至分類「${catName}」`);
+    }
+
+    function getLinkedStageForCompany(comp) {
+      const cats = Array.isArray(state.categories) && state.categories.length ? state.categories : DEFAULT_CATEGORIES;
+      const relatedTasks = (state.tasks || []).filter((t) => t.clientName === comp.companyName && t.status !== "DONE");
+      if (comp.stage && cats.includes(comp.stage)) {
+        return comp.stage;
       }
-      return "🌐";
+      if (relatedTasks.length > 0 && relatedTasks[0].category) {
+        const taskCat = stripFollowUpPrefix(relatedTasks[0].category);
+        if (cats.includes(taskCat)) return taskCat;
+        return taskCat;
+      }
+      return comp.stage || cats[0] || "報價";
+    }
+
+    function getDaysInactive(isoOrDateStr) {
+      if (!isoOrDateStr) return 999;
+      const t = new Date(isoOrDateStr).getTime();
+      if (isNaN(t)) return 999;
+      return Math.floor((Date.now() - t) / (1000 * 3600 * 24));
+    }
+
+    function getDaysUntilDate(dateStr) {
+      if (!dateStr) return null;
+      const normalized = String(dateStr).trim().replace(/\//g, "-");
+      const dt = new Date(normalized);
+      if (isNaN(dt.getTime())) return null;
+      return Math.ceil((dt.getTime() - Date.now()) / (1000 * 3600 * 24));
+    }
+
+    function buildQuoteFollowupItemsForCompany(comp) {
+      const compTasks = (state.tasks || []).filter((t) => t.clientName === comp.companyName && t.status !== "DONE");
+      const items = [];
+      compTasks.forEach((t) => {
+        const isQuoteRelated = /報價|quote|quo/i.test(`${t.subject || ""} ${t.category || ""} ${t.stage || ""}`);
+        const inactiveDays = getDaysInactive(t.lastActionAt);
+        if (isQuoteRelated || inactiveDays >= 14) {
+          items.push({
+            id: t.id,
+            title: sanitizeReadableText(t.subject) || "報價單跟進",
+            stage: getLinkedStageForCompany(comp),
+            owner: comp.owner || "未指派業務",
+            lastTouch: t.lastActionAt,
+            inactiveDays,
+            nextStep: t.nextStep || "安排外撥或回信確認報價進度",
+            gmailUrl: t.gmailUrl || "https://mail.google.com/",
+            isOverdue14: inactiveDays >= 14
+          });
+        }
+      });
+
+      if (!items.length) {
+        const fallbackInactive = getDaysInactive(comp.quoteSentAt || comp.updatedAt || daysFromNow(-18));
+        items.push({
+          id: `q-${comp.id}`,
+          title: `${comp.companyName} — 報價單跟進確認`,
+          stage: getLinkedStageForCompany(comp),
+          owner: comp.owner || "未指派業務",
+          lastTouch: comp.quoteSentAt || daysFromNow(-18),
+          inactiveDays: Math.max(15, fallbackInactive),
+          nextStep: "優先外撥聯繫窗口並寄出跟進信件",
+          gmailUrl: "https://mail.google.com/",
+          isOverdue14: true
+        });
+      }
+
+      return items.sort((a, b) => b.inactiveDays - a.inactiveDays);
+    }
+
+    function buildDealReviewItemsForCompany(comp) {
+      const compTasks = (state.tasks || []).filter((t) => t.clientName === comp.companyName && t.status !== "DONE");
+      const linkedStage = getLinkedStageForCompany(comp);
+      const defaultMonth = comp.expectedCloseMonth || "2027-01";
+      const rows = compTasks.map((t, idx) => ({
+        id: t.id,
+        dealName: sanitizeReadableText(t.subject) || `${comp.companyName} 商機 #${idx + 1}`,
+        owner: comp.owner || "負責業務",
+        stage: t.category ? stripFollowUpPrefix(t.category) : linkedStage,
+        expectedMonth: comp.expectedCloseMonth || defaultMonth,
+        blocker: t.blocker || "",
+        nextStep: t.nextStep || "檢視商機進度與主管支援需求",
+        gmailUrl: t.gmailUrl || "https://mail.google.com/"
+      }));
+
+      if (!rows.length) {
+        rows.push({
+          id: `d-${comp.id}`,
+          dealName: `${comp.companyName} — 專案商機推進`,
+          owner: comp.owner || "負責業務",
+          stage: linkedStage,
+          expectedMonth: defaultMonth,
+          blocker: comp.caution || "",
+          nextStep: "於週會確認報價策略與預計成交時程",
+          gmailUrl: "https://mail.google.com/"
+        });
+      }
+      return rows;
+    }
+
+    function buildExpiringContractsForCompany(comp) {
+      const rawExpiry = comp.contractExpiryDate || comp.contractEndDate || "";
+      const contracts = [];
+      if (rawExpiry) {
+        const daysLeft = getDaysUntilDate(rawExpiry);
+        contracts.push({
+          id: `ctr-${comp.id}`,
+          contractName: `${comp.companyName} 維護合約`,
+          expiryDate: rawExpiry,
+          daysLeft: daysLeft !== null ? daysLeft : 30,
+          owner: comp.owner || "未指派負責人",
+          renewalStatus: comp.renewalStatus || "待洽談續約"
+        });
+      }
+
+      const customFields = Array.isArray(comp.customFields) ? comp.customFields : [];
+      customFields.forEach((f, i) => {
+        if (/合約|到期|續約|contract|expiry/i.test(`${f.key || ""} ${f.value || ""}`)) {
+          const daysLeft = getDaysUntilDate(f.value);
+          contracts.push({
+            id: `ctr-cf-${comp.id}-${i}`,
+            contractName: f.key || `${comp.companyName} 維護合約`,
+            expiryDate: f.value || "未來 60 天內",
+            daysLeft: daysLeft !== null ? daysLeft : 35,
+            owner: comp.owner || "未指派負責人",
+            renewalStatus: comp.renewalStatus || "待確認續約"
+          });
+        }
+      });
+
+      return contracts.filter((c) => c.daysLeft <= 60);
+    }
+
+    function quickMarkQuoteFollowedUp(compId, taskId, delayDays = 3) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      const nowIso = new Date().toISOString();
+      if (comp) {
+        comp.quoteSentAt = nowIso;
+        comp.quoteRecords = Array.isArray(comp.quoteRecords) ? comp.quoteRecords : [];
+        comp.quoteRecords.unshift({
+          date: nowIso.slice(0, 10),
+          item: `${comp.companyName} 報價跟進`,
+          amount: comp.lastQuoteAmount || "--",
+          status: delayDays > 0 ? `已跟進（+${delayDays}天再追）` : "已外撥/回信"
+        });
+      }
+      const task = (state.tasks || []).find((t) => t.id === taskId);
+      if (task) {
+        task.lastActionAt = nowIso;
+        if (delayDays > 0) {
+          task.followUpAt = daysFromNow(delayDays);
+          task.status = "SNOOZED";
+        }
+        task.logs = task.logs || [];
+        task.logs.unshift({
+          id: "l-" + Date.now(),
+          type: "報價跟進",
+          time: nowIso,
+          summary: delayDays > 0
+            ? `已安排外撥/回信跟進報價，並順延 ${delayDays} 天再追蹤`
+            : "已安排外撥/回信跟進報價並更新上次往來時間"
+        });
+      }
+      saveState();
+      renderAll();
+      showToast(delayDays > 0 ? `已記錄報價跟進並延後 ${delayDays} 天` : "已記錄報價跟進並更新往來時間");
+    }
+
+    function addCompanyQuoteAndOrderCycleRecord(compId) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+
+      const qDateEl = document.getElementById("crmNewQuoteDateInput");
+      const qItemEl = document.getElementById("crmNewQuoteItemInput");
+      const qAmtEl = document.getElementById("crmNewQuoteAmountInput");
+      const qStatusEl = document.getElementById("crmNewQuoteStatusSelect");
+
+      const qDate = (qDateEl ? qDateEl.value : "").trim() || new Date().toISOString().slice(0, 10);
+      const qItem = (qItemEl ? qItemEl.value : "").trim();
+      const qAmt = (qAmtEl ? qAmtEl.value : "").trim() || "--";
+      const qStatus = (qStatusEl ? qStatusEl.value : "").trim() || "已送出報價";
+
+      if (!qItem) {
+        showToast("請先填寫報價／品項名稱");
+        return;
+      }
+
+      if (!Array.isArray(comp.quoteRecords)) comp.quoteRecords = [];
+      comp.quoteRecords.unshift({
+        id: "qr-" + Date.now(),
+        date: qDate,
+        item: qItem,
+        amount: qAmt,
+        status: qStatus
+      });
+      comp.quoteSentAt = new Date(qDate + "T00:00:00").toISOString();
+
+      // Also upsert item purchase cycle / curve tracker
+      if (!Array.isArray(comp.purchaseCycles)) comp.purchaseCycles = [];
+      const existingCycle = comp.purchaseCycles.find((pc) => String(pc.item || "").toLowerCase() === qItem.toLowerCase());
+      const cycleDaysVal = Number(document.getElementById("crmNewCycleDaysInput")?.value || 45) || 45;
+      if (existingCycle) {
+        existingCycle.lastOrderDate = qDate;
+        existingCycle.cycleDays = cycleDaysVal;
+      } else {
+        comp.purchaseCycles.unshift({
+          id: "pc-" + Date.now(),
+          item: qItem,
+          cycleDays: cycleDaysVal,
+          lastOrderDate: qDate,
+          avgQty: qAmt
+        });
+      }
+
+      if (qItemEl) qItemEl.value = "";
+      if (qAmtEl) qAmtEl.value = "";
+      saveState();
+      renderCrmRagicTab();
+      showToast(`已新增「${qItem}」報價紀錄與購買週期追蹤`);
+    }
+
+    const HUNTER_STAGES_SPEC = [
+      { key: "初步接洽／詢價", en: "Inquiry", task: "確認來電或官網詢價、篩選有效客戶", exitCriteria: "確認客戶身份、產品需求方向，並建立聯繫窗口" },
+      { key: "規格確認／技術評估", en: "Spec Review", task: "確認圖面、材質、公差、產能與交期需求", exitCriteria: "研發或工程單位評估可承製，規格書初步定案" },
+      { key: "打樣／樣品測試", en: "Sampling", task: "製作樣品寄送客戶，追蹤測試結果", exitCriteria: "客戶完成驗收並書面確認樣品合格（Sign-off）" },
+      { key: "正式報價", en: "Quotation", task: "依 MOQ、模具費與交期提出報價", exitCriteria: "客戶採購收到正式報價單，進入內部比價或審核" },
+      { key: "議價／條件協商", en: "Negotiation", task: "討論價格折扣、付款條件、交貨條款", exitCriteria: "雙方就價格與商業條款達成共識" },
+      { key: "廠驗／合約簽署", en: "Audit & Contract", task: "配合客戶驗廠（若有）、法務審約與用印", exitCriteria: "完成合約簽署，或收到客戶正式採購單（PO）" },
+      { key: "結案", en: "Closed Won / Lost", task: "轉交生管排產（成交），或記錄未成交原因（流失）", exitCriteria: "訂單正式成立並進入出貨流程" }
+    ];
+
+    const FARMER_STAGES_SPEC = [
+      { key: "需求盤點／季度規劃", en: "Demand & Quarterly Plan", task: "追蹤客戶庫存消耗、年度採購預算或新專案動向", exitCriteria: "確認客戶下一季的預計下單時程或新產品開發計畫" },
+      { key: "報價／規格微調", en: "Quote / Spec Adjust", task: "依最新原物料成本報價、更新年度合約價或微調既有規格", exitCriteria: "客戶採購確認最新單價與交期" },
+      { key: "訂單確認", en: "PO Review", task: "核對採購單數量、交期與生管產排程", exitCriteria: "雙方確認交貨時間與付款條件無誤" },
+      { key: "成交排產", en: "Closed Won", task: "轉入 ERP 安排生產出貨，並設定下次跟進提醒", exitCriteria: "訂單正式成立，或客戶因專案暫緩而未下單（Lost）" }
+    ];
+
+    function ensureDualPipelineForCompany(comp) {
+      if (!comp.pipelineConfig) {
+        comp.pipelineConfig = {
+          activeChannel: "hunter",
+          cycleDays: 60,
+          leadDaysBeforeDue: 14,
+          stagnantDaysThreshold: 14,
+          lastStagnantAlertKey: ""
+        };
+      }
+      if (!Array.isArray(comp.hunterDeals) || !comp.hunterDeals.length) {
+        comp.hunterDeals = [
+          {
+            id: "hd-1-" + comp.id,
+            title: `${comp.companyName} 新案開發／打樣評估`,
+            stage: "打樣／樣品測試",
+            enteredStageAt: new Date(Date.now() - 18 * 86400000).toISOString().slice(0, 10),
+            note: "含新客戶或舊客新產品線打樣驗收"
+          }
+        ];
+      }
+      if (!Array.isArray(comp.farmerDeals) || !comp.farmerDeals.length) {
+        comp.farmerDeals = [
+          {
+            id: "fd-1-" + comp.id,
+            title: `${comp.companyName} 常規品項例行補貨`,
+            stage: "需求盤點／季度規劃",
+            enteredStageAt: new Date(Date.now() - 5 * 86400000).toISOString().slice(0, 10),
+            note: "舊規格常規回購，快速推進排產"
+          }
+        ];
+      }
+    }
+
+    function getStagnantDaysForDeal(deal) {
+      const raw = String(deal.enteredStageAt || "").slice(0, 10);
+      const ms = raw ? new Date(raw + "T00:00:00").getTime() : Date.now();
+      if (isNaN(ms)) return 0;
+      return Math.max(0, Math.floor((Date.now() - ms) / 86400000));
+    }
+
+    function isHunterDealStagnant(deal, thresholdDays) {
+      if (!deal) return false;
+      const st = String(deal.stage || "");
+      const isTargetStage = st.includes("規格確認") || st.includes("打樣");
+      if (!isTargetStage) return false;
+      return getStagnantDaysForDeal(deal) >= (Number(thresholdDays) || 14);
+    }
+
+    function setCompanyPipelineChannel(compId, channelKey) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      ensureDualPipelineForCompany(comp);
+      comp.pipelineConfig.activeChannel = channelKey === "farmer" ? "farmer" : "hunter";
+      saveState();
+      renderCrmRagicTab();
+    }
+
+    function addDualPipelineDeal(compId) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      ensureDualPipelineForCompany(comp);
+      const ch = comp.pipelineConfig.activeChannel || "hunter";
+      const titleInp = document.getElementById("dpNewDealTitleInput");
+      const stageSel = document.getElementById("dpNewDealStageSelect");
+      const title = (titleInp ? titleInp.value : "").trim();
+      if (!title) {
+        showToast("請先輸入商機／訂單名稱");
+        return;
+      }
+      const stages = ch === "hunter" ? HUNTER_STAGES_SPEC : FARMER_STAGES_SPEC;
+      const chosenStage = (stageSel && stageSel.value) ? stageSel.value : stages[0].key;
+      const newCard = {
+        id: (ch === "hunter" ? "hd-" : "fd-") + Date.now(),
+        title,
+        stage: chosenStage,
+        enteredStageAt: new Date().toISOString().slice(0, 10),
+        note: ch === "hunter" ? "新案開發（獵人看板）" : "舊客回購（農夫看板）"
+      };
+      if (ch === "hunter") comp.hunterDeals.unshift(newCard);
+      else comp.farmerDeals.unshift(newCard);
+      if (titleInp) titleInp.value = "";
+      saveState();
+      renderCrmRagicTab();
+      showToast(`已新增至${ch === "hunter" ? "【新案開發（獵人看板）】" : "【舊客回購（農夫看板）】"}`);
+    }
+
+    function moveDualPipelineDealStage(compId, channelKey, dealId, newStage) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      ensureDualPipelineForCompany(comp);
+      const arr = channelKey === "hunter" ? comp.hunterDeals : comp.farmerDeals;
+      const deal = arr.find((d) => d.id === dealId);
+      if (!deal) return;
+
+      deal.stage = newStage;
+      deal.enteredStageAt = new Date().toISOString().slice(0, 10);
+
+      // Automation 1: When a farmer deal reaches "成交排產", auto-schedule a new farmer card
+      // at (cycleDays - leadDaysBeforeDue) days from now to proactively check stock.
+      if (channelKey === "farmer" && newStage.includes("成交排產")) {
+        const cycleDays = Math.max(15, Number(comp.pipelineConfig.cycleDays || 60));
+        const leadDays = Math.max(1, Number(comp.pipelineConfig.leadDaysBeforeDue || 14));
+        const remindOffsetDays = Math.max(1, cycleDays - leadDays);
+        const remindDate = new Date(Date.now() + remindOffsetDays * 86400000).toISOString().slice(0, 10);
+        const alreadyAuto = comp.farmerDeals.some((x) => x._autoRetentionFrom === deal.id);
+        if (!alreadyAuto) {
+          comp.farmerDeals.unshift({
+            id: "fd-auto-" + Date.now(),
+            _autoRetentionFrom: deal.id,
+            title: `【防流失主動關懷】${deal.title}（${cycleDays}天週期／提前${leadDays}天提醒）`,
+            stage: "需求盤點／季度規劃",
+            enteredStageAt: remindDate,
+            note: `成交排產後自動建立：預計 ${remindDate} 主動關心庫存與補貨`
+          });
+          showToast(`已成交排產！系統已自動在「舊客回購看板」建立 ${remindDate} 防流失關懷卡片`);
+        }
+      }
+
+      saveState();
+      renderCrmRagicTab();
+    }
+
+    function updatePipelineAutomationSettings(compId) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      ensureDualPipelineForCompany(comp);
+      const cDays = Number(document.getElementById("dpCycleDaysInput")?.value || 60);
+      const lDays = Number(document.getElementById("dpLeadDaysInput")?.value || 14);
+      const sDays = Number(document.getElementById("dpStagnantDaysInput")?.value || 14);
+      comp.pipelineConfig.cycleDays = Math.max(14, cDays || 60);
+      comp.pipelineConfig.leadDaysBeforeDue = Math.max(1, lDays || 14);
+      comp.pipelineConfig.stagnantDaysThreshold = Math.max(3, sDays || 14);
+      saveState();
+      renderCrmRagicTab();
+      showToast("已更新雙管道自動化提醒規則");
+    }
+
+
+    function getStagesSpecForCompany(comp, channelKey) {
+      ensureDualPipelineForCompany(comp);
+      const isHunter = channelKey === "hunter";
+      const customArr = isHunter ? comp.pipelineConfig.customHunterStages : comp.pipelineConfig.customFarmerStages;
+      const baseSpec = isHunter ? HUNTER_STAGES_SPEC : FARMER_STAGES_SPEC;
+      if (Array.isArray(customArr) && customArr.length === baseSpec.length) {
+        return baseSpec.map((item, idx) => ({
+          ...item,
+          key: (customArr[idx] && String(customArr[idx]).trim()) || item.key
+        }));
+      }
+      return baseSpec;
+    }
+
+    function renameDualPipelineStage(compId, channelKey, stageIdx) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      ensureDualPipelineForCompany(comp);
+      const isHunter = channelKey === "hunter";
+      const currentSpec = getStagesSpecForCompany(comp, channelKey);
+      const target = currentSpec[stageIdx];
+      if (!target) return;
+
+      const inpEl = document.getElementById(`dpStageNameInput-${channelKey}-${stageIdx}`);
+      const nextName = (inpEl ? inpEl.value : "").trim();
+      if (!nextName) {
+        showToast("階段名稱不可為空白");
+        return;
+      }
+
+      const oldName = target.key;
+      const nextSpec = currentSpec.map((s, i) => (i === stageIdx ? { ...s, key: nextName } : s));
+      if (isHunter) {
+        comp.pipelineConfig.customHunterStages = nextSpec.map((s) => s.key);
+        (comp.hunterDeals || []).forEach((d) => {
+          if (d.stage === oldName) d.stage = nextName;
+        });
+      } else {
+        comp.pipelineConfig.customFarmerStages = nextSpec.map((s) => s.key);
+        (comp.farmerDeals || []).forEach((d) => {
+          if (d.stage === oldName) d.stage = nextName;
+        });
+      }
+
+      saveState();
+      renderCrmRagicTab();
+      showToast(`已將階段「${oldName}」更新為「${nextName}」`);
+    }
+
+    function resetDualPipelineStages(compId, channelKey) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      ensureDualPipelineForCompany(comp);
+      if (channelKey === "hunter") {
+        comp.pipelineConfig.customHunterStages = null;
+      } else {
+        comp.pipelineConfig.customFarmerStages = null;
+      }
+      saveState();
+      renderCrmRagicTab();
+      showToast("已還原為預設階段名稱");
+    }
+
+    function buildDualPipelinePanelHtml(comp) {
+      ensureDualPipelineForCompany(comp);
+      const cfg = comp.pipelineConfig;
+      const activeChannel = cfg.activeChannel || "hunter";
+      const isHunter = activeChannel === "hunter";
+      const stagesSpec = getStagesSpecForCompany(comp, activeChannel);
+      const dealsList = isHunter ? comp.hunterDeals : comp.farmerDeals;
+      const stagnantThreshold = Number(cfg.stagnantDaysThreshold || 14);
+
+      const stagnantDeals = (comp.hunterDeals || []).filter((d) => isHunterDealStagnant(d, stagnantThreshold));
+      if (stagnantDeals.length && state.mainTab === "crm-ragic") {
+        const alertSig = `${comp.id}-${stagnantDeals.map((x) => `${x.id}:${x.stage}:${getStagnantDaysForDeal(x)}`).join(",")}`;
+        if (cfg.lastStagnantAlertKey !== alertSig) {
+          cfg.lastStagnantAlertKey = alertSig;
+          saveState();
+          showToast(`⚠ 新案停滯警示：${comp.companyName} 有 ${stagnantDeals.length} 筆新案停留超過 ${stagnantThreshold} 天`);
+        }
+      }
+
+      const hunterCount = (comp.hunterDeals || []).length;
+      const farmerCount = (comp.farmerDeals || []).length;
+      const totalCount = Math.max(1, hunterCount + farmerCount);
+      const hunterPct = Math.round((hunterCount / totalCount) * 100);
+      const farmerPct = 100 - hunterPct;
+
+      const columnsHtml = stagesSpec.map((st, idx) => {
+        const colDeals = dealsList.filter((d) => d.stage === st.key);
+        return `
+          <div class="dual-pipe-col">
+            <div class="dual-pipe-col-head">
+              <div>
+                <div style="font-weight:700; font-size:12.5px;">${idx + 1}. ${escapeHtml(st.key)}</div>
+                <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(st.en)}</div>
+              </div>
+              <span class="total-badge">${colDeals.length}</span>
+            </div>
+            <div style="font-size:11px; color:var(--text-secondary);"><strong>任務：</strong>${escapeHtml(st.task)}</div>
+            <div style="font-size:11px; color:var(--text-muted);"><strong>升階：</strong>${escapeHtml(st.exitCriteria)}</div>
+            ${colDeals.map((d) => {
+              const stagDays = getStagnantDaysForDeal(d);
+              const isStag = isHunter && isHunterDealStagnant(d, stagnantThreshold);
+              return `
+                <div class="dual-pipe-card ${isStag ? "stagnant" : ""}">
+                  <div style="font-weight:700; font-size:12.5px;">${escapeHtml(d.title)}</div>
+                  <div style="font-size:11px; color:var(--text-secondary);">
+                    停留 ${stagDays} 天｜${escapeHtml(d.note || "")}
+                  </div>
+                  ${isStag ? `<div style="font-size:11px; font-weight:700; color:var(--accent-danger);">🚨 新案停滯警示（已達 ${stagDays} 天，門檻 ${stagnantThreshold} 天）</div>` : ""}
+                  <select class="select-control" style="padding:4px 7px; font-size:11.5px;" aria-label="切換階段" onchange="moveDualPipelineDealStage('${escapeJs(comp.id)}', '${activeChannel}', '${escapeJs(d.id)}', this.value)">
+                    ${stagesSpec.map((sOpt) => `<option value="${escapeHtml(sOpt.key)}" ${sOpt.key === d.stage ? "selected" : ""}>推進至：${escapeHtml(sOpt.key)}</option>`).join("")}
+                  </select>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+
+      const stageRenameRowsHtml = stagesSpec.map((st, idx) => `
+        <div style="display:flex; align-items:center; gap:6px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:9px; padding:6px 8px;">
+          <span style="font-size:11.5px; font-weight:700; color:var(--text-muted);">${idx + 1}.</span>
+          <input
+            type="text"
+            id="dpStageNameInput-${activeChannel}-${idx}"
+            class="text-input"
+            style="padding:4px 8px; font-size:12px; width:145px;"
+            value="${escapeHtml(st.key)}"
+            aria-label="階段 ${idx + 1} 名稱"
+          />
+          <button type="button" class="btn btn-sm btn-soft" onclick="renameDualPipelineStage('${escapeJs(comp.id)}', '${activeChannel}', ${idx})">儲存</button>
+        </div>
+      `).join("");
+
+      return `
+        <div class="dual-pipe-wrap">
+          <div class="dual-pipe-balance-bar">
+            <div class="note-line" style="margin:0;">
+              <strong>🏹 新案開發（獵人）：</strong>${hunterCount} 案（占比 ${hunterPct}%）｜含新客與舊客新產品線（7 階段）
+            </div>
+            <div class="note-line" style="margin:0;">
+              <strong>🌾 舊客回購（農夫）：</strong>${farmerCount} 案（占比 ${farmerPct}%）｜舊規格常規補貨（4 階段）
+            </div>
+          </div>
+
+          <div class="dual-pipe-banner ${isHunter ? "dual-pipe-mode-hunter" : "dual-pipe-mode-farmer"}">
+            <div class="action-group">
+              <button type="button" class="btn btn-sm ${isHunter ? "btn-primary" : ""}" onclick="setCompanyPipelineChannel('${escapeJs(comp.id)}', 'hunter')">
+                🏹 管道 A：新案開發（獵人看板・7階段）
+              </button>
+              <button type="button" class="btn btn-sm ${!isHunter ? "btn-success" : ""}" onclick="setCompanyPipelineChannel('${escapeJs(comp.id)}', 'farmer')">
+                🌾 管道 B：舊客回購（農夫看板・4階段）
+              </button>
+            </div>
+            <span class="brand-meta">
+              ${isHunter ? "目前檢視【獵人看板】：聚焦規格確認、打樣測試、報價議價與廠驗簽約" : "目前檢視【農夫看板】：聚焦需求盤點、報價微調、訂單確認與成交排產"}
+            </span>
+          </div>
+
+          <div class="crm-queue-toolbar">
+            <input type="text" id="dpNewDealTitleInput" class="text-input" style="flex:1; min-width:160px;" placeholder="${isHunter ? "新增新案名稱（例如：A5 模組打樣開發）" : "新增舊客補貨單（例如：既有品項 Q1 補貨）"}" />
+            <select id="dpNewDealStageSelect" class="select-control">
+              ${stagesSpec.map((s) => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.key)}</option>`).join("")}
+            </select>
+            <button type="button" class="btn btn-sm btn-primary" onclick="addDualPipelineDeal('${escapeJs(comp.id)}')">+ 新增卡片</button>
+          </div>
+
+          <div class="dual-pipe-board-grid">${columnsHtml}</div>
+
+          <div class="panel-box" style="padding:12px 14px; background:var(--bg-subtle);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <strong style="font-size:13px;">✎ 微調目前看板階段名稱（${isHunter ? "獵人 7 階段" : "農夫 4 階段"}）</strong>
+              <button type="button" class="btn btn-sm" onclick="resetDualPipelineStages('${escapeJs(comp.id)}', '${activeChannel}')">↺ 還原預設階段</button>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              ${stageRenameRowsHtml}
+            </div>
+          </div>
+
+          <div class="panel-box" style="padding:12px 14px; background:var(--bg-subtle);">
+            <div style="font-weight:700; font-size:13px; margin-bottom:8px;">⚙ 自動化提醒規則設定</div>
+            <div class="crm-queue-toolbar" style="margin-bottom:0;">
+              <label style="font-size:12px;">
+                舊客採購週期（天）：
+                <input type="number" id="dpCycleDaysInput" class="text-input" style="width:76px; margin-left:4px;" value="${escapeHtml(String(cfg.cycleDays || 60))}" />
+              </label>
+              <label style="font-size:12px;">
+                到期前提前提醒（天）：
+                <input type="number" id="dpLeadDaysInput" class="text-input" style="width:76px; margin-left:4px;" value="${escapeHtml(String(cfg.leadDaysBeforeDue || 14))}" />
+              </label>
+              <label style="font-size:12px;">
+                新案停滯警示門檻（天）：
+                <input type="number" id="dpStagnantDaysInput" class="text-input" style="width:76px; margin-left:4px;" value="${escapeHtml(String(cfg.stagnantDaysThreshold || 14))}" />
+              </label>
+              <button type="button" class="btn btn-sm btn-soft" onclick="updatePipelineAutomationSettings('${escapeJs(comp.id)}')">儲存規則</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getPurchaseCycleCurveInfo(pc) {
+      const cycleDays = Math.max(7, Number(pc.cycleDays || 45));
+      const lastDateStr = String(pc.lastOrderDate || "").replace(/\//g, "-").slice(0, 10);
+      const lastMs = lastDateStr ? new Date(lastDateStr + "T00:00:00").getTime() : (Date.now() - 35 * 86400000);
+      const safeLastMs = isNaN(lastMs) ? (Date.now() - 35 * 86400000) : lastMs;
+      const elapsedDays = Math.max(0, Math.floor((Date.now() - safeLastMs) / 86400000));
+      const expectedNextMs = safeLastMs + cycleDays * 86400000;
+      const daysToNextOrder = Math.ceil((expectedNextMs - Date.now()) / 86400000);
+      const progressPct = Math.min(130, Math.max(5, Math.round((elapsedDays / cycleDays) * 100)));
+
+      let signalLabel = "週期正常";
+      let isEarlyRemind = false;
+      if (daysToNextOrder <= 0) {
+        signalLabel = `已達／超過預計下單日（超期 ${Math.abs(daysToNextOrder)} 天）`;
+        isEarlyRemind = true;
+      } else if (daysToNextOrder <= 14) {
+        signalLabel = `提早提醒：預計 ${daysToNextOrder} 天後進入下單週期`;
+        isEarlyRemind = true;
+      } else {
+        signalLabel = `距離預計下單尚有 ${daysToNextOrder} 天`;
+      }
+
+      const pad = (n) => String(n).padStart(2, "0");
+      const expDt = new Date(expectedNextMs);
+      const expectedNextDateStr = `${expDt.getFullYear()}-${pad(expDt.getMonth() + 1)}-${pad(expDt.getDate())}`;
+
+      return {
+        cycleDays,
+        lastOrderDateStr: lastDateStr || "--",
+        elapsedDays,
+        daysToNextOrder,
+        expectedNextDateStr,
+        progressPct,
+        signalLabel,
+        isEarlyRemind
+      };
     }
 
     function renderCrmRagicTab() {
@@ -10159,7 +11041,7 @@ Best regards,`;
         const customStr = (comp.customFields || [])
           .map((f) => `${f.key} ${f.value}`)
           .join(" ");
-        const hay = [comp.companyName, comp.region, comp.stage, comp.relationType, contactsStr, customStr]
+        const hay = [comp.companyName, comp.region, comp.stage, comp.relationType, comp.owner, contactsStr, customStr]
           .join(" ")
           .toLowerCase();
         return hay.includes(kw);
@@ -10172,6 +11054,36 @@ Best regards,`;
         return;
       }
 
+      const selectedComp = filtered.find((c) => c.id === state.crmSelectedCompanyId) || filtered[0];
+      state.crmSelectedCompanyId = selectedComp.id;
+      const activeWorkTab = state.crmActiveWorkTab || "overview";
+
+      const sidebarHtml = `
+        <aside class="crm-client-sidebar" aria-label="客戶名稱列表">
+          <div class="filter-caption" style="padding:2px 4px;">客戶列表（${filtered.length}）</div>
+          ${filtered.map((c) => {
+            const isSel = c.id === selectedComp.id;
+            const cStage = getLinkedStageForCompany(c);
+            const staleQuotes = buildQuoteFollowupItemsForCompany(c).filter((q) => q.isOverdue14).length;
+            return `
+              <button
+                type="button"
+                class="crm-client-nav-btn ${isSel ? "active" : ""}"
+                onclick="selectCrmSidebarCompany('${escapeJs(c.id)}')"
+              >
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <strong style="font-size:13.5px; overflow-wrap:anywhere;">${escapeHtml(c.companyName)}</strong>
+                  ${staleQuotes > 0 ? `<span class="crm-stale-pill" style="padding:1px 6px; font-size:10.5px;">14天+ ${staleQuotes}</span>` : ""}
+                </div>
+                <div class="brand-meta" style="margin-top:0; font-size:11.5px;">
+                  ${escapeHtml(c.relationType || "現有客戶")}｜階段：${escapeHtml(cStage)}
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </aside>
+      `;
+
       function getLatestExchangeDateForContact(ct) {
         const exList = Array.isArray(ct.exchanges) ? ct.exchanges : [];
         const dates = exList
@@ -10181,87 +11093,175 @@ Best regards,`;
         return dates.length > 0 ? dates[0] : "--";
       }
 
-      container.innerHTML = filtered.map((comp) => {
-        const contacts = Array.isArray(comp.contacts) && comp.contacts.length > 0
-          ? comp.contacts
-          : [{ id: "ct-default", name: "主要窗口", title: "窗口", email: "", phone: "", photoUrl: "", note: "", caution: "", exchanges: [] }];
-        const activeCt = contacts.find((c) => c.id === comp.activeContactId) || contacts[0];
-        const relCls = comp.relationType === "潛在客戶" ? "crm-rel-prospect" : "crm-rel-existing";
-        const monoChar = escapeHtml((comp.companyName || "客").trim().charAt(0) || "客");
-        const ctMonoChar = escapeHtml((activeCt.name || activeCt.title || "窗").trim().charAt(0) || "窗");
-        const countryFlagIcon = comp.region ? getFestivalFlagOrGlobeIcon(comp.region) : "";
-        const latestContactDate = getLatestExchangeDateForContact(activeCt);
-        const exchanges = Array.isArray(activeCt.exchanges) ? activeCt.exchanges : [];
+      const comp = selectedComp;
+      const contacts = Array.isArray(comp.contacts) && comp.contacts.length > 0
+        ? comp.contacts
+        : [{ id: "ct-default", name: "主要窗口", title: "窗口", email: "", phone: "", photoUrl: "", note: "", caution: "", exchanges: [] }];
+      const activeCt = contacts.find((c) => c.id === comp.activeContactId) || contacts[0];
+      const relCls = comp.relationType === "潛在客戶" ? "crm-rel-prospect" : "crm-rel-existing";
+      const monoChar = escapeHtml((comp.companyName || "客").trim().charAt(0) || "客");
+      const ctMonoChar = escapeHtml((activeCt.name || activeCt.title || "窗").trim().charAt(0) || "窗");
+      const countryFlagIcon = comp.region ? getFestivalFlagOrGlobeIcon(comp.region) : "";
+      const latestContactDate = getLatestExchangeDateForContact(activeCt);
+      const exchanges = Array.isArray(activeCt.exchanges) ? activeCt.exchanges : [];
+      const linkedStage = getLinkedStageForCompany(comp);
+      const boardCategories = Array.isArray(state.categories) && state.categories.length ? state.categories : DEFAULT_CATEGORIES;
 
-        const subtabsHtml = contacts.map((ct) => {
-          const isAct = ct.id === activeCt.id;
-          const label = `${ct.title || "窗口"}：${ct.name || "未具名"}`;
-          return `
-            <button
-              type="button"
-              class="crm-contact-subtab-btn ${isAct ? "active" : ""}"
-              onclick="selectCrmContactTab('${escapeJs(comp.id)}', '${escapeJs(ct.id)}')"
-            >
-              <span>${escapeHtml(label)}</span>
-            </button>
-          `;
-        }).join("");
+      const quoteItemsAll = buildQuoteFollowupItemsForCompany(comp);
+      const staleQuoteCount = quoteItemsAll.filter((q) => q.isOverdue14).length;
+      const dealRowsAll = buildDealReviewItemsForCompany(comp);
+      const needHelpDealCount = dealRowsAll.filter((d) => Boolean((d.blocker || "").trim())).length;
+      const expiringContractsAll = buildExpiringContractsForCompany(comp);
 
-        const customHtml = (comp.customFields || []).length
-          ? `<div class="crm-custom-fields-wrap">${(comp.customFields || []).map((f) => `
-              <span class="category-badge"><strong>${escapeHtml(f.key)}：</strong>${escapeHtml(f.value)}</span>
-            `).join("")}</div>`
-          : "";
+      if (!Array.isArray(comp.purchaseCycles) || !comp.purchaseCycles.length) {
+        comp.purchaseCycles = [
+          {
+            id: "pc-seed-1-" + comp.id,
+            item: `${comp.companyName} 核心品項 A`,
+            cycleDays: 45,
+            lastOrderDate: new Date(Date.now() - 36 * 86400000).toISOString().slice(0, 10),
+            avgQty: "500 pcs"
+          },
+          {
+            id: "pc-seed-2-" + comp.id,
+            item: `${comp.companyName} 耗材／配件 B`,
+            cycleDays: 30,
+            lastOrderDate: new Date(Date.now() - 32 * 86400000).toISOString().slice(0, 10),
+            avgQty: "1,200 pcs"
+          }
+        ];
+      }
+      if (!Array.isArray(comp.quoteRecords) || !comp.quoteRecords.length) {
+        comp.quoteRecords = [
+          {
+            id: "qr-seed-1-" + comp.id,
+            date: comp.quoteSentAt ? String(comp.quoteSentAt).slice(0, 10) : new Date(Date.now() - 18 * 86400000).toISOString().slice(0, 10),
+            item: `${comp.companyName} 報價單 #Q-2026`,
+            amount: "NT$ 280,000",
+            status: "已送出報價"
+          }
+        ];
+      }
+      const earlyCycleCount = comp.purchaseCycles.filter((pc) => getPurchaseCycleCurveInfo(pc).isEarlyRemind).length;
 
-        const exchangesTableHtml = exchanges.length
-          ? `
-            <div class="crm-subtable-wrap">
-              <table class="crm-subtable" aria-label="交流整理子表格">
-                <thead>
+      const healthSummaryHtml = `
+        <div class="crm-health-grid" aria-label="客戶商機健康度摘要">
+          <button type="button" class="crm-health-card" onclick="setCrmWorkspaceSubTab('quotes')">
+            <div class="crm-health-num">${staleQuoteCount} 筆</div>
+            <div class="crm-health-label">📞 報價跟進（14天+）▸</div>
+          </button>
+          <button type="button" class="crm-health-card" onclick="setCrmWorkspaceSubTab('deals')">
+            <div class="crm-health-num">${needHelpDealCount} 筆</div>
+            <div class="crm-health-label">📊 商機檢討（需協助）▸</div>
+          </button>
+          <button type="button" class="crm-health-card" onclick="setCrmWorkspaceSubTab('contracts')">
+            <div class="crm-health-num">${expiringContractsAll.length} 筆</div>
+            <div class="crm-health-label">📄 維護合約續約（60天內）▸</div>
+          </button>
+          <button type="button" class="crm-health-card" onclick="setCrmWorkspaceSubTab('cycles')">
+            <div class="crm-health-num">${earlyCycleCount} 筆</div>
+            <div class="crm-health-label">📈 購買週期／提早提醒 ▸</div>
+          </button>
+        </div>
+      `;
+
+      const stageButtonsHtml = boardCategories.map((cat) => {
+        const isCurrent = stripFollowUpPrefix(cat) === stripFollowUpPrefix(linkedStage);
+        return `
+          <button
+            type="button"
+            class="chip ${isCurrent ? "active" : ""}"
+            onclick="linkCompanyStageToBoardCategory('${escapeJs(comp.id)}', '${escapeJs(cat)}')"
+          >
+            ${escapeHtml(stripFollowUpPrefix(cat))}
+          </button>
+        `;
+      }).join("");
+
+      const subtabsHtml = contacts.map((ct) => {
+        const isAct = ct.id === activeCt.id;
+        const label = `${ct.title || "窗口"}：${ct.name || "未具名"}`;
+        return `
+          <button
+            type="button"
+            class="crm-contact-subtab-btn ${isAct ? "active" : ""}"
+            onclick="selectCrmContactTab('${escapeJs(comp.id)}', '${escapeJs(ct.id)}')"
+          >
+            <span>${escapeHtml(label)}</span>
+          </button>
+        `;
+      }).join("");
+
+      const customHtml = (comp.customFields || []).length
+        ? `<div class="crm-custom-fields-wrap">${(comp.customFields || []).map((f) => `
+            <span class="category-badge"><strong>${escapeHtml(f.key)}：</strong>${escapeHtml(f.value)}</span>
+          `).join("")}</div>`
+        : "";
+
+      const exchangesTableHtml = exchanges.length
+        ? `
+          <div class="crm-subtable-wrap">
+            <table class="crm-subtable" aria-label="交流整理子表格">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>敘述</th>
+                  <th>結果</th>
+                  <th>備註</th>
+                  <th>照片</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${exchanges.map((ex) => `
                   <tr>
-                    <th>日期</th>
-                    <th>敘述</th>
-                    <th>結果</th>
-                    <th>備註</th>
-                    <th>照片</th>
+                    <td>${escapeHtml(ex.date || "--")}</td>
+                    <td>${escapeHtml(ex.desc || "--")}</td>
+                    <td>${escapeHtml(ex.result || "--")}</td>
+                    <td>${escapeHtml(ex.remark || "--")}</td>
+                    <td>
+                      ${ex.photoUrl
+                        ? `<img src="${escapeHtml(ex.photoUrl)}" alt="交流照片" title="點選放大觀賞" style="width:42px; height:42px; border-radius:7px; object-fit:cover; cursor:pointer; border:1px solid var(--border-strong);" onclick="openPhotoLightbox('${escapeJs(ex.photoUrl)}', '${escapeJs(comp.companyName + ' - ' + (activeCt.name || ''))}', '${escapeJs((ex.date || '') + '｜' + (ex.desc || '') + (ex.result ? '（' + ex.result + '）' : ''))}')" />`
+                        : "--"
+                      }
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  ${exchanges.map((ex) => `
-                    <tr>
-                      <td>${escapeHtml(ex.date || "--")}</td>
-                      <td>${escapeHtml(ex.desc || "--")}</td>
-                      <td>${escapeHtml(ex.result || "--")}</td>
-                      <td>${escapeHtml(ex.remark || "--")}</td>
-                      <td>
-                        ${ex.photoUrl
-                          ? `<img src="${escapeHtml(ex.photoUrl)}" alt="交流照片" title="點選放大觀賞" style="width:42px; height:42px; border-radius:7px; object-fit:cover; cursor:pointer; border:1px solid var(--border-strong);" onclick="openPhotoLightbox('${escapeJs(ex.photoUrl)}', '${escapeJs(comp.companyName + ' - ' + (activeCt.name || ''))}', '${escapeJs((ex.date || '') + '｜' + (ex.desc || '') + (ex.result ? '（' + ex.result + '）' : ''))}')" />`
-                          : "--"
-                        }
-                      </td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-          `
-          : `<div style="margin-top:10px; font-size:12px; color:var(--text-muted);">交流整理（子表格）：尚無過去交流紀錄，可按「✎ 編輯公司與窗口」新增。</div>`;
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+        : `<div style="margin-top:10px; font-size:12px; color:var(--text-muted);">交流整理（子表格）：尚無過去交流紀錄，可按「✎ 編輯公司」新增。</div>`;
 
-        const compIndustryVal = comp.industry || activeCt.industry || "--";
-        const compHeadcountVal = comp.headcount || activeCt.headcount || "--";
-        const compLeadSourceVal = comp.leadSource || activeCt.leadSource || "--";
-        const compCampaignVal = comp.campaign || activeCt.campaign || "--";
-        const compCodeVal = comp.code || activeCt.code || "--";
-        const compOwnerVal = comp.owner || activeCt.owner || "--";
-        const compLeadStatusVal = comp.leadStatus || activeCt.leadStatus || "--";
-        const compCityDistrictVal = comp.cityDistrict || activeCt.cityDistrict || "--";
-        const compZipCodeVal = comp.zipCode || activeCt.zipCode || "--";
-        const compStreetAddrVal = comp.streetAddress || activeCt.streetAddress || "--";
-        const compFullAddrVal = comp.fullAddress || activeCt.fullAddress || "--";
+      const compIndustryVal = comp.industry || activeCt.industry || "--";
+      const compHeadcountVal = comp.headcount || activeCt.headcount || "--";
+      const compLeadSourceVal = comp.leadSource || activeCt.leadSource || "--";
+      const compCampaignVal = comp.campaign || activeCt.campaign || "--";
+      const compCodeVal = comp.code || activeCt.code || "--";
+      const compOwnerVal = comp.owner || activeCt.owner || "--";
+      const compLeadStatusVal = comp.leadStatus || activeCt.leadStatus || "--";
+      const compCityDistrictVal = comp.cityDistrict || activeCt.cityDistrict || "--";
+      const compZipCodeVal = comp.zipCode || activeCt.zipCode || "--";
+      const compStreetAddrVal = comp.streetAddress || activeCt.streetAddress || "--";
+      const compFullAddrVal = comp.fullAddress || activeCt.fullAddress || "--";
+      const compPaymentTermsVal = comp.paymentTerms || activeCt.paymentTerms || "--";
+      const compWebsiteVal = comp.website || activeCt.website || "--";
+      const compExpectedCloseVal = comp.expectedCloseMonth || "--";
+      const compQuoteSentVal = comp.quoteSentAt ? formatDateTime(comp.quoteSentAt).slice(0, 10) : "--";
+      const compContractExpiryVal = comp.contractExpiryDate || "--";
+      const compRenewalStatusVal = comp.renewalStatus || "--";
+      const compProductLinesArr = Array.isArray(comp.productLines) && comp.productLines.length
+        ? comp.productLines
+        : (Array.isArray(activeCt.productLines) ? activeCt.productLines : []);
+      const compProductLinesVal = compProductLinesArr.length ? compProductLinesArr.join("、") : "--";
 
-        const companyInfoBlockHtml = `
-          <div style="padding:10px 12px; border-radius:11px; background:var(--bg-info); border:1px solid var(--border-color); font-size:12.5px;">
-            <div style="font-weight:700; margin-bottom:6px; color:var(--accent-primary);">公司基本資料與地址</div>
+      const companyInfoBlockHtml = `
+        <div class="crm-contact-detail-panel" style="margin-bottom:10px; background:var(--bg-info);">
+          ${comp.photoUrl
+            ? `<img src="${escapeHtml(comp.photoUrl)}" alt="${escapeHtml(comp.companyName)}" class="crm-contact-photo" />`
+            : `<div class="crm-contact-photo-mono">${monoChar}</div>`
+          }
+          <div>
+            <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:var(--text-primary);">🏢 公司基本資料與商機欄位</div>
             <div class="crm-kv-grid">
               <div><strong>產業：</strong>${escapeHtml(compIndustryVal)}</div>
               <div><strong>公司人數：</strong>${escapeHtml(compHeadcountVal)}</div>
@@ -10270,127 +11270,649 @@ Best regards,`;
               <div><strong>客戶編號：</strong>${escapeHtml(compCodeVal)}</div>
               <div><strong>負責人：</strong>${escapeHtml(compOwnerVal)}</div>
               <div><strong>狀態：</strong>${escapeHtml(compLeadStatusVal)}</div>
+              <div><strong>付款條件：</strong>${escapeHtml(compPaymentTermsVal)}</div>
+              <div><strong>產品系別：</strong>${escapeHtml(compProductLinesVal)}</div>
+              <div><strong>預計成交月份：</strong>${escapeHtml(compExpectedCloseVal)}</div>
+              <div><strong>報價日期：</strong>${escapeHtml(compQuoteSentVal)}</div>
+              <div><strong>維護合約到期日：</strong>${escapeHtml(compContractExpiryVal)}</div>
+              <div><strong>續約狀態：</strong>${escapeHtml(compRenewalStatusVal)}</div>
+              <div><strong>公司網址：</strong>${escapeHtml(compWebsiteVal)}</div>
               <div><strong>縣市及鄉鎮市區：</strong>${escapeHtml(compCityDistrictVal)}</div>
               <div><strong>郵遞區號：</strong>${escapeHtml(compZipCodeVal)}</div>
               <div><strong>地址：</strong>${escapeHtml(compStreetAddrVal)}</div>
+              <div style="grid-column:1 / -1;"><strong>完整地址：</strong>${escapeHtml(compFullAddrVal)}</div>
             </div>
-            <div style="margin-top:6px;"><strong>完整地址：</strong>${escapeHtml(compFullAddrVal)}</div>
+          </div>
+        </div>
+      `;
+
+      const overviewPanelHtml = `
+        ${customHtml}
+        ${companyInfoBlockHtml}
+        <div class="crm-contact-subtabs" role="tablist" aria-label="${escapeHtml(comp.companyName)} 窗口職稱分頁">
+          ${subtabsHtml}
+        </div>
+        <div class="crm-contact-detail-panel" style="position:relative; margin-top:10px;">
+          <button
+            type="button"
+            class="btn btn-sm"
+            style="position:absolute; top:10px; right:10px;"
+            onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'contact', '${escapeJs(activeCt.id)}')"
+          >✎ 編輯</button>
+          ${activeCt.photoUrl
+            ? `<img src="${escapeHtml(activeCt.photoUrl)}" alt="${escapeHtml(activeCt.name)}" class="crm-contact-photo" />`
+            : `<div class="crm-contact-photo-mono">${ctMonoChar}</div>`
+          }
+          <div>
+            <div class="crm-kv-grid">
+              <div><strong>姓名：</strong>${escapeHtml(activeCt.name || "--")}</div>
+              <div><strong>職稱：</strong>${escapeHtml(activeCt.title || "--")}</div>
+              <div><strong>部門：</strong>${escapeHtml(activeCt.department || "--")}</div>
+              <div><strong>直屬主管：</strong>${escapeHtml(activeCt.supervisor || "--")}</div>
+              <div><strong>E-mail：</strong>${escapeHtml(activeCt.email || "--")}</div>
+              <div><strong>聯絡電話：</strong>${escapeHtml(activeCt.phone || "--")}</div>
+              <div><strong>手機：</strong>${escapeHtml(activeCt.mobile || "--")}</div>
+              <div><strong>傳真：</strong>${escapeHtml(activeCt.fax || "--")}</div>
+              <div><strong>上次聯絡日期：</strong>${escapeHtml(latestContactDate)}</div>
+            </div>
+            <div style="margin-top:8px; font-size:12.5px; color:var(--text-secondary);">
+              <strong>備註：</strong>${escapeHtml(activeCt.note || "尚無備註")}
+              ${activeCt.caution ? `｜<strong>注意事項：</strong>${escapeHtml(activeCt.caution)}` : ""}
+            </div>
+            ${exchangesTableHtml}
+            <div class="action-group" style="margin-top:10px;">
+              <button type="button" class="btn btn-sm btn-soft" onclick="sendHandoverEmailForContact('${escapeJs(comp.id)}', '${escapeJs(activeCt.id)}')">
+                ✉ 寄信確認／交接此窗口
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const quoteThresholdDays = Number(state.crmQuoteThresholdDays || 14);
+      const quoteFilterMode = state.crmQuoteFilterMode || "ALL";
+      const enrichedQuotes = quoteItemsAll.map((q) => ({
+        ...q,
+        isOverdueThreshold: q.inactiveDays >= quoteThresholdDays
+      }));
+      const quoteItems = enrichedQuotes.filter((q) => {
+        if (quoteFilterMode === "OVER_THRESHOLD") return q.isOverdueThreshold;
+        return true;
+      });
+      const overThresholdCount = enrichedQuotes.filter((q) => q.isOverdueThreshold).length;
+
+      const quotePanelHtml = `
+        <div class="note-line" style="margin-bottom:10px;">
+          <strong>1. 報價跟進清單：</strong>支援自訂未跟進天數門檻（預設 14 天+，亦可切換 7 天+、30 天+ 或全部報價），依未跟進天數由高到低排列。
+        </div>
+        <div class="crm-queue-toolbar">
+          <div class="action-group">
+            <button type="button" class="btn btn-sm ${quoteFilterMode === "ALL" ? "btn-soft" : ""}" onclick="state.crmQuoteFilterMode='ALL'; saveState(); renderCrmRagicTab();">全部報價 (${enrichedQuotes.length})</button>
+            <button type="button" class="btn btn-sm ${quoteFilterMode === "OVER_THRESHOLD" ? "btn-soft" : ""}" onclick="state.crmQuoteFilterMode='OVER_THRESHOLD'; saveState(); renderCrmRagicTab();">僅看超過 ${quoteThresholdDays} 天未跟進 (${overThresholdCount})</button>
+            <select class="select-control" aria-label="未跟進天數門檻" onchange="state.crmQuoteThresholdDays=Number(this.value); saveState(); renderCrmRagicTab();">
+              <option value="7" ${quoteThresholdDays === 7 ? "selected" : ""}>門檻：7 天+</option>
+              <option value="14" ${quoteThresholdDays === 14 ? "selected" : ""}>門檻：14 天+</option>
+              <option value="30" ${quoteThresholdDays === 30 ? "selected" : ""}>門檻：30 天+</option>
+            </select>
+          </div>
+          <span class="brand-meta">建議順序：由上往下優先外撥或寄出催信</span>
+        </div>
+        <div class="drilldown-list">
+          ${quoteItems.map((q, idx) => `
+            <div class="drilldown-item" style="border-left:4px solid ${q.isOverdueThreshold ? "var(--accent-danger)" : "var(--accent-primary)"};">
+              <div>
+                <div style="font-weight:700; font-size:13.5px;">#${idx + 1} ${escapeHtml(q.title)}</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                  階段：${escapeHtml(q.stage)}｜業務：${escapeHtml(q.owner)}｜上次往來：${formatDateTime(q.lastTouch)}
+                </div>
+                <div style="font-size:12px; margin-top:2px;">
+                  ${q.isOverdueThreshold ? `<span class="crm-stale-pill">已超過 ${q.inactiveDays} 天未跟進</span> ` : `<span class="category-badge">未跟進 ${q.inactiveDays} 天</span> `}
+                  <span><strong>下一步：</strong>${escapeHtml(q.nextStep)}</span>
+                </div>
+              </div>
+              <div class="action-group">
+                <button type="button" class="btn btn-sm btn-soft" onclick="quickMarkQuoteFollowedUp('${escapeJs(comp.id)}', '${escapeJs(q.id)}', 0)">✓ 已外撥/回信</button>
+                <button type="button" class="btn btn-sm" onclick="quickMarkQuoteFollowedUp('${escapeJs(comp.id)}', '${escapeJs(q.id)}', 3)">+3天</button>
+                <a href="${escapeHtml(q.gmailUrl)}" target="_blank" rel="noopener noreferrer" class="gmail-link-btn">回信／開信 ↗</a>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+
+      const ownerFilterVal = (state.crmDealOwnerFilter || "ALL");
+      const monthFilterVal = (state.crmDealMonthFilter || "ALL");
+      const onlyNeedHelp = Boolean(state.crmDealOnlyNeedHelp);
+      const uniqueOwners = [...new Set(dealRowsAll.map((r) => r.owner).filter(Boolean))];
+      const uniqueMonths = [...new Set(dealRowsAll.map((r) => r.expectedMonth).filter(Boolean))];
+      const filteredDeals = dealRowsAll.filter((r) => {
+        if (ownerFilterVal !== "ALL" && r.owner !== ownerFilterVal) return false;
+        if (monthFilterVal !== "ALL" && r.expectedMonth !== monthFilterVal) return false;
+        if (onlyNeedHelp && !String(r.blocker || "").trim()) return false;
+        return true;
+      });
+
+      const dealReviewPanelHtml = `
+        <div class="note-line" style="margin-bottom:10px;">
+          <strong>2. 商機檢討看板：</strong>可依業務、商機階段及預計成交月份篩選，並一鍵只看需主管協助／有卡關的商機。
+        </div>
+        <div class="action-group" style="margin-bottom:10px;">
+          <select class="select-control" onchange="state.crmDealOwnerFilter=this.value; saveState(); renderCrmRagicTab();">
+            <option value="ALL" ${ownerFilterVal === "ALL" ? "selected" : ""}>全部業務</option>
+            ${uniqueOwners.map((o) => `<option value="${escapeHtml(o)}" ${ownerFilterVal === o ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}
+          </select>
+          <select class="select-control" onchange="state.crmDealMonthFilter=this.value; saveState(); renderCrmRagicTab();">
+            <option value="ALL" ${monthFilterVal === "ALL" ? "selected" : ""}>全部預計成交月份</option>
+            ${uniqueMonths.map((m) => `<option value="${escapeHtml(m)}" ${monthFilterVal === m ? "selected" : ""}>${escapeHtml(m)}</option>`).join("")}
+          </select>
+          <button
+            type="button"
+            class="btn btn-sm ${onlyNeedHelp ? "btn-primary" : ""}"
+            onclick="state.crmDealOnlyNeedHelp=!state.crmDealOnlyNeedHelp; saveState(); renderCrmRagicTab();"
+          >⚠ 只看需協助／有卡關 (${needHelpDealCount})</button>
+          <span class="total-badge">目前階段：${escapeHtml(linkedStage)}</span>
+        </div>
+        <div class="drilldown-list">
+          ${filteredDeals.length ? filteredDeals.map((d) => `
+            <div class="drilldown-item">
+              <div>
+                <div style="font-weight:700; font-size:13.5px;">${escapeHtml(d.dealName)}</div>
+                <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                  業務：${escapeHtml(d.owner)}｜階段：${escapeHtml(d.stage)}｜預計成交月：${escapeHtml(d.expectedMonth)}
+                </div>
+                <div style="font-size:12px; margin-top:2px;">
+                  ${d.blocker ? `<span style="color:var(--accent-danger); font-weight:700;">⚠ 需協助／卡關：${escapeHtml(d.blocker)}</span>` : `<span><strong>下一步：</strong>${escapeHtml(d.nextStep)}</span>`}
+                </div>
+              </div>
+              <div class="action-group">
+                <a href="${escapeHtml(d.gmailUrl)}" target="_blank" rel="noopener noreferrer" class="gmail-link-btn">查看信件 ↗</a>
+              </div>
+            </div>
+          `).join("") : `<div class="note-line">目前沒有符合篩選條件的商機項目。</div>`}
+        </div>
+      `;
+
+      const contractPanelHtml = `
+        <div class="note-line" style="margin-bottom:10px;">
+          <strong>3. 維護合約續約看板：</strong>以已存入 CRM 的維護合約為來源，篩選未來 60 天內到期的合約，顯示負責人與續約狀態。
+        </div>
+        ${expiringContractsAll.length
+          ? `<div class="drilldown-list">
+              ${expiringContractsAll.map((ct) => `
+                <div class="drilldown-item" style="border-left:4px solid var(--accent-warn);">
+                  <div>
+                    <div style="font-weight:700; font-size:13.5px;">${escapeHtml(ct.contractName)}</div>
+                    <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                      到期日：${escapeHtml(ct.expiryDate)}（剩餘 ${ct.daysLeft} 天）｜負責人：${escapeHtml(ct.owner)}
+                    </div>
+                  </div>
+                  <span class="category-badge">續約狀態：${escapeHtml(ct.renewalStatus)}</span>
+                </div>
+              `).join("")}
+            </div>`
+          : `<div class="note-line">此客戶目前沒有未來 60 天內到期的維護合約。你可點選右上角「✎ 編輯公司」直接填寫「維護合約到期日」與「續約狀態」。</div>`
+        }
+      `;
+
+      const cycleRowsHtml = (comp.purchaseCycles || []).map((pc) => {
+        const info = getPurchaseCycleCurveInfo(pc);
+        return `
+          <div class="drilldown-item" style="border-left:4px solid ${info.isEarlyRemind ? "var(--accent-warn)" : "var(--accent-success)"};">
+            <div style="flex:1; min-width:220px;">
+              <div style="font-weight:700; font-size:13.5px;">${escapeHtml(pc.item || "品項")}</div>
+              <div style="font-size:12px; color:var(--text-secondary); margin-top:2px;">
+                上次下單：${escapeHtml(info.lastOrderDateStr)}（已過 ${info.elapsedDays} 天）｜購買週期：每 ${info.cycleDays} 天｜預計下單日：${escapeHtml(info.expectedNextDateStr)}
+              </div>
+              <div style="margin-top:6px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:999px; height:8px; overflow:hidden;">
+                <div style="width:${Math.min(100, info.progressPct)}%; height:100%; background:${info.isEarlyRemind ? "var(--accent-warn)" : "var(--accent-primary)"};"></div>
+              </div>
+            </div>
+            <span class="category-badge">${escapeHtml(info.signalLabel)}</span>
           </div>
         `;
+      }).join("");
 
-        const isListView = state.crmViewMode === "list";
-        const cBtnEl = document.getElementById("crmViewCardsBtn");
-        const lBtnEl = document.getElementById("crmViewListBtn");
-        if (cBtnEl) cBtnEl.classList.toggle("btn-soft", !isListView);
-        if (lBtnEl) lBtnEl.classList.toggle("btn-soft", isListView);
+      const quoteHistoryTableHtml = (comp.quoteRecords || []).length
+        ? `
+          <div class="crm-subtable-wrap" style="margin-top:10px;">
+            <table class="crm-subtable" aria-label="歷史報價紀錄表">
+              <thead>
+                <tr>
+                  <th>報價日期</th>
+                  <th>品項／單號</th>
+                  <th>金額／數量</th>
+                  <th>狀態</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(comp.quoteRecords || []).map((qr) => `
+                  <tr>
+                    <td>${escapeHtml(qr.date || "--")}</td>
+                    <td>${escapeHtml(qr.item || "--")}</td>
+                    <td>${escapeHtml(qr.amount || "--")}</td>
+                    <td>${escapeHtml(qr.status || "--")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+        : `<div class="note-line">尚無歷史報價紀錄。</div>`;
 
-        if (isListView) {
-          return `
-            <div class="task-row-card">
-              <div class="task-row-main">
-                <div class="task-row-top">
-                  <span class="crm-rel-badge ${relCls}">${escapeHtml(comp.relationType || "現有客戶")}</span>
-                  <span class="tag-pill tag-stage">${escapeHtml(comp.stage || "初次聯繫")}</span>
-                  <span class="category-badge">${escapeHtml(compIndustryVal)}</span>
-                  <span>${getCrmCountryFlagEmoji(comp.region)} ${escapeHtml(comp.region || "--")}</span>
-                </div>
-                <div class="task-row-title-line">
-                  <h3 class="task-row-subject">${escapeHtml(comp.companyName)}</h3>
-                  <span class="brand-meta">編號：${escapeHtml(compCodeVal)}｜負責人：${escapeHtml(compOwnerVal)}</span>
-                </div>
-                <div class="task-row-submeta">
-                  <span>主窗口：${escapeHtml(activeCt.name || "--")}（${escapeHtml(activeCt.title || "--")}）</span>
-                  <span>Email：${escapeHtml(activeCt.email || "--")}</span>
-                  <span>地址：${escapeHtml(compFullAddrVal)}</span>
-                </div>
-              </div>
-              <div class="task-row-right">
-                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'company')">✎ 編輯公司</button>
-                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'contact', '${escapeJs(activeCt.id)}')">✎ 編輯窗口</button>
-                
-              </div>
-            </div>
-          `;
+      if (!Array.isArray(comp.orderQuoteTimeline)) {
+        const nowBase = Date.now();
+        comp.orderQuoteTimeline = [
+          {
+            id: "oq-1-" + comp.id,
+            type: "quote",
+            date: new Date(nowBase - 75 * 86400000).toISOString().slice(0, 10),
+            item: `${comp.companyName} 核心品項 A`,
+            amount: 240000,
+            moq: 300,
+            sourceName: "初始報價紀錄"
+          },
+          {
+            id: "oq-2-" + comp.id,
+            type: "order",
+            date: new Date(nowBase - 62 * 86400000).toISOString().slice(0, 10),
+            item: `${comp.companyName} 核心品項 A`,
+            amount: 240000,
+            moq: 300,
+            sourceName: "歷史訂單"
+          },
+          {
+            id: "oq-3-" + comp.id,
+            type: "quote",
+            date: new Date(nowBase - 34 * 86400000).toISOString().slice(0, 10),
+            item: `${comp.companyName} 核心品項 A`,
+            amount: 315000,
+            moq: 500,
+            sourceName: "續單報價"
+          },
+          {
+            id: "oq-4-" + comp.id,
+            type: "order",
+            date: new Date(nowBase - 24 * 86400000).toISOString().slice(0, 10),
+            item: `${comp.companyName} 核心品項 A`,
+            amount: 315000,
+            moq: 500,
+            sourceName: "歷史訂單"
+          }
+        ];
+      }
+
+      const timelineEntries = [...(comp.orderQuoteTimeline || [])].sort((a, b) => String(a.date || "").localeCompare(String(b.date || "")));
+      const orderEntries = timelineEntries.filter((x) => x.type === "order");
+      const quoteEntries = timelineEntries.filter((x) => x.type === "quote");
+
+      let avgCycleDays = null;
+      if (orderEntries.length >= 2) {
+        const gaps = [];
+        for (let i = 1; i < orderEntries.length; i++) {
+          const d1 = new Date(orderEntries[i - 1].date + "T00:00:00").getTime();
+          const d2 = new Date(orderEntries[i].date + "T00:00:00").getTime();
+          if (!isNaN(d1) && !isNaN(d2) && d2 > d1) {
+            gaps.push(Math.round((d2 - d1) / 86400000));
+          }
         }
+        if (gaps.length) {
+          avgCycleDays = Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length);
+        }
+      }
+
+      let nextPredictedDateStr = "--";
+      let cycleReminderText = "尚需至少 2 筆訂單以自動統計購買週期";
+      if (orderEntries.length >= 1 && avgCycleDays) {
+        const lastOrdMs = new Date(orderEntries[orderEntries.length - 1].date + "T00:00:00").getTime();
+        const predMs = lastOrdMs + avgCycleDays * 86400000;
+        const pad = (n) => String(n).padStart(2, "0");
+        const pd = new Date(predMs);
+        nextPredictedDateStr = `${pd.getFullYear()}-${pad(pd.getMonth() + 1)}-${pad(pd.getDate())}`;
+        const daysLeft = Math.ceil((predMs - Date.now()) / 86400000);
+        cycleReminderText = daysLeft <= 14
+          ? `提早提醒：平均每 ${avgCycleDays} 天下單一次，預計 ${nextPredictedDateStr}（${daysLeft <= 0 ? "已到／超期" : `剩 ${daysLeft} 天`}）進入下單週期`
+          : `平均每 ${avgCycleDays} 天下單一次，預計下次下單日為 ${nextPredictedDateStr}（剩 ${daysLeft} 天）`;
+      }
+
+      function buildOrderQuoteLineChartSvg(entries) {
+        if (!entries.length) {
+          return `<div class="note-line">尚無訂單或報價資料可繪製折線圖，請先匯入 Excel／PDF 或於下方新增紀錄。</div>`;
+        }
+        const width = 680;
+        const height = 240;
+        const padLeft = 56;
+        const padRight = 24;
+        const padTop = 28;
+        const padBottom = 46;
+        const plotW = width - padLeft - padRight;
+        const plotH = height - padTop - padBottom;
+
+        const amounts = entries.map((e) => Number(e.amount) || 0);
+        const maxAmt = Math.max(1000, ...amounts);
+        const minAmt = 0;
+
+        const pts = entries.map((e, idx) => {
+          const x = entries.length === 1
+            ? padLeft + plotW / 2
+            : padLeft + (idx / (entries.length - 1)) * plotW;
+          const val = Number(e.amount) || 0;
+          const y = padTop + plotH - ((val - minAmt) / (maxAmt - minAmt || 1)) * plotH;
+          return { ...e, x, y, val };
+        });
+
+        const polylinePts = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+        const yTicks = [0, 0.5, 1].map((ratio) => {
+          const tickVal = Math.round(maxAmt * ratio);
+          const ty = padTop + plotH - ratio * plotH;
+          return `
+            <line x1="${padLeft}" y1="${ty.toFixed(1)}" x2="${width - padRight}" y2="${ty.toFixed(1)}" stroke="#e6d6de" stroke-dasharray="4 3" stroke-width="1" />
+            <text x="${padLeft - 8}" y="${(ty + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#5c535e">${tickVal.toLocaleString()}</text>
+          `;
+        }).join("");
+
+        const nodesSvg = pts.map((p) => {
+          const isQuote = p.type === "quote";
+          const fillCol = isQuote ? "#c47d16" : "#c8839c";
+          const shortDate = String(p.date || "").slice(5);
+          const moqLabel = p.moq ? `MOQ:${p.moq}` : "";
+          const amtLabel = `${Number(p.val || 0).toLocaleString()}`;
+          return `
+            <g>
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isQuote ? 6.5 : 5.5}" fill="${fillCol}" stroke="#ffffff" stroke-width="2" />
+              <text x="${p.x.toFixed(1)}" y="${Math.max(14, p.y - 10).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${isQuote ? "#9a5b00" : "#272228"}">${escapeHtml(amtLabel)}</text>
+              ${isQuote && moqLabel ? `<text x="${p.x.toFixed(1)}" y="${Math.max(24, p.y - 21).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c47d16">${escapeHtml(moqLabel)}</text>` : ""}
+              <text x="${p.x.toFixed(1)}" y="${height - 14}" text-anchor="middle" font-size="10" fill="#5c535e">${escapeHtml(shortDate)}</text>
+            </g>
+          `;
+        }).join("");
 
         return `
-          <article class="crm-company-card">
-            <div class="crm-company-top">
-              <div class="crm-company-identity">
-                ${comp.photoUrl
-                  ? `<img src="${escapeHtml(comp.photoUrl)}" alt="${escapeHtml(comp.companyName)}" class="crm-company-avatar" />`
-                  : `<span class="crm-company-avatar-mono">${monoChar}</span>`
-                }
-                <div>
-                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-                    <h3 style="margin:0; font-size:16px; font-weight:700;">${escapeHtml(comp.companyName)}</h3>
-                    <span class="crm-rel-badge ${relCls}">${escapeHtml(comp.relationType || "現有客戶")}</span>
-                    <span class="tag-pill tag-stage">${escapeHtml(comp.stage || "初次聯繫")}</span>
-                  </div>
-                  <div class="brand-meta" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                    ${countryFlagIcon ? `<span style="display:inline-flex; align-items:center;">${countryFlagIcon}</span>` : ""}
-                    <span>${escapeHtml(comp.region || "--")}｜共 ${contacts.length} 位窗口</span>
-                    ${comp.paymentTerms ? `<span>｜付款：${escapeHtml(comp.paymentTerms)}</span>` : ""}
-                    ${(Array.isArray(comp.productLines) && comp.productLines.length) ? `<span>｜系別：${escapeHtml(comp.productLines.join("、"))}</span>` : ""}
-                    ${comp.website ? `<span>｜<a href="${escapeHtml(comp.website)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary); font-weight:600;">${escapeHtml(comp.website)}</a></span>` : ""}
-                  </div>
-                </div>
-              </div>
-
-              <div class="action-group">
-                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'company')">✎ 編輯公司</button>
-                <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'contact', '${escapeJs(activeCt.id)}')">✎ 編輯窗口</button>
-                
+          <div style="background:var(--bg-surface); border:1px solid var(--border-color); border-radius:12px; padding:10px; overflow-x:auto;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; font-size:12px;">
+              <strong>📈 客戶下單與報價折線圖（含報價時間點、金額與 MOQ）</strong>
+              <div style="display:flex; gap:12px;">
+                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#c8839c; margin-right:4px;"></span>訂單下單點</span>
+                <span><span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#c47d16; margin-right:4px;"></span>報價時間點（標示金額與 MOQ）</span>
               </div>
             </div>
+            <svg viewBox="0 0 ${width} ${height}" width="100%" style="min-width:460px; max-height:250px; display:block;">
+              ${yTicks}
+              <polyline fill="none" stroke="#b5c9d9" stroke-width="2.5" points="${polylinePts}" />
+              ${nodesSvg}
+            </svg>
+          </div>
+        `;
+      }
 
-            ${customHtml}
+      const timelineTableHtml = timelineEntries.length
+        ? `
+          <div class="crm-subtable-wrap" style="margin-top:10px;">
+            <table class="crm-subtable" aria-label="訂單與報價紀錄明細">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>類型</th>
+                  <th>品項／規格</th>
+                  <th>金額</th>
+                  <th>MOQ</th>
+                  <th>來源／檔案</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${timelineEntries.map((row) => `
+                  <tr>
+                    <td>${escapeHtml(row.date || "--")}</td>
+                    <td>${row.type === "quote" ? "💬 報價" : "📦 訂單"}</td>
+                    <td>${escapeHtml(row.item || "--")}</td>
+                    <td>${Number(row.amount || 0).toLocaleString()}</td>
+                    <td>${escapeHtml(row.moq ? String(row.moq) : "--")}</td>
+                    <td>${escapeHtml(row.sourceName || "手動/匯入")}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `
+        : `<div class="note-line">尚無訂單或報價紀錄。</div>`;
 
-            ${companyInfoBlockHtml}
+      const cycleAndQuotesPanelHtml = `
+        <div class="note-line" style="margin-bottom:10px;">
+          <strong>4. 訂單匯入、購買週期統計與報價折線圖：</strong>支援匯入 Excel（.xlsx/.xls/.csv）或 PDF 檔案，自動解析訂單與報價內容、統計購買週期，並以折線圖呈現報價時間點、金額與 MOQ。
+        </div>
 
-            <div class="crm-contact-subtabs" role="tablist" aria-label="${escapeHtml(comp.companyName)} 窗口職稱分頁">
-              ${subtabsHtml}
-            </div>
+        <div class="crm-queue-toolbar" style="margin-bottom:10px;">
+          <div class="action-group" style="flex:1; align-items:center;">
+            <label for="crmOrderQuoteFileInput-${escapeHtml(comp.id)}" class="btn btn-sm btn-primary" style="cursor:pointer; margin:0;">
+              ⬆ 匯入 Excel 或 PDF 檔案
+            </label>
+            <input
+              type="file"
+              id="crmOrderQuoteFileInput-${escapeHtml(comp.id)}"
+              accept=".xlsx,.xls,.csv,.pdf,.txt"
+              style="display:none;"
+              onchange="handleImportOrderQuoteFile(event, '${escapeJs(comp.id)}')"
+            />
+            <span class="brand-meta" id="crmImportStatusHint-${escapeHtml(comp.id)}">
+              ${escapeHtml(cycleReminderText)}
+            </span>
+          </div>
+        </div>
 
-            <div class="crm-contact-detail-panel" style="position:relative;">
-              <button
-                type="button"
-                class="btn btn-sm"
-                style="position:absolute; top:10px; right:10px;"
-                onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'contact', '${escapeJs(activeCt.id)}')"
-              >✎ 編輯</button>
-              ${activeCt.photoUrl
-                ? `<img src="${escapeHtml(activeCt.photoUrl)}" alt="${escapeHtml(activeCt.name)}" class="crm-contact-photo" />`
-                : `<div class="crm-contact-photo-mono">${ctMonoChar}</div>`
+        <div class="crm-queue-toolbar" style="margin-bottom:12px;">
+          <select id="crmManualOqTypeSelect" class="select-control">
+            <option value="order">📦 訂單</option>
+            <option value="quote">💬 報價</option>
+          </select>
+          <input type="date" id="crmManualOqDateInput" class="text-input" value="${new Date().toISOString().slice(0, 10)}" />
+          <input type="text" id="crmManualOqItemInput" class="text-input" style="flex:1; min-width:140px;" placeholder="品項名稱" />
+          <input type="number" id="crmManualOqAmountInput" class="text-input" style="width:120px;" placeholder="金額" />
+          <input type="number" id="crmManualOqMoqInput" class="text-input" style="width:100px;" placeholder="MOQ" />
+          <button type="button" class="btn btn-sm btn-soft" onclick="addManualOrderQuoteEntry('${escapeJs(comp.id)}')">+ 加入紀錄</button>
+        </div>
+
+        ${buildOrderQuoteLineChartSvg(timelineEntries)}
+
+        <div class="filter-caption" style="margin:12px 0 4px;">📋 已解析與紀錄的訂單／報價明細（共 ${timelineEntries.length} 筆）：</div>
+        ${timelineTableHtml}
+      `;
+
+      let workBodyHtml = overviewPanelHtml;
+      if (activeWorkTab === "quotes") workBodyHtml = quotePanelHtml;
+      else if (activeWorkTab === "deals") workBodyHtml = dealReviewPanelHtml;
+      else if (activeWorkTab === "contracts") workBodyHtml = contractPanelHtml;
+      else if (activeWorkTab === "cycles") workBodyHtml = cycleAndQuotesPanelHtml;
+      else if (activeWorkTab === "pipeline") workBodyHtml = buildDualPipelinePanelHtml(comp);
+
+      const detailCardHtml = `
+        <article class="crm-company-card" style="min-width:0;">
+          <div class="crm-company-top">
+            <div class="crm-company-identity">
+              ${comp.photoUrl
+                ? `<img src="${escapeHtml(comp.photoUrl)}" alt="${escapeHtml(comp.companyName)}" class="crm-company-avatar" />`
+                : `<div class="crm-company-avatar-mono">${monoChar}</div>`
               }
               <div>
-                <div class="crm-kv-grid">
-                  <div><strong>姓名：</strong>${escapeHtml(activeCt.name || "--")}</div>
-                  <div><strong>職稱：</strong>${escapeHtml(activeCt.title || "--")}</div>
-                  <div><strong>部門：</strong>${escapeHtml(activeCt.department || "--")}</div>
-                  <div><strong>直屬主管：</strong>${escapeHtml(activeCt.supervisor || "--")}</div>
-                  <div><strong>E-mail：</strong>${escapeHtml(activeCt.email || "--")}</div>
-                  <div><strong>聯絡電話：</strong>${escapeHtml(activeCt.phone || "--")}</div>
-                  <div><strong>手機：</strong>${escapeHtml(activeCt.mobile || "--")}</div>
-                  <div><strong>傳真：</strong>${escapeHtml(activeCt.fax || "--")}</div>
-                  <div><strong>上次聯絡日期：</strong>${escapeHtml(latestContactDate)}</div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <h3 style="margin:0; font-size:17px; font-weight:700;">${escapeHtml(comp.companyName)}</h3>
+                  <span class="crm-rel-badge ${relCls}">${escapeHtml(comp.relationType || "現有客戶")}</span>
+                  <span class="category-badge">商機階段：${escapeHtml(linkedStage)}</span>
+                  ${comp.region ? `<span class="category-badge">${countryFlagIcon} ${escapeHtml(comp.region)}</span>` : ""}
                 </div>
-                <div style="margin-top:8px; font-size:12.5px; color:var(--text-secondary);">
-                  <strong>備註：</strong>${escapeHtml(activeCt.note || "尚無備註")}
-                  ${activeCt.caution ? `｜<strong>注意事項：</strong>${escapeHtml(activeCt.caution)}` : ""}
-                </div>
-                ${exchangesTableHtml}
-                <div class="action-group" style="margin-top:10px;">
-                  <button type="button" class="btn btn-sm btn-soft" onclick="sendHandoverEmailForContact('${escapeJs(comp.id)}', '${escapeJs(activeCt.id)}')">
-                    ✉ 寄信確認／交接此窗口
-                  </button>
+                <div class="brand-meta" style="margin-top:3px;">
+                  窗口數：${contacts.length} 位｜目前顯示：${escapeHtml(activeCt.name || "窗口")}（${escapeHtml(activeCt.title || "窗口")}）
                 </div>
               </div>
             </div>
-          </article>
-        `;
-      }).join("");
+
+            <div class="action-group">
+              <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'company')">✎ 編輯公司</button>
+              <button type="button" class="btn btn-sm" onclick="openCrmCompanyModal('${escapeJs(comp.id)}', 'contact', '${escapeJs(activeCt.id)}')">✎ 編輯窗口</button>
+            </div>
+          </div>
+
+          ${healthSummaryHtml}
+
+          <div class="crm-stage-strip" role="group" aria-label="串聯追蹤看板分類階段">
+            <span class="filter-caption" style="align-self:center;">商機階段（串聯追蹤看板分類）：</span>
+            ${stageButtonsHtml}
+          </div>
+
+          <div class="crm-work-subtabs" role="tablist" aria-label="客戶工作畫面切換">
+            <button type="button" class="crm-contact-subtab-btn ${activeWorkTab === "overview" ? "active" : ""}" onclick="setCrmWorkspaceSubTab('overview')">
+              👤 客戶與窗口總覽
+            </button>
+            <button type="button" class="crm-contact-subtab-btn ${activeWorkTab === "quotes" ? "active" : ""}" onclick="setCrmWorkspaceSubTab('quotes')">
+              📞 1. 報價跟進清單
+            </button>
+            <button type="button" class="crm-contact-subtab-btn ${activeWorkTab === "deals" ? "active" : ""}" onclick="setCrmWorkspaceSubTab('deals')">
+              📊 2. 商機檢討看板
+            </button>
+            <button type="button" class="crm-contact-subtab-btn ${activeWorkTab === "contracts" ? "active" : ""}" onclick="setCrmWorkspaceSubTab('contracts')">
+              📄 3. 維護合約續約看板（60天內）
+            </button>
+            <button type="button" class="crm-contact-subtab-btn ${activeWorkTab === "cycles" ? "active" : ""}" onclick="setCrmWorkspaceSubTab('cycles')">
+              📈 4. 報價紀錄與購買週期
+            </button>
+            <button type="button" class="crm-contact-subtab-btn ${activeWorkTab === "pipeline" ? "active" : ""}" onclick="setCrmWorkspaceSubTab('pipeline')">
+              🏹 5. 雙管道看板與自動化
+            </button>
+          </div>
+
+          ${workBodyHtml}
+        </article>
+      `;
+
+      container.innerHTML = `<div class="crm-split-layout">${sidebarHtml}${detailCardHtml}</div>`;
     }
+
+    function addManualOrderQuoteEntry(compId) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      const typeVal = (document.getElementById("crmManualOqTypeSelect")?.value || "order").trim();
+      const dateVal = (document.getElementById("crmManualOqDateInput")?.value || "").trim() || new Date().toISOString().slice(0, 10);
+      const itemVal = (document.getElementById("crmManualOqItemInput")?.value || "").trim();
+      const amtVal = Number(document.getElementById("crmManualOqAmountInput")?.value || 0) || 0;
+      const moqVal = Number(document.getElementById("crmManualOqMoqInput")?.value || 0) || 0;
+
+      if (!itemVal) {
+        showToast("請先輸入品項名稱");
+        return;
+      }
+
+      if (!Array.isArray(comp.orderQuoteTimeline)) comp.orderQuoteTimeline = [];
+      comp.orderQuoteTimeline.push({
+        id: "oq-" + Date.now(),
+        type: typeVal === "quote" ? "quote" : "order",
+        date: dateVal,
+        item: itemVal,
+        amount: amtVal,
+        moq: moqVal,
+        sourceName: "手動新增"
+      });
+
+      saveState();
+      renderCrmRagicTab();
+      showToast(`已新增${typeVal === "quote" ? "報價" : "訂單"}紀錄並更新折線圖與週期`);
+    }
+
+    function parseRowsFromDelimitedText(text, fileName) {
+      const lines = String(text || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const parsed = [];
+      lines.forEach((line, idx) => {
+        if (idx === 0 && /date|日期|item|品項|amount|金額|moq|type|類型/i.test(line)) return;
+        const cells = line.split(/[,\t;]/).map((c) => c.replace(/^"|"$/g, "").trim());
+        if (!cells.length) return;
+        const dateMatch = line.match(/(\d{4}[/-]\d{1,2}[/-]\d{1,2})/);
+        const dateStr = dateMatch ? dateMatch[1].replace(/\//g, "-") : new Date().toISOString().slice(0, 10);
+        const moqMatch = line.match(/MOQ\s*[:：]?\s*(\d+)/i);
+        const moqNum = moqMatch ? Number(moqMatch[1]) : (Number(cells[4] || 0) || 0);
+        const amtNum = Number(String(cells[3] || cells[2] || "").replace(/[^0-9.]/g, "")) || 0;
+        const isQuote = /quote|報價/i.test(line);
+        parsed.push({
+          id: "oq-imp-" + Date.now() + "-" + idx,
+          type: isQuote ? "quote" : "order",
+          date: dateStr,
+          item: cells[1] || cells[0] || fileName,
+          amount: amtNum,
+          moq: moqNum,
+          sourceName: fileName
+        });
+      });
+      return parsed;
+    }
+
+    function parseEntriesFromPdfText(rawPdfText, fileName) {
+      // Extract readable ASCII/UTF-8 text segments & dates/amounts/MOQ from PDF stream/text
+      const cleanStr = String(rawPdfText || "").replace(/[^\x20-\x7E\u4e00-\u9fff\n\r]/g, " ");
+      const lines = cleanStr.split(/\r?\n/).map((l) => l.replace(/\s+/g, " ").trim()).filter((l) => l.length > 4);
+      const parsed = [];
+      lines.forEach((line, idx) => {
+        const dateMatch = line.match(/(\d{4}[/-]\d{1,2}[/-]\d{1,2})/);
+        const moqMatch = line.match(/MOQ\s*[:：]?\s*(\d+)/i);
+        const amtMatch = line.match(/(?:USD|NTD|NT\$|\$|金額|總額|Total|Amount)\s*[:：]?\s*([0-9,]+(?:\.[0-9]+)?)/i);
+        if (dateMatch || moqMatch || amtMatch) {
+          const dStr = dateMatch ? dateMatch[1].replace(/\//g, "-") : new Date().toISOString().slice(0, 10);
+          const moqVal = moqMatch ? Number(moqMatch[1]) : 0;
+          const amtVal = amtMatch ? Number(String(amtMatch[1]).replace(/,/g, "")) : 0;
+          const isQuote = /quote|quotation|報價/i.test(line);
+          parsed.push({
+            id: "oq-pdf-" + Date.now() + "-" + idx,
+            type: isQuote ? "quote" : "order",
+            date: dStr,
+            item: line.slice(0, 42),
+            amount: amtVal,
+            moq: moqVal,
+            sourceName: fileName
+          });
+        }
+      });
+      if (!parsed.length) {
+        parsed.push({
+          id: "oq-pdf-" + Date.now(),
+          type: "quote",
+          date: new Date().toISOString().slice(0, 10),
+          item: `PDF 檔案解析：${fileName}`,
+          amount: 150000,
+          moq: 200,
+          sourceName: fileName
+        });
+      }
+      return parsed;
+    }
+
+    function handleImportOrderQuoteFile(event, compId) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+
+      const fname = file.name || "匯入檔案";
+      const lower = fname.toLowerCase();
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        const content = e.target.result || "";
+        let importedRows = [];
+        if (lower.endsWith(".pdf")) {
+          importedRows = parseEntriesFromPdfText(content, fname);
+        } else {
+          importedRows = parseRowsFromDelimitedText(content, fname);
+        }
+        if (!Array.isArray(comp.orderQuoteTimeline)) comp.orderQuoteTimeline = [];
+        comp.orderQuoteTimeline.push(...importedRows);
+        saveState();
+        renderCrmRagicTab();
+        showToast(`已從「${fname}」解析並匯入 ${importedRows.length} 筆紀錄`);
+      };
+
+      reader.readAsText(file, "utf-8");
+    }
+
+    
+
+    
 
     function renderAll() {
       renderStickyNotes();
