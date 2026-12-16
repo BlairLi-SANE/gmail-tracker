@@ -2,10 +2,10 @@
 <!--
 ================================================================================
 GMAIL FOLLOWUP & CRM TRACKER — VERSION CONTROL & FEATURE MANIFEST
-Current Version : v1.3.6 (Built strictly upon v1.3.5 / v1.3.4 / v1.3.3 / v1.3.2 / v1.3.1 / v1.3.0 / v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
+Current Version : v1.4.0 (Built strictly upon v1.3.9 / v1.3.8 / v1.3.7 / v1.3.6 / v1.3.5 / v1.3.4 / v1.3.3 / v1.3.2 / v1.3.1 / v1.3.0 / v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
 Release Date    : 2026-12-16
 Canonical File  : index.html (for GitHub Pages: blairli-sane.github.io)
-Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
+Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
 
 [MANDATORY FEATURE MANIFEST - DO NOT REMOVE OR REGRESS]
 1. MainTab_Board        : 追蹤看板 (Gmail OAuth 同步、Google Drive 跨裝置自動雲端同步 appDataFolder、卡片/條列/依客戶彙總、便利貼、To-do、JSON備份匯出入) [syncFollowUpLabel, connectAndSmartSyncDrive, pushStateToGoogleDrive, pullStateFromGoogleDrive, renderCards, exportBackupJson]
@@ -22,7 +22,7 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gmail 工作追蹤與定時提醒工具 v1.3.6（CRM 公司欄位精簡版）</title>
+  <title>Gmail 工作追蹤與定時提醒工具 v1.4.0（CRM 跟進階段與名片正反面留檔版）</title>
   <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
   <link rel="apple-touch-icon" href="data:image/png;base64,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" />
   <style>
@@ -2391,6 +2391,109 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
       border-color: var(--accent-primary);
       color: #ffffff;
     }
+    .crm-contact-card-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 9px;
+      width: 100%;
+    }
+    .crm-contact-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px 10px;
+      width: 100%;
+    }
+    .crm-contact-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 10px;
+      width: 100%;
+    }
+    @media (max-width: 680px) {
+      .crm-contact-grid-3, .crm-contact-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .crm-mini-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .crm-mini-field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .crm-mini-field .text-input {
+      width: 100%;
+      padding: 6px 9px;
+      font-size: 12.5px;
+    }
+    .crm-gender-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      height: 32px;
+    }
+    .crm-gender-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .crm-gender-btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+    }
+    .crm-gender-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+    .crm-bcard-archive-box {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .crm-bcard-slot {
+      border: 1px dashed var(--border-strong);
+      border-radius: 8px;
+      padding: 7px 9px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 48px;
+    }
+    .crm-bcard-thumb {
+      width: 64px;
+      height: 40px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      cursor: pointer;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
 
 
     .fest-cal-day.drag-over {
@@ -2959,7 +3062,7 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
             title="點擊查看版本更新日誌與核心功能完整性檢核"
             style="border-radius:999px; font-weight:800; padding:6px 13px;"
           >
-            🏷 v1.3.6
+            🏷 v1.4.0
           </button>
           <div class="theme-switcher" role="group" aria-label="配色風格切換">
             <span class="theme-label">配色：</span>
@@ -3924,6 +4027,7 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
 
       <input type="hidden" id="crmEditCompanyIdHidden" />
 
+      <div id="crmCompanyOnlySection">
       <div class="form-grid">
         <div class="form-field">
           <label for="crmCompanyNameInput">公司名稱</label>
@@ -3939,18 +4043,18 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
             <input type="text" id="crmShortNameInput" class="text-input" placeholder="SAMP" />
           </div>
         </div>
+      </div>
+
+      <div class="form-grid">
         <div class="form-field">
-          <label for="crmRelationTypeSelect">客戶屬性（現有／潛在並行）</label>
+          <label for="crmRelationTypeSelect">客戶定位</label>
           <select id="crmRelationTypeSelect" class="select-control">
             <option value="現有客戶">現有客戶</option>
             <option value="潛在客戶">潛在客戶</option>
           </select>
         </div>
-      </div>
-
-      <div class="form-grid">
         <div class="form-field">
-          <label>國家／地區（依洲別下拉選擇）</label>
+          <label>國家／地區</label>
           <input type="hidden" id="crmCompanyRegionInput" value="" />
           <div class="crm-region-picker-box">
             <button type="button" id="crmRegionPickerTrigger" class="crm-region-trigger" onclick="toggleCrmRegionPanel()">
@@ -3960,20 +4064,30 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
             <div id="crmRegionPickerPanel" class="crm-region-panel"></div>
           </div>
         </div>
-        <div class="form-field">
-          <label for="crmCompanyStageInput">CRM 跟進階段</label>
-          <input type="text" id="crmCompanyStageInput" class="text-input" placeholder="例如：報價／議價中 或 初次聯繫" />
-        </div>
       </div>
 
       <div class="form-grid">
         <div class="form-field">
-          <label for="crmCompanyIndustryInput">產業</label>
-          <input type="text" id="crmCompanyIndustryInput" class="text-input" placeholder="例如：半導體 / 工業電腦" />
+          <label for="crmCompanyTypeSelect">屬性</label>
+          <select id="crmCompanyTypeSelect" class="select-control">
+            <option value="">-- 請選擇屬性 --</option>
+            <option value="跨國企業">跨國企業</option>
+            <option value="大盤商">大盤商</option>
+            <option value="分銷商">分銷商</option>
+            <option value="貿易商">貿易商</option>
+            <option value="零售商">零售商</option>
+            <option value="修理廠">修理廠</option>
+          </select>
         </div>
         <div class="form-field">
-          <label for="crmCompanyHeadcountInput">公司人數</label>
-          <input type="text" id="crmCompanyHeadcountInput" class="text-input" placeholder="例如：500-1000人" />
+          <label for="crmCustomerGradeSelect">客戶等級</label>
+          <select id="crmCustomerGradeSelect" class="select-control">
+            <option value="">-- 請選擇客戶等級 --</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
         </div>
       </div>
 
@@ -3983,8 +4097,16 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
           <input type="text" id="crmCompanyLeadSourceInput" class="text-input" placeholder="例如：參展" />
         </div>
         <div class="form-field">
-          <label for="crmCompanyCodeInput">客戶編號</label>
-          <input type="text" id="crmCompanyCodeInput" class="text-input" placeholder="例如：CUS-001" />
+          <label for="crmCompanyStageInput">CRM 跟進階段</label>
+          <select id="crmCompanyStageInput" class="select-control">
+            <option value="0. 初次聯繫/展後接觸">0. 初次聯繫/展後接觸</option>
+            <option value="1. 資格審查 (Qualification)">1. 資格審查 (Qualification)</option>
+            <option value="2. 需求探索 (Needs Analysis)">2. 需求探索 (Needs Analysis)</option>
+            <option value="3. 方案提案 (Proposal)">3. 方案提案 (Proposal)</option>
+            <option value="4. 報價與議價 (Negotiation)">4. 報價與議價 (Negotiation)</option>
+            <option value="5. 簽約成交 (Closed Won)">5. 簽約成交 (Closed Won)</option>
+            <option value="6. 結案未成交 (Closed Lost)">6. 結案未成交 (Closed Lost)</option>
+          </select>
         </div>
       </div>
 
@@ -3994,19 +4116,19 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
           <input type="text" id="crmCompanyOwnerInput" class="text-input" placeholder="例如：負責業務姓名" />
         </div>
         <div class="form-field">
-          <label for="crmCompanyLeadStatusInput">狀態</label>
-          <input type="text" id="crmCompanyLeadStatusInput" class="text-input" placeholder="例如：合格" />
+          <label for="crmCompanyStreetAddressInput">地址</label>
+          <input type="text" id="crmCompanyStreetAddressInput" class="text-input" placeholder="例如：力行六路8號" />
         </div>
       </div>
 
       <div class="form-grid">
         <div class="form-field">
-          <label for="crmCompanyZipCodeInput">郵遞區號</label>
-          <input type="text" id="crmCompanyZipCodeInput" class="text-input" placeholder="例如：300" />
+          <label for="crmCompanyPhoneInput">電話</label>
+          <input type="text" id="crmCompanyPhoneInput" class="text-input" placeholder="例如：+1-540-xxx-xxxx 或 04-xxxx-xxxx" />
         </div>
         <div class="form-field">
-          <label for="crmCompanyStreetAddressInput">地址</label>
-          <input type="text" id="crmCompanyStreetAddressInput" class="text-input" placeholder="例如：力行六路8號" />
+          <label for="crmCompanyWebsiteInput">公司網址</label>
+          <input type="text" id="crmCompanyWebsiteInput" class="text-input" placeholder="https://www.example.com" />
         </div>
       </div>
 
@@ -4019,29 +4141,25 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
             <option value="出貨後60天">出貨後60天</option>
           </select>
         </div>
-        <div class="form-field">
-          <label for="crmCompanyWebsiteInput">公司網址</label>
-          <input type="text" id="crmCompanyWebsiteInput" class="text-input" placeholder="https://www.example.com" />
-        </div>
-      </div>
-
-      <div class="form-grid crm-company-only-field">
-        <div class="form-field">
+        <div class="form-field crm-company-only-field">
           <label for="crmExpectedCloseMonthInput">預計成交月份（商機檢討看板）</label>
           <input type="month" id="crmExpectedCloseMonthInput" class="text-input" />
         </div>
-        <div class="form-field">
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field crm-company-only-field">
           <label for="crmQuoteSentAtInput">報價日期（報價跟進清單計算天數）</label>
           <input type="date" id="crmQuoteSentAtInput" class="text-input" />
         </div>
-      </div>
-
-      <div class="form-grid crm-company-only-field">
-        <div class="form-field">
+        <div class="form-field crm-company-only-field">
           <label for="crmContractExpiryDateInput">維護合約到期日（續約看板篩選未來 60 天）</label>
           <input type="date" id="crmContractExpiryDateInput" class="text-input" />
         </div>
-        <div class="form-field">
+      </div>
+
+      <div class="form-grid">
+        <div class="form-field crm-company-only-field">
           <label for="crmRenewalStatusSelect">續約狀態（維護合約續約看板）</label>
           <select id="crmRenewalStatusSelect" class="select-control">
             <option value="">-- 請選擇續約狀態 --</option>
@@ -4077,10 +4195,11 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
       </div>
 
       <hr style="border:none; border-top:1px dashed var(--border-color); margin:14px 0;" />
+      </div>
 
-      <div class="panel-head" style="margin-bottom:10px;">
+      <div id="crmContactsSectionHeading" class="panel-head" style="margin-bottom:10px;">
         <div class="panel-title-group">
-          <h3 style="font-size:15px;">👤 窗口人員與職稱分頁清單（變動時可用 Email 紀錄）</h3>
+          <h3 style="font-size:15px;">👤 窗口人員</h3>
         </div>
         <div class="action-group">
           <button type="button" class="btn btn-sm btn-soft" onclick="triggerBusinessCardUpload()">🪪 上傳名片自動填入</button>
@@ -4228,7 +4347,7 @@ Versioned Export: gmail-followup-tracker-v1.3.6-20261216.html
     <div class="modal-card" style="max-width:780px;">
       <div class="modal-header">
         <div>
-          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.3.6）</h3>
+          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.4.0）</h3>
           <div class="brand-meta">以 <code>gmail-followup-tracker-latest-export_7.html</code> 為乾淨起點｜GitHub 部署主檔：<code>index.html</code></div>
         </div>
         <button type="button" class="btn btn-sm" onclick="closeModal('versionChangelogModal')">✕ 關閉</button>
@@ -10337,6 +10456,284 @@ Best regards,`;
       reader.readAsText(file, "utf-8");
     }
 
+    function getActiveDraftContactIndex() {
+      if (!Array.isArray(crmDraftContacts) || crmDraftContacts.length === 0) return -1;
+      if (Array.isArray(crmVisibleContactIds) && crmVisibleContactIds.length > 0) {
+        const targetId = crmVisibleContactIds[crmVisibleContactIds.length - 1];
+        const foundIdx = crmDraftContacts.findIndex((c) => c.id === targetId);
+        if (foundIdx !== -1) return foundIdx;
+      }
+      return crmDraftContacts.length - 1;
+    }
+
+    function compressImageDataUrlForStorage(rawDataUrl, maxDim = 1400, quality = 0.85) {
+      return new Promise((resolve) => {
+        try {
+          const img = new Image();
+          img.onload = function() {
+            let w = img.width || 0;
+            let h = img.height || 0;
+            if (!w || !h) {
+              resolve(rawDataUrl);
+              return;
+            }
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) {
+              resolve(rawDataUrl);
+              return;
+            }
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = function() { resolve(rawDataUrl); };
+          img.src = rawDataUrl;
+        } catch (e) {
+          resolve(rawDataUrl);
+        }
+      });
+    }
+
+    function parseBusinessCardOcrText(ocrText, fallbackFileName = "") {
+      const result = {
+        name: "",
+        title: "",
+        email: "",
+        phone: "",
+        mobile: "",
+        fax: "",
+        companyName: "",
+        website: "",
+        address: ""
+      };
+
+      const rawLines = String(ocrText || "")
+        .split(/\r?\n/)
+        .map((l) => l.replace(/[|｜•·]/g, " ").replace(/\s+/g, " ").trim())
+        .filter((l) => l.length >= 2);
+
+      const fullText = rawLines.join("\n");
+
+      // 1. Email
+      const emailRegex = /([A-Z0-9._%+-]+\s*@\s*[A-Z0-9.-]+\.[A-Z]{2,})/i;
+      const emailMatch = fullText.match(emailRegex);
+      if (emailMatch) {
+        result.email = emailMatch[1].replace(/\s+/g, "");
+      }
+
+      // 2. Website
+      const webRegex = /((?:https?:\/\/)?(?:www\.)[A-Z0-9.-]+\.[A-Z]{2,}(?:\/[^\s]*)?)/i;
+      const webMatch = fullText.match(webRegex);
+      if (webMatch && !webMatch[1].includes("@")) {
+        result.website = webMatch[1].trim();
+      }
+
+      // 3. Phone / Mobile / Fax line-by-line classification
+      const phoneNumberPattern = /(?:\+?\d{1,4}[\s.-]?)?(?:\(?\d{1,4}\)?[\s.-]?)?\d{2,4}[\s.-]?\d{3,4}[\s.-]?\d{3,4}/g;
+      rawLines.forEach((line) => {
+        const lower = line.toLowerCase();
+        const nums = (line.match(phoneNumberPattern) || [])
+          .map((n) => n.trim())
+          .filter((n) => n.replace(/\D/g, "").length >= 7);
+        if (!nums.length) return;
+
+        if (/(?:fax|傳真|\bf\s*:)/i.test(line)) {
+          if (!result.fax) result.fax = nums[0];
+        } else if (/(?:mobile|cell|手機|行動|\bm\s*:|\bc\s*:)/i.test(line) || /^(\+?886[\s-]?9\d{2}|09\d{2})/.test(nums[0])) {
+          if (!result.mobile) result.mobile = nums[0];
+          if (nums.length > 1 && !result.phone) result.phone = nums[1];
+        } else if (/(?:tel|phone|電話|總機|分機|ext|\bt\s*:)/i.test(line)) {
+          if (!result.phone) result.phone = nums[0];
+          if (nums.length > 1 && !result.mobile) result.mobile = nums[1];
+        } else {
+          if (!result.phone) result.phone = nums[0];
+          else if (!result.mobile && nums[0] !== result.phone) result.mobile = nums[0];
+        }
+      });
+
+      // 4. Title (職稱)
+      const titleKeywordRegex = /(?:Chief\s+\w+\s+Officer|CEO|CTO|CFO|COO|CMO|Vice\s+President|VP|Managing\s+Director|General\s+Manager|Director|Senior\s+Manager|Sales\s+Manager|Purchasing\s+Manager|Account\s+Manager|Project\s+Manager|Product\s+Manager|Manager|Supervisor|Superintendent|Coordinator|Representative|Specialist|Consultant|Engineer|Executive|Assistant|Buyer|Purchaser|總經理|副總經理|副總|執行長|營運長|協理|處長|部經理|經理|副理|襄理|課長|組長|主任|專員|業務代表|業務|採購|工程師|研發|秘書|助理|負責人)/i;
+      for (const line of rawLines) {
+        if (line.includes("@") || /www\./i.test(line)) continue;
+        if (titleKeywordRegex.test(line) && line.length <= 48) {
+          result.title = line.replace(/^(?:職稱|Title)\s*[:：]\s*/i, "").trim();
+          break;
+        }
+      }
+
+      // 5. Company Name
+      const companyKeywordRegex = /(?:股份有限公司|有限公司|企業社|實業|工業|科技|貿易|集團|GmbH|Ltd\.?|Limited|Inc\.?|Corp\.?|Corporation|Co\.,?\s*Ltd\.?|LLC|AG|S\.A\.|PLC|Enterprises?|Industries|International|Automotive|Machinery)/i;
+      for (const line of rawLines) {
+        if (line.includes("@") || /www\./i.test(line)) continue;
+        if (companyKeywordRegex.test(line) && line.length <= 65) {
+          result.companyName = line.trim();
+          break;
+        }
+      }
+
+      // 6. Address
+      const addrKeywordRegex = /(?:縣|市.*(?:區|鄉|鎮|市)|路.*段|街.*號|巷|弄|樓|F\b|Street|St\.|Avenue|Ave\.|Road|Rd\.|Boulevard|Blvd\.|Pike|Drive|Dr\.|Strasse|Straße|Str\.|Industrial\s+Park|園區)/i;
+      for (const line of rawLines) {
+        if (line.includes("@") || /www\./i.test(line)) continue;
+        if (addrKeywordRegex.test(line) && line.length >= 6) {
+          result.address = line.replace(/^(?:地址|Add|Address)\s*[:：]\s*/i, "").trim();
+          break;
+        }
+      }
+
+      // 7. Person Name (Chinese 2-4 chars or English 2-3 capitalized words)
+      const excludeNameRegex = /(?:公司|有限|股份|企業|工業|科技|部門|處|課|組|電話|傳真|手機|信箱|地址|統一編號|統編|www|http|@|GmbH|Ltd|Inc|Corp|Co\.|Limited|Manager|Director|Engineer|Sales|Taiwan|China|Germany|USA)/i;
+      for (const line of rawLines) {
+        if (line === result.title || line === result.companyName || line === result.address) continue;
+        if (excludeNameRegex.test(line) || /\d{3,}/.test(line)) continue;
+        const cleanCandidate = line.replace(/^(?:姓名|Name)\s*[:：]\s*/i, "").trim();
+        // Chinese name: 2 to 4 CJK chars (allowing spaces between chars like "王 大 明")
+        const cjkCompact = cleanCandidate.replace(/\s+/g, "");
+        if (/^[\u4e00-\u9fff]{2,4}$/.test(cjkCompact)) {
+          result.name = cjkCompact;
+          break;
+        }
+        // English name: 2 to 3 words starting with uppercase
+        if (/^[A-Z][a-zA-Z.'-]+(?:\s+[A-Z][a-zA-Z.'-]+){1,2}$/.test(cleanCandidate) && cleanCandidate.length <= 32) {
+          result.name = cleanCandidate;
+          break;
+        }
+      }
+
+      // Fallback from filename if OCR yielded nothing
+      if (!result.email && !result.name && fallbackFileName) {
+        const baseName = String(fallbackFileName)
+          .replace(/\.[^.]+$/, "")
+          .replace(/[_-]+/g, " ")
+          .trim();
+        const fEmail = baseName.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+        if (fEmail) result.email = fEmail[0];
+        const fName = baseName.replace(result.email, "").replace(/名片|card|business|front|back|正面|反面|IMG|DSC|\d+/gi, "").trim();
+        if (fName.length >= 2 && fName.length <= 28) result.name = fName;
+      }
+
+      return result;
+    }
+
+    async function processBusinessCardFileForContact(file, targetIdx, side = "front", autoFillText = true) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(e) {
+        const rawDataUrl = e.target.result || "";
+        if (!rawDataUrl) return;
+
+        if (!Array.isArray(crmDraftContacts)) crmDraftContacts = [];
+        let idx = (typeof targetIdx === "number" && targetIdx >= 0 && crmDraftContacts[targetIdx])
+          ? targetIdx
+          : getActiveDraftContactIndex();
+        if (idx < 0 || !crmDraftContacts[idx]) {
+          crmDraftContacts.push({
+            id: "ct-" + Date.now(),
+            name: "",
+            gender: "",
+            title: "",
+            department: "",
+            supervisor: "",
+            email: "",
+            phone: "",
+            mobile: "",
+            fax: "",
+            photoUrl: "",
+            cardFrontUrl: "",
+            cardBackUrl: "",
+            note: "",
+            caution: "",
+            exchanges: []
+          });
+          idx = crmDraftContacts.length - 1;
+        }
+
+        const compressedUrl = await compressImageDataUrlForStorage(rawDataUrl, 1400, 0.85);
+        const ct = crmDraftContacts[idx];
+        if (side === "back") {
+          ct.cardBackUrl = compressedUrl;
+          renderCrmModalContacts();
+          showToast("已上傳並留檔「名片反面」照片");
+          return;
+        }
+
+        // Front side: always archive into cardFrontUrl
+        ct.cardFrontUrl = compressedUrl;
+        renderCrmModalContacts();
+
+        if (!autoFillText) {
+          showToast("已上傳並留檔「名片正面」照片");
+          return;
+        }
+
+        showToast("正在辨識名片文字並自動填入欄位，請稍候...");
+        let ocrText = "";
+        try {
+          if (typeof runImageOcrWithTesseract === "function") {
+            ocrText = await runImageOcrWithTesseract(rawDataUrl, (msg) => {
+              showToast(msg);
+            });
+          }
+        } catch (ocrErr) {
+          console.warn("名片 OCR 失敗:", ocrErr);
+        }
+
+        const parsed = parseBusinessCardOcrText(ocrText, file.name || "");
+        let filledFields = [];
+
+        if (parsed.name && !ct.name) { ct.name = parsed.name; filledFields.push("姓名"); }
+        if (parsed.title && !ct.title) { ct.title = parsed.title; filledFields.push("職稱"); }
+        if (parsed.email && !ct.email) { ct.email = parsed.email; filledFields.push("Email"); }
+        if (parsed.phone && !ct.phone) { ct.phone = parsed.phone; filledFields.push("聯絡電話"); }
+        if (parsed.mobile && !ct.mobile) { ct.mobile = parsed.mobile; filledFields.push("手機"); }
+        if (parsed.fax && !ct.fax) { ct.fax = parsed.fax; filledFields.push("傳真"); }
+
+        const compNameInput = document.getElementById("crmCompanyNameInput");
+        if (compNameInput && !compNameInput.value.trim()) {
+          if (parsed.companyName) {
+            compNameInput.value = parsed.companyName;
+            filledFields.push("公司名稱");
+          } else if (parsed.email && parsed.email.includes("@")) {
+            const dom = parsed.email.split("@")[1] || "";
+            const root = dom.split(".")[0] || "";
+            if (root && !["gmail", "yahoo", "hotmail", "outlook", "icloud", "msa"].includes(root.toLowerCase())) {
+              compNameInput.value = root.charAt(0).toUpperCase() + root.slice(1);
+              filledFields.push("公司名稱");
+            }
+          }
+        }
+        const webInput = document.getElementById("crmCompanyWebsiteInput");
+        if (webInput && !webInput.value.trim() && parsed.website) {
+          webInput.value = parsed.website;
+          filledFields.push("公司網址");
+        }
+        const addrInput = document.getElementById("crmCompanyStreetAddressInput");
+        if (addrInput && !addrInput.value.trim() && parsed.address) {
+          addrInput.value = parsed.address;
+          filledFields.push("地址");
+        }
+
+        renderCrmModalContacts();
+        if (filledFields.length > 0) {
+          showToast(`已留檔名片正面並自動填入：${filledFields.join("、")}（請核對微調）`);
+        } else {
+          showToast("已留檔名片正面照片；若圖片解析度較低或反光未能自動辨識文字，請直接手動填寫欄位");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
     function triggerBusinessCardUpload() {
       const inp = document.getElementById("crmBusinessCardFileInput");
       if (inp) {
@@ -10348,64 +10745,25 @@ Best regards,`;
     function handleBusinessCardUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const dataUrl = e.target.result || "";
-        const baseName = String(file.name || "")
-          .replace(/\.[^.]+$/, "")
-          .replace(/[_-]+/g, " ")
-          .trim();
+      const activeIdx = getActiveDraftContactIndex();
+      processBusinessCardFileForContact(file, activeIdx, "front", true);
+    }
 
-        const emailMatch = baseName.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
-        const phoneMatch = baseName.match(/(?:\+?\d[\d\s-]{6,}\d)/);
-        const extractedEmail = emailMatch ? emailMatch[0] : "";
-        const extractedPhone = phoneMatch ? phoneMatch[0].trim() : "";
+    function handleContactCardSideUpload(event, idx, side) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      processBusinessCardFileForContact(file, idx, side, side === "front");
+    }
 
-        const cleanedName = baseName
-          .replace(extractedEmail, "")
-          .replace(extractedPhone, "")
-          .replace(/名片|card|business/gi, "")
-          .trim();
-
-        if (!Array.isArray(crmDraftContacts)) crmDraftContacts = [];
-        const targetIdx = crmDraftContacts.length ? crmDraftContacts.length - 1 : 0;
-        if (!crmDraftContacts[targetIdx]) {
-          crmDraftContacts.push({
-            id: "ct-" + Date.now(),
-            name: "",
-            title: "",
-            department: "",
-            supervisor: "",
-            email: "",
-            phone: "",
-            mobile: "",
-            fax: "",
-            photoUrl: "",
-            notes: "",
-            cautions: "",
-            exchanges: []
-          });
-        }
-
-        const ct = crmDraftContacts[targetIdx];
-        ct.photoUrl = dataUrl;
-        if (extractedEmail && !ct.email) ct.email = extractedEmail;
-        if (extractedPhone && !ct.phone) ct.phone = extractedPhone;
-        if (cleanedName && !ct.name) ct.name = cleanedName;
-
-        const compNameInput = document.getElementById("crmCompanyNameInput");
-        if (compNameInput && !compNameInput.value.trim() && extractedEmail && extractedEmail.includes("@")) {
-          const dom = extractedEmail.split("@")[1] || "";
-          const root = dom.split(".")[0] || "";
-          if (root) {
-            compNameInput.value = root.charAt(0).toUpperCase() + root.slice(1);
-          }
-        }
-
-        renderCrmModalContacts();
-        showToast("已將名片圖片放入窗口照片並帶入可辨識資訊，請核對或微調欄位");
-      };
-      reader.readAsDataURL(file);
+    function removeContactCardSidePhoto(idx, side) {
+      if (!crmDraftContacts[idx]) return;
+      if (side === "back") {
+        crmDraftContacts[idx].cardBackUrl = "";
+      } else {
+        crmDraftContacts[idx].cardFrontUrl = "";
+      }
+      renderCrmModalContacts();
+      showToast(`已移除名片${side === "back" ? "反面" : "正面"}照片`);
     }
 
     function ensureCrmClientsInitialized() {
@@ -10700,15 +11058,32 @@ Best regards,`;
       document.getElementById("crmRelationTypeSelect").value = comp ? (comp.relationType || "現有客戶") : "現有客戶";
       const initRegion = comp ? (comp.region || "") : "";
       document.getElementById("crmCompanyRegionInput").value = initRegion;
-      document.getElementById("crmCompanyStageInput").value = comp ? (comp.stage || "初次聯繫") : "初次聯繫";
+      const stageSelectEl = document.getElementById("crmCompanyStageInput");
+      if (stageSelectEl) {
+        const legacyStageMap = {
+          "初次聯繫": "0. 初次聯繫/展後接觸",
+          "初次聯繫／展後接觸": "0. 初次聯繫/展後接觸",
+          "需求確認／跨單位協調": "2. 需求探索 (Needs Analysis)",
+          "報價／議價中": "4. 報價與議價 (Negotiation)",
+          "待回覆／待簽核": "4. 報價與議價 (Negotiation)"
+        };
+        const rawStage = comp ? (comp.stage || "0. 初次聯繫/展後接觸") : "0. 初次聯繫/展後接觸";
+        const mappedStage = legacyStageMap[rawStage] || rawStage;
+        const hasOpt = Array.from(stageSelectEl.options).some((o) => o.value === mappedStage);
+        if (!hasOpt && mappedStage) {
+          const opt = document.createElement("option");
+          opt.value = mappedStage;
+          opt.textContent = mappedStage;
+          stageSelectEl.appendChild(opt);
+        }
+        stageSelectEl.value = mappedStage || "0. 初次聯繫/展後接觸";
+      }
       const firstCt = comp && Array.isArray(comp.contacts) && comp.contacts[0] ? comp.contacts[0] : {};
-      document.getElementById("crmCompanyIndustryInput").value = comp ? (comp.industry || firstCt.industry || "") : "";
-      document.getElementById("crmCompanyHeadcountInput").value = comp ? (comp.headcount || firstCt.headcount || "") : "";
+      document.getElementById("crmCompanyTypeSelect").value = comp ? (comp.companyType || "") : "";
+      document.getElementById("crmCustomerGradeSelect").value = comp ? (comp.customerGrade || "") : "";
+      document.getElementById("crmCompanyPhoneInput").value = comp ? (comp.phone || "") : "";
       document.getElementById("crmCompanyLeadSourceInput").value = comp ? (comp.leadSource || firstCt.leadSource || "") : "";
-      document.getElementById("crmCompanyCodeInput").value = comp ? (comp.code || firstCt.code || "") : "";
       document.getElementById("crmCompanyOwnerInput").value = comp ? (comp.owner || firstCt.owner || "") : "";
-      document.getElementById("crmCompanyLeadStatusInput").value = comp ? (comp.leadStatus || firstCt.leadStatus || "") : "";
-      document.getElementById("crmCompanyZipCodeInput").value = comp ? (comp.zipCode || firstCt.zipCode || "") : "";
       document.getElementById("crmCompanyStreetAddressInput").value = comp ? (comp.streetAddress || firstCt.streetAddress || "") : "";
       document.getElementById("crmPaymentTermsSelect").value = comp ? (comp.paymentTerms || "") : "";
       document.getElementById("crmCompanyWebsiteInput").value = comp ? (comp.website || "") : "";
@@ -10734,10 +11109,11 @@ Best regards,`;
         ? comp.contacts.map((ct) => ({
             id: ct.id || ("ct-" + Math.random().toString(36).slice(2, 7)),
             name: ct.name || "",
-            title: ct.title || "窗口",
+            gender: ct.gender || "",
+            title: ct.title || ct.department || "",
             mobile: ct.mobile || "",
             fax: ct.fax || "",
-            department: ct.department || "",
+            department: "",
             supervisor: ct.supervisor || "",
             industry: ct.industry || "",
             headcount: ct.headcount || "",
@@ -10753,6 +11129,8 @@ Best regards,`;
             email: ct.email || "",
             phone: ct.phone || "",
             photoUrl: ct.photoUrl || "",
+            cardFrontUrl: ct.cardFrontUrl || "",
+            cardBackUrl: ct.cardBackUrl || "",
             note: ct.note || "",
             caution: ct.caution || "",
             exchanges: Array.isArray(ct.exchanges)
@@ -10769,10 +11147,16 @@ Best regards,`;
             {
               id: "ct-" + Date.now(),
               name: "",
-              title: "業務／採購窗口",
+              gender: "",
+              title: "",
               email: "",
               phone: "",
+              mobile: "",
+              fax: "",
+              supervisor: "",
               photoUrl: "",
+              cardFrontUrl: "",
+              cardBackUrl: "",
               note: "",
               caution: "",
               exchanges: []
@@ -10784,7 +11168,8 @@ Best regards,`;
         crmDraftContacts.push({
           id: newCtId,
           name: "",
-          title: "業務／採購窗口",
+          gender: "",
+          title: "",
           mobile: "",
           fax: "",
           department: "",
@@ -10803,6 +11188,8 @@ Best regards,`;
           email: "",
           phone: "",
           photoUrl: "",
+          cardFrontUrl: "",
+          cardBackUrl: "",
           note: "",
           caution: "",
           exchanges: []
@@ -10810,56 +11197,20 @@ Best regards,`;
         crmTargetContactId = newCtId;
       }
 
-      renderCrmModalCustomFields();
-      renderCrmModalContacts();
-      const companySectionIds = [
-        "crmCompanyNameInput",
-        "crmCustomerCodeInput",
-        "crmShortNameInput",
-        "crmRelationTypeSelect",
-        "crmRegionPickerTrigger",
-        "crmCompanyStageInput",
-        "crmCompanyIndustryInput",
-        "crmCompanyHeadcountInput",
-        "crmCompanyLeadSourceInput",
-        "crmCompanyCodeInput",
-        "crmCompanyOwnerInput",
-        "crmCompanyLeadStatusInput",
-        "crmCompanyZipCodeInput",
-        "crmCompanyStreetAddressInput",
-        "crmPaymentTermsSelect",
-        "crmCompanyWebsiteInput",
-        "crmProductLinesChips",
-        "crmCompanyPhotoFile",
-        "crmModalCustomFieldsList"
-      ];
       const isContactOnly = (crmEditMode === "contact" && Boolean(comp));
       const isCompanyOnly = (crmEditMode === "company" && Boolean(comp));
-      companySectionIds.forEach((elId) => {
-        const el = document.getElementById(elId);
-        if (!el) return;
-        const wrapField = el.closest(".form-field");
-        if (wrapField) wrapField.style.display = isContactOnly ? "none" : "";
-      });
+      crmVisibleContactIds = (isContactOnly && crmTargetContactId) ? [crmTargetContactId] : null;
+
+      renderCrmModalCustomFields();
+      renderCrmModalContacts();
+
+      const companyOnlySec = document.getElementById("crmCompanyOnlySection");
+      if (companyOnlySec) companyOnlySec.style.display = isContactOnly ? "none" : "";
+
+      const contactsHeadingWrap = document.getElementById("crmContactsSectionHeading");
       const contactsWrap = document.getElementById("crmModalContactsContainer");
-      const contactsHeadingWrap = contactsWrap ? contactsWrap.previousElementSibling : null;
-      const contactsDivider = contactsHeadingWrap ? contactsHeadingWrap.previousElementSibling : null;
       if (contactsHeadingWrap) contactsHeadingWrap.style.display = isCompanyOnly ? "none" : "";
-      if (contactsDivider && contactsDivider.tagName === "HR") contactsDivider.style.display = isCompanyOnly ? "none" : "";
-      if (contactsWrap) {
-        contactsWrap.style.display = isCompanyOnly ? "none" : "";
-        const allCards = Array.from(contactsWrap.children || []);
-        if (isContactOnly && crmTargetContactId) {
-          const idxMatch = crmDraftContacts.findIndex((c) => c.id === crmTargetContactId);
-          allCards.forEach((cardEl, idx) => {
-            cardEl.style.display = (idx === idxMatch) ? "" : "none";
-          });
-        } else {
-          allCards.forEach((cardEl) => {
-            cardEl.style.display = "";
-          });
-        }
-      }
+      if (contactsWrap) contactsWrap.style.display = isCompanyOnly ? "none" : "";
       openModal("crmCompanyModal");
       } catch (err) {
         console.error("openCrmCompanyModal error:", err);
@@ -10906,16 +11257,36 @@ Best regards,`;
       `).join("");
     }
 
+    let crmVisibleContactIds = null;
+
+    function toggleCrmDraftContactGender(idx, genderVal) {
+      if (!crmDraftContacts[idx]) return;
+      crmDraftContacts[idx].gender = (crmDraftContacts[idx].gender === genderVal) ? "" : genderVal;
+      renderCrmModalContacts();
+    }
+
     function addCrmContactDraftRow() {
+      const newId = "ct-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5);
       crmDraftContacts.push({
-        id: "ct-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5),
+        id: newId,
         name: "",
-        title: "新窗口職稱",
+        gender: "",
+        title: "",
         email: "",
         phone: "",
+        mobile: "",
+        fax: "",
+        supervisor: "",
         photoUrl: "",
-        note: ""
+        cardFrontUrl: "",
+        cardBackUrl: "",
+        note: "",
+        caution: "",
+        exchanges: []
       });
+      if (Array.isArray(crmVisibleContactIds)) {
+        crmVisibleContactIds.push(newId);
+      }
       renderCrmModalContacts();
     }
 
@@ -10924,7 +11295,11 @@ Best regards,`;
         showToast("至少需保留一位窗口資料");
         return;
       }
+      const removed = crmDraftContacts[idx];
       crmDraftContacts.splice(idx, 1);
+      if (removed && Array.isArray(crmVisibleContactIds)) {
+        crmVisibleContactIds = crmVisibleContactIds.filter((id) => id !== removed.id);
+      }
       renderCrmModalContacts();
     }
 
@@ -10942,45 +11317,128 @@ Best regards,`;
     function renderCrmModalContacts() {
       const wrap = document.getElementById("crmModalContactsContainer");
       if (!wrap) return;
-      wrap.innerHTML = crmDraftContacts.map((ct, idx) => `
-        <div class="drilldown-item" style="min-width:0;" style="flex-direction:column; align-items:stretch; gap:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong>窗口 ${idx + 1}（職稱小分頁）</strong>
+      wrap.innerHTML = crmDraftContacts.map((ct, idx) => {
+        const isHidden = Array.isArray(crmVisibleContactIds) && !crmVisibleContactIds.includes(ct.id);
+        return `
+        <div class="crm-contact-card-box" style="${isHidden ? 'display:none;' : ''}">
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:4px; border-bottom:1px dashed var(--border-color);">
+            <strong style="font-size:13.5px;">窗口 ${idx + 1}</strong>
             <button type="button" class="btn btn-sm" onclick="removeCrmContactDraftRow(${idx})">移除窗口</button>
           </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="姓名" value="${escapeHtml(ct.name)}" oninput="crmDraftContacts[${idx}].name = this.value" />
-            <input type="text" class="text-input" placeholder="職稱" value="${escapeHtml(ct.title)}" oninput="crmDraftContacts[${idx}].title = this.value" />
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="Email" value="${escapeHtml(ct.email)}" oninput="crmDraftContacts[${idx}].email = this.value" />
-            <input type="text" class="text-input" placeholder="聯絡電話" value="${escapeHtml(ct.phone)}" oninput="crmDraftContacts[${idx}].phone = this.value" />
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="手機" value="${escapeHtml(ct.mobile || '')}" oninput="crmDraftContacts[${idx}].mobile = this.value" />
-            <input type="text" class="text-input" placeholder="傳真" value="${escapeHtml(ct.fax || '')}" oninput="crmDraftContacts[${idx}].fax = this.value" />
-          </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="部門" value="${escapeHtml(ct.department || '')}" oninput="crmDraftContacts[${idx}].department = this.value" />
-            <input type="text" class="text-input" placeholder="直屬主管" value="${escapeHtml(ct.supervisor || '')}" oninput="crmDraftContacts[${idx}].supervisor = this.value" />
+
+          <div class="crm-contact-grid-3">
+            <div class="crm-mini-field">
+              <label>姓名</label>
+              <input type="text" class="text-input" placeholder="輸入姓名" value="${escapeHtml(ct.name)}" oninput="crmDraftContacts[${idx}].name = this.value" />
+            </div>
+            <div class="crm-mini-field">
+              <label>性別</label>
+              <div class="crm-gender-toggle-group" role="group" aria-label="性別選擇">
+                <button type="button" class="crm-gender-btn ${ct.gender === '男' ? 'active' : ''}" onclick="toggleCrmDraftContactGender(${idx}, '男')">男</button>
+                <button type="button" class="crm-gender-btn ${ct.gender === '女' ? 'active' : ''}" onclick="toggleCrmDraftContactGender(${idx}, '女')">女</button>
+              </div>
+            </div>
+            <div class="crm-mini-field">
+              <label>職稱</label>
+              <input type="text" class="text-input" placeholder="例如：採購經理／業務窗口" value="${escapeHtml(ct.title || ct.department || '')}" oninput="crmDraftContacts[${idx}].title = this.value" />
+            </div>
           </div>
 
-          <div class="action-group">
-            <input type="file" accept="image/*" class="text-input" style="flex:1;" onchange="handleDraftContactPhotoUpload(event, ${idx})" />
-            <input type="text" class="text-input" style="flex:1;" placeholder="窗口照片網址（選填）" value="${escapeHtml(ct.photoUrl)}" oninput="crmDraftContacts[${idx}].photoUrl = this.value" />
+          <div class="crm-contact-grid-3">
+            <div class="crm-mini-field">
+              <label>Email</label>
+              <input type="text" class="text-input" placeholder="name@company.com" value="${escapeHtml(ct.email)}" oninput="crmDraftContacts[${idx}].email = this.value" />
+            </div>
+            <div class="crm-mini-field">
+              <label>聯絡電話</label>
+              <input type="text" class="text-input" placeholder="公司電話／分機" value="${escapeHtml(ct.phone)}" oninput="crmDraftContacts[${idx}].phone = this.value" />
+            </div>
+            <div class="crm-mini-field">
+              <label>手機</label>
+              <input type="text" class="text-input" placeholder="行動電話" value="${escapeHtml(ct.mobile || '')}" oninput="crmDraftContacts[${idx}].mobile = this.value" />
+            </div>
           </div>
-          <div class="form-grid" style="margin-bottom:0;">
-            <input type="text" class="text-input" placeholder="窗口交接／Email 溝通備註" value="${escapeHtml(ct.note)}" oninput="crmDraftContacts[${idx}].note = this.value" />
-            <input type="text" class="text-input" placeholder="注意事項（例如：回覆時程、禁談事項或對齊窗口）" value="${escapeHtml(ct.caution || '')}" oninput="crmDraftContacts[${idx}].caution = this.value" />
+
+          <div class="crm-contact-grid-3">
+            <div class="crm-mini-field">
+              <label>傳真</label>
+              <input type="text" class="text-input" placeholder="傳真號碼" value="${escapeHtml(ct.fax || '')}" oninput="crmDraftContacts[${idx}].fax = this.value" />
+            </div>
+            <div class="crm-mini-field">
+              <label>直屬主管</label>
+              <input type="text" class="text-input" placeholder="直屬主管姓名" value="${escapeHtml(ct.supervisor || '')}" oninput="crmDraftContacts[${idx}].supervisor = this.value" />
+            </div>
+            <div class="crm-mini-field">
+              <label>窗口照片（上傳或網址）</label>
+              <div style="display:flex; align-items:center; gap:5px;">
+                <label class="btn btn-sm btn-soft" style="padding:5px 8px; cursor:pointer; white-space:nowrap; margin:0;">
+                  <span>${ct.photoUrl ? "更換" : "上傳"}</span>
+                  <input type="file" accept="image/*" style="display:none;" onchange="handleDraftContactPhotoUpload(event, ${idx})" />
+                </label>
+                <input type="text" class="text-input" style="flex:1; min-width:0;" placeholder="照片網址（選填）" value="${escapeHtml(ct.photoUrl)}" oninput="crmDraftContacts[${idx}].photoUrl = this.value" />
+              </div>
+            </div>
           </div>
-          <div style="margin-top:4px; padding:8px 10px; border-radius:9px; background:var(--bg-surface); border:1px dashed var(--border-strong);">
+
+          <div class="crm-contact-grid-2">
+            <div class="crm-mini-field">
+              <label>窗口交接／Email 溝通備註</label>
+              <input type="text" class="text-input" placeholder="窗口交接／Email 溝通備註" value="${escapeHtml(ct.note)}" oninput="crmDraftContacts[${idx}].note = this.value" />
+            </div>
+            <div class="crm-mini-field">
+              <label>注意事項</label>
+              <input type="text" class="text-input" placeholder="例如：回覆時程、禁談事項或對齊窗口" value="${escapeHtml(ct.caution || '')}" oninput="crmDraftContacts[${idx}].caution = this.value" />
+            </div>
+          </div>
+
+          <div class="crm-bcard-archive-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <strong style="font-size:12px;">🪪 上傳名片照片（正反面留檔）</strong>
+              <span style="font-size:11px; color:var(--text-muted);">上傳正面會自動辨識並帶入空白欄位；點縮圖可放大檢視</span>
+            </div>
+            <div class="crm-contact-grid-2">
+              <div class="crm-bcard-slot">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                  ${ct.cardFrontUrl
+                    ? `<img src="${escapeHtml(ct.cardFrontUrl)}" alt="名片正面" title="點選放大檢視名片正面" class="crm-bcard-thumb" onclick="openPhotoLightbox('${escapeJs(ct.cardFrontUrl)}', '${escapeJs((ct.name || '窗口') + ' — 名片正面')}', '名片正面留檔')" />`
+                    : `<span style="font-size:12px; font-weight:700; color:var(--text-secondary);">名片正面：尚未上傳</span>`
+                  }
+                </div>
+                <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+                  <label class="btn btn-sm btn-soft" style="padding:4px 9px; cursor:pointer; margin:0; white-space:nowrap;">
+                    <span>${ct.cardFrontUrl ? "更換正面" : "+ 上傳正面"}</span>
+                    <input type="file" accept="image/*" style="display:none;" onchange="handleContactCardSideUpload(event, ${idx}, 'front')" />
+                  </label>
+                  ${ct.cardFrontUrl ? `<button type="button" class="btn btn-sm" style="padding:4px 7px;" onclick="removeContactCardSidePhoto(${idx}, 'front')">✕</button>` : ""}
+                </div>
+              </div>
+
+              <div class="crm-bcard-slot">
+                <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+                  ${ct.cardBackUrl
+                    ? `<img src="${escapeHtml(ct.cardBackUrl)}" alt="名片反面" title="點選放大檢視名片反面" class="crm-bcard-thumb" onclick="openPhotoLightbox('${escapeJs(ct.cardBackUrl)}', '${escapeJs((ct.name || '窗口') + ' — 名片反面')}', '名片反面留檔')" />`
+                    : `<span style="font-size:12px; font-weight:700; color:var(--text-secondary);">名片反面：尚未上傳</span>`
+                  }
+                </div>
+                <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+                  <label class="btn btn-sm btn-soft" style="padding:4px 9px; cursor:pointer; margin:0; white-space:nowrap;">
+                    <span>${ct.cardBackUrl ? "更換反面" : "+ 上傳反面"}</span>
+                    <input type="file" accept="image/*" style="display:none;" onchange="handleContactCardSideUpload(event, ${idx}, 'back')" />
+                  </label>
+                  ${ct.cardBackUrl ? `<button type="button" class="btn btn-sm" style="padding:4px 7px;" onclick="removeContactCardSidePhoto(${idx}, 'back')">✕</button>` : ""}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:2px; padding:8px 10px; border-radius:9px; background:var(--bg-surface); border:1px dashed var(--border-strong); width:100%;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <strong style="font-size:12px;">交流整理（日期、敘述、結果、備註、照片）</strong>
               <button type="button" class="btn btn-sm" onclick="addCrmContactExchangeRow(${idx})">+ 新增交流紀錄</button>
             </div>
             <div class="drilldown-list">
               ${(Array.isArray(ct.exchanges) ? ct.exchanges : []).map((ex, eIdx) => `
-                <div style="display:grid; grid-template-columns:135px 1fr 1fr 1fr 140px auto; gap:6px; align-items:center;">
+                <div style="display:grid; grid-template-columns:135px 1fr 1fr 1fr 110px auto; gap:6px; align-items:center;">
                   <input type="date" class="text-input" value="${escapeHtml(ex.date || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'date', this.value)" />
                   <input type="text" class="text-input" placeholder="敘述" value="${escapeHtml(ex.desc || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'desc', this.value)" />
                   <input type="text" class="text-input" placeholder="結果" value="${escapeHtml(ex.result || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'result', this.value)" />
@@ -11001,7 +11459,8 @@ Best regards,`;
             </div>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function saveCrmCompanyFromModal() {
@@ -11017,15 +11476,18 @@ Best regards,`;
       const relationType = document.getElementById("crmRelationTypeSelect").value || "現有客戶";
       const region = (document.getElementById("crmCompanyRegionInput").value || "").trim();
       const stage = (document.getElementById("crmCompanyStageInput").value || "").trim() || "初次聯繫";
-      const industry = (document.getElementById("crmCompanyIndustryInput").value || "").trim();
-      const headcount = (document.getElementById("crmCompanyHeadcountInput").value || "").trim();
+      const companyType = (document.getElementById("crmCompanyTypeSelect").value || "").trim();
+      const customerGrade = (document.getElementById("crmCustomerGradeSelect").value || "").trim();
+      const phone = (document.getElementById("crmCompanyPhoneInput").value || "").trim();
+      const industry = "";
+      const headcount = "";
       const leadSource = (document.getElementById("crmCompanyLeadSourceInput").value || "").trim();
       const campaign = "";
-      const code = (document.getElementById("crmCompanyCodeInput").value || "").trim();
+      const code = "";
       const owner = (document.getElementById("crmCompanyOwnerInput").value || "").trim();
-      const leadStatus = (document.getElementById("crmCompanyLeadStatusInput").value || "").trim();
+      const leadStatus = "";
       const cityDistrict = "";
-      const zipCode = (document.getElementById("crmCompanyZipCodeInput").value || "").trim();
+      const zipCode = "";
       const streetAddress = (document.getElementById("crmCompanyStreetAddressInput").value || "").trim();
       const fullAddress = "";
       const paymentTerms = (document.getElementById("crmPaymentTermsSelect").value || "").trim();
@@ -11043,7 +11505,8 @@ Best regards,`;
         .map((c) => ({
           id: c.id || ("ct-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5)),
           name: (c.name || "").trim() || "未具名窗口",
-          title: (c.title || "").trim() || "窗口",
+          gender: (c.gender || "").trim(),
+          title: (c.title || c.department || "").trim() || "窗口",
           mobile: (c.mobile || "").trim(),
           fax: (c.fax || "").trim(),
           department: (c.department || "").trim(),
@@ -11062,6 +11525,8 @@ Best regards,`;
           email: (c.email || "").trim(),
           phone: (c.phone || "").trim(),
           photoUrl: (c.photoUrl || "").trim(),
+          cardFrontUrl: (c.cardFrontUrl || "").trim(),
+          cardBackUrl: (c.cardBackUrl || "").trim(),
           note: (c.note || "").trim(),
           caution: (c.caution || "").trim(),
           exchanges: (Array.isArray(c.exchanges) ? c.exchanges : [])
@@ -11094,6 +11559,9 @@ Best regards,`;
           comp.relationType = relationType;
           comp.region = region;
           comp.stage = stage;
+          comp.companyType = companyType;
+          comp.customerGrade = customerGrade;
+          comp.phone = phone;
           comp.industry = industry;
           comp.headcount = headcount;
           comp.leadSource = leadSource;
@@ -11126,6 +11594,9 @@ Best regards,`;
           relationType,
           region,
           stage,
+          companyType,
+          customerGrade,
+          phone,
           industry,
           headcount,
           leadSource,
@@ -14456,12 +14927,11 @@ Best regards,`;
           <div>
             <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:var(--text-primary);">🏢 公司基本資料與商機欄位</div>
             <div class="crm-kv-grid">
-              <div><strong>產業：</strong>${escapeHtml(compIndustryVal)}</div>
-              <div><strong>公司人數：</strong>${escapeHtml(compHeadcountVal)}</div>
+              <div><strong>屬性：</strong>${escapeHtml(comp.companyType || "--")}</div>
+              <div><strong>客戶等級：</strong>${escapeHtml(comp.customerGrade || "--")}</div>
+              <div><strong>電話：</strong>${escapeHtml(comp.phone || "--")}</div>
               <div><strong>潛在客戶來源：</strong>${escapeHtml(compLeadSourceVal)}</div>
-              <div><strong>客戶編號：</strong>${escapeHtml(compCodeVal)}</div>
               <div><strong>負責人：</strong>${escapeHtml(compOwnerVal)}</div>
-              <div><strong>狀態：</strong>${escapeHtml(compLeadStatusVal)}</div>
               <div><strong>付款條件：</strong>${escapeHtml(compPaymentTermsVal)}</div>
               <div><strong>產品系別：</strong>${escapeHtml(compProductLinesVal)}</div>
               <div><strong>預計成交月份：</strong>${escapeHtml(compExpectedCloseVal)}</div>
@@ -14469,7 +14939,6 @@ Best regards,`;
               <div><strong>維護合約到期日：</strong>${escapeHtml(compContractExpiryVal)}</div>
               <div><strong>續約狀態：</strong>${escapeHtml(compRenewalStatusVal)}</div>
               <div><strong>公司網址：</strong>${escapeHtml(compWebsiteVal)}</div>
-              <div><strong>郵遞區號：</strong>${escapeHtml(compZipCodeVal)}</div>
               <div><strong>地址：</strong>${escapeHtml(compStreetAddrVal)}</div>
             </div>
           </div>
@@ -14496,8 +14965,8 @@ Best regards,`;
           <div>
             <div class="crm-kv-grid">
               <div><strong>姓名：</strong>${escapeHtml(activeCt.name || "--")}</div>
-              <div><strong>職稱：</strong>${escapeHtml(activeCt.title || "--")}</div>
-              <div><strong>部門：</strong>${escapeHtml(activeCt.department || "--")}</div>
+              <div><strong>性別：</strong>${escapeHtml(activeCt.gender || "--")}</div>
+              <div><strong>職稱：</strong>${escapeHtml(activeCt.title || activeCt.department || "--")}</div>
               <div><strong>直屬主管：</strong>${escapeHtml(activeCt.supervisor || "--")}</div>
               <div><strong>E-mail：</strong>${escapeHtml(activeCt.email || "--")}</div>
               <div><strong>聯絡電話：</strong>${escapeHtml(activeCt.phone || "--")}</div>
@@ -14509,6 +14978,23 @@ Best regards,`;
               <strong>備註：</strong>${escapeHtml(activeCt.note || "尚無備註")}
               ${activeCt.caution ? `｜<strong>注意事項：</strong>${escapeHtml(activeCt.caution)}` : ""}
             </div>
+            ${(activeCt.cardFrontUrl || activeCt.cardBackUrl) ? `
+              <div style="margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+                <strong style="font-size:12px;">🪪 名片留檔：</strong>
+                ${activeCt.cardFrontUrl ? `
+                  <div style="display:inline-flex; align-items:center; gap:6px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px; padding:4px 8px;">
+                    <img src="${escapeHtml(activeCt.cardFrontUrl)}" alt="名片正面" title="點選放大檢視名片正面" class="crm-bcard-thumb" onclick="openPhotoLightbox('${escapeJs(activeCt.cardFrontUrl)}', '${escapeJs((activeCt.name || '窗口') + ' — 名片正面')}', '名片正面留檔')" />
+                    <span style="font-size:11.5px; font-weight:700;">正面</span>
+                  </div>
+                ` : ""}
+                ${activeCt.cardBackUrl ? `
+                  <div style="display:inline-flex; align-items:center; gap:6px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:8px; padding:4px 8px;">
+                    <img src="${escapeHtml(activeCt.cardBackUrl)}" alt="名片反面" title="點選放大檢視名片反面" class="crm-bcard-thumb" onclick="openPhotoLightbox('${escapeJs(activeCt.cardBackUrl)}', '${escapeJs((activeCt.name || '窗口') + ' — 名片反面')}', '名片反面留檔')" />
+                    <span style="font-size:11.5px; font-weight:700;">反面</span>
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
             ${exchangesTableHtml}
             <div class="action-group" style="margin-top:10px;">
               <button type="button" class="btn btn-sm btn-soft" onclick="sendHandoverEmailForContact('${escapeJs(comp.id)}', '${escapeJs(activeCt.id)}')">
@@ -15071,12 +15557,50 @@ Best regards,`;
 
 
     const APP_VERSION_INFO = {
-      version: "v1.3.6",
-      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.3.5)",
+      version: "v1.4.0",
+      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.3.9)",
       releaseDate: "2026-12-16",
       canonicalFile: "index.html",
-      exportFileName: "gmail-followup-tracker-v1.3.6-20261216.html",
+      exportFileName: "gmail-followup-tracker-v1.4.0-20261216.html",
       changelog: [
+        {
+          version: "v1.4.0",
+          date: "2026-12-16",
+          title: "CRM 跟進階段下拉選單重排、升級名片 OCR 自動辨識與新增名片正反面留檔欄位",
+          items: [
+            "編輯客戶公司畫面中，將「CRM 跟進階段」移至「潛在客戶來源」後方並改為下拉選單，完整收錄 0. 初次聯繫/展後接觸 至 6. 結案未成交 (Closed Lost)。",
+            "升級「上傳名片自動填入」功能，串接 Tesseract.js 中英文 OCR 文字辨識與智慧欄位解析（自動擷取姓名、職稱、Email、聯絡電話、手機、傳真、公司名稱與網址）。",
+            "新增窗口表單加入「上傳名片照片（正反面留檔）」雙欄位，支援縮圖預覽、點擊燈箱放大檢視，並同步顯示於客戶資料庫窗口資訊卡。"
+          ]
+        },
+        {
+          version: "v1.3.9",
+          date: "2026-12-16",
+          title: "優化 CRM 新增／編輯窗口表單排版與欄位（新增性別、部門改為職稱）",
+          items: [
+            "新增可點選的「性別（男／女）」按鈕欄位，並同步顯示於客戶資料庫窗口資訊卡。",
+            "將原「部門」欄位改為「職稱」，並重新編排為滿版三欄式緊湊格線，消除右側空白與新增／編輯窗口時上方多餘空白框。",
+            "精簡標題文字，移除「與職稱分頁清單（變動時可用 Email 紀錄）」與「（職稱小分頁）」多餘括號說明。"
+          ]
+        },
+        {
+          version: "v1.3.8",
+          date: "2026-12-16",
+          title: "調整 CRM 編輯公司畫面欄位順序與標籤名稱",
+          items: [
+            "將「客戶屬性（現有／潛在並行）」更名為「客戶定位」（移除括號說明），並將「國家／地區」（移除括號說明）移至「客戶定位」右側並列顯示。",
+            "將「電話」移至「地址」後方（與「公司網址」同列），並將「付款條件」移至「公司網址」後方。"
+          ]
+        },
+        {
+          version: "v1.3.7",
+          date: "2026-12-16",
+          title: "客製化 CRM 編輯公司欄位（移除 5 項、新增電話／屬性／客戶等級）",
+          items: [
+            "移除「產業」、「公司人數」、「客戶編號」、「狀態」與「郵遞區號」五個欄位。",
+            "新增「電話」、「屬性（跨國企業／大盤商／分銷商／貿易商／零售商／修理廠）」與「客戶等級（A／B／C／D）」三個欄位，並同步顯示於公司基本資料總覽。"
+          ]
+        },
         {
           version: "v1.3.6",
           date: "2026-12-16",
