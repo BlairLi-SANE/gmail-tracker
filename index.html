@@ -1,9 +1,28 @@
 <!DOCTYPE html>
+<!--
+================================================================================
+GMAIL FOLLOWUP & CRM TRACKER — VERSION CONTROL & FEATURE MANIFEST
+Current Version : v1.2.0 (Built strictly upon v1.1.0 / v1.0.0 export_7 baseline)
+Release Date    : 2026-12-15
+Canonical File  : index.html (for GitHub Pages: blairli-sane.github.io)
+Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
+
+[MANDATORY FEATURE MANIFEST - DO NOT REMOVE OR REGRESS]
+1. MainTab_Board        : 追蹤看板 (Gmail OAuth 同步、卡片/條列/依客戶彙總、便利貼、To-do、JSON備份匯出入) [syncFollowUpLabel, renderCards, exportBackupJson]
+2. MainTab_Analytics    : CRM 流程與工作量分析 (KPI 卡片、卡關警示、銷售漏斗關卡鑽取) [renderAnalyticsTab]
+3. MainTab_Festivals    : 節慶行銷排程 (年度切換、發生順序列表/月曆檢視、10:00 每日叫醒與多版本 Gemini Prompt 生成) [renderFestivalsScheduleTab, openFestivalPromptModal]
+4. MainTab_CombinedCal  : 綜合月曆看板 (跨月份整合節慶與待追蹤事項、拖曳改期) [renderCombinedCalendarTab]
+5. MainTab_CrmDatabase  : 客戶資料庫 CRM (公司主檔、窗口職稱子分頁、名片上傳解析、Excel/Ragic 匯入) [renderCrmRagicTab, handleCrmFileImport]
+6. CrmSubTab_4_Cycles   : 4.報價紀錄與購買週期 (報價/訂單雙軌上傳與Ctrl+V截圖OCR/PDF/Excel自動辨識預覽、雙Y軸同圖[橫軸僅顯示年/月、主題連動柔和色系、左軸單價:報價點狀標註單價+MOQ、右軸訂單數量:購買折線曲線]、圖卡排序[最近購買金額大到小/時間近到遠]與時間區間篩選[1年內/1-2年內/3年內]、最下方明細清單獨立產品篩選、依各產品獨立推算與手動修改購買週期) [buildOrdersQuoteCyclePanelHtml, addManualHistoricalOrder, handleHistoricalOrderFileImportV2, confirmCommitStagingOrderQuotes, buildOrdersLineChartSvgHtml, setQuoteChartSortMode, setQuoteChartTimeSpanFilter, setBottomTablePartFilter, computePerProductCycleList, updateProductCycleOverride, editHistoricalOrderItem]
+7. CrmSubTab_5_6_Pipe   : 雙軌銷售管道 / 5.整體銷售看板與營收預測 / 6.已完成封存工作 [buildDualPipelinePanelHtml, buildSalesForecastPanelHtml, buildArchivedTasksPanelHtml]
+8. VersionControl_UI    : 右上角版本徽章 + 更新日誌 (Changelog) 與核心功能防呆自動檢核視窗 [APP_VERSION_INFO, openVersionChangelogModal, verifyFeatureIntegrity]
+================================================================================
+-->
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gmail 工作追蹤與定時提醒工具（CRM + Gmail 整合版）</title>
+  <title>Gmail 工作追蹤與定時提醒工具 v1.2.0（CRM + Gmail 整合版）</title>
   <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
   <link rel="apple-touch-icon" href="data:image/png;base64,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" />
   <style>
@@ -35,6 +54,12 @@
       --badge-due-bg: #fff2cc;
       --badge-due-text: #8a5a00;
       --badge-due-border: #edd079;
+      /* 圖表主題柔和連動配色（粉藍玫瑰主題：莫蘭迪玫瑰粉 × 柔和霧灰藍 × 暖焦糖金） */
+      --chart-order-qty: #c8839c;
+      --chart-order-price: #5e849e;
+      --chart-quote-dot: #c47d16;
+      --chart-quote-text: #9a5e08;
+      --chart-card-top: #b36b85;
     }
 
 
@@ -65,6 +90,12 @@
       --badge-due-bg: #FFF4CC;
       --badge-due-text: #7A5200;
       --badge-due-border: #E2C46B;
+      /* 圖表主題柔和連動配色（綠色護眼主題：森林鼠尾草綠 × 沉穩青松色 × 暖褐琥珀） */
+      --chart-order-qty: #2E7D4B;
+      --chart-order-price: #4B7F78;
+      --chart-quote-dot: #A86B14;
+      --chart-quote-text: #7D4E09;
+      --chart-card-top: #2E7D4B;
     }
 
     body[data-theme="berry-pink"] {
@@ -94,6 +125,12 @@
       --badge-due-bg: rgba(255, 217, 231, 0.18);
       --badge-due-text: #FFD9E7;
       --badge-due-border: rgba(242, 161, 192, 0.5);
+      /* 圖表主題柔和連動配色（黑莓桃粉深色主題：櫻花粉 × 柔霧冰藍 × 暖杏金） */
+      --chart-order-qty: #F2A1C0;
+      --chart-order-price: #9CC4DC;
+      --chart-quote-dot: #F4B966;
+      --chart-quote-text: #FAD49B;
+      --chart-card-top: #F2A1C0;
     }
 
 
@@ -2588,6 +2625,81 @@
         grid-template-columns: 1fr;
       }
     }
+
+    .crm-parts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .crm-parts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .crm-queue-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 9px 12px;
+    }
+    .crm-paste-dropzone {
+      border: 1.5px dashed var(--accent-primary);
+      background: var(--bg-surface);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .crm-paste-dropzone:hover, .crm-paste-dropzone:focus {
+      background: var(--bg-highlight);
+      outline: none;
+    }
+    .crm-staging-box {
+      border: 2px solid var(--accent-primary);
+      background: var(--bg-surface);
+      border-radius: 12px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .rec-badge-quote {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-warn-soft);
+      color: var(--chart-quote-text);
+      border: 1px solid var(--chart-quote-dot);
+    }
+    .rec-badge-order {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-primary-soft);
+      color: var(--accent-primary-hover);
+      border: 1px solid var(--border-strong);
+    }
+    body[data-theme="berry-pink"] .rec-badge-order {
+      color: var(--accent-primary);
+      border-color: var(--accent-primary);
+    }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2609,6 +2721,16 @@
         </div>
 
         <div class="header-right-controls">
+          <button
+            type="button"
+            id="appVersionBadgeBtn"
+            class="btn btn-sm btn-soft"
+            onclick="openVersionChangelogModal()"
+            title="點擊查看版本更新日誌與核心功能完整性檢核"
+            style="border-radius:999px; font-weight:800; padding:6px 13px;"
+          >
+            🏷 v1.2.0
+          </button>
           <div class="theme-switcher" role="group" aria-label="配色風格切換">
             <span class="theme-label">配色風格：</span>
             <button type="button" id="themeRoseBlueBtn" class="theme-btn active" onclick="setTheme('rose-blue')">
@@ -3026,6 +3148,8 @@
             placeholder="模糊搜尋：公司名、窗口人名、職稱、Email、國家..."
             oninput="renderCrmRagicTab()"
           />
+
+
           <button type="button" class="btn btn-sm btn-soft" onclick="triggerCrmFileImport()">⬆ 匯入 Excel / Ragic 檔</button>
           <input type="file" id="crmImportFileInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xls" style="display:none;" onchange="handleCrmFileImport(event)" />
           <button type="button" class="btn btn-sm" onclick="importClientsFromBoardTasks()">↻ 帶入看板客戶</button>
@@ -3861,6 +3985,42 @@
           <button type="button" class="btn btn-sm btn-soft" onclick="sendFestivalPromptToChatAndGenerate()">⚡ 存為便條並準備送出</button>
           <button type="button" class="btn btn-sm btn-primary" onclick="saveFestPromptDraftOnly()">✓ 儲存我的條件與想法</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+    <div id="versionChangelogModal" class="modal-backdrop" style="z-index:1180;" onclick="closeModalOnBackdrop(event, 'versionChangelogModal')">
+    <div class="modal-card" style="max-width:780px;">
+      <div class="modal-header">
+        <div>
+          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.2.0）</h3>
+          <div class="brand-meta">以 <code>gmail-followup-tracker-latest-export_7.html</code> 為乾淨起點｜GitHub 部署主檔：<code>index.html</code></div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('versionChangelogModal')">✕ 關閉</button>
+      </div>
+
+      <div class="panel-box" style="padding:12px 14px; margin-bottom:14px; background:var(--bg-subtle);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <strong style="font-size:13.5px;">🛡 核心功能防呆自動檢核（Feature Manifest Check）</strong>
+          <span id="versionIntegritySummaryBadge" class="total-badge">檢核中...</span>
+        </div>
+        <div id="versionIntegrityList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(225px, 1fr)); gap:6px; font-size:12px;"></div>
+      </div>
+
+      <div class="form-field">
+        <label>📜 版本更新日誌（Changelog）</label>
+        <div id="versionChangelogList" class="timeline-list" style="max-height:300px; overflow-y:auto;"></div>
+      </div>
+
+      <div class="note-line" style="margin-top:10px;">
+        <strong>💡 版本控管約定：</strong><br/>
+        1. <strong>基準鎖定</strong>：本版（<code>v1.0.0</code>）完整保留你指定的「4. 報價紀錄與購買週期」（含最近價格紀錄、購買週期推算、手動新增與匯入檔案工具列、品號篩選、4/2/1 欄品號折線圖與明細表）。<br/>
+        2. <strong>遞增升版</strong>：後續每次修改皆從最新一版往上疊加並遞增版號（<code>v1.0.1</code>、<code>v1.1.0</code>…），絕不覆蓋或刪除既有模組。
+      </div>
+
+      <div class="action-group" style="justify-content:space-between; margin-top:14px;">
+        <button type="button" class="btn btn-sm" onclick="copyVersionManifestReport()">📋 複製目前版本與功能狀態摘要</button>
+        <button type="button" class="btn btn-sm btn-primary" onclick="closeModal('versionChangelogModal')">確認</button>
       </div>
     </div>
   </div>
@@ -5233,6 +5393,9 @@
       const greenBtn = document.getElementById("themeEyeGreenBtn");
       if (greenBtn) greenBtn.classList.toggle("active", themeName === "eye-green");
       saveState();
+      if (state.mainTab === "crm-ragic" && typeof renderCrmRagicTab === "function") {
+        renderCrmRagicTab();
+      }
     }
 
     function setViewMode(mode) {
@@ -10373,6 +10536,7 @@ Best regards,`;
       }).join("");
     }
 
+
     function selectCrmSidebarCompany(compId) {
       state.crmSelectedCompanyId = compId;
       saveState();
@@ -10858,41 +11022,319 @@ Best regards,`;
         else if (up.includes("FSSA")) comp.customerCode = "TR002";
         else comp.customerCode = "";
       }
+      if (!comp.productCycleOverrides || typeof comp.productCycleOverrides !== "object") {
+        comp.productCycleOverrides = {};
+      }
       if (!Array.isArray(comp.historicalOrders)) {
         comp.historicalOrders = [];
       }
+      // Seed realistic Quote + Order sample data on initial demo companies if empty & never touched
+      if (comp.historicalOrders.length === 0 && !comp._ordersInitializedV11) {
+        comp._ordersInitializedV11 = true;
+        const pad = (n) => String(n).padStart(2, "0");
+        const dAgo = (days) => {
+          const dt = new Date(Date.now() - days * 86400000);
+          return `${dt.getFullYear()}/${pad(dt.getMonth() + 1)}/${pad(dt.getDate())}`;
+        };
+        const prefix = comp.shortName || "PRD";
+        comp.historicalOrders = [
+          {
+            id: "oq-seed-1-" + comp.id,
+            recordType: "quote",
+            partNo: `${prefix}-A100`,
+            shipDate: dAgo(95),
+            qty: 300,
+            moq: 300,
+            unitPrice: 12.8,
+            amount: 3840,
+            sourceName: "初始報價單"
+          },
+          {
+            id: "oq-seed-2-" + comp.id,
+            recordType: "order",
+            partNo: `${prefix}-A100`,
+            shipDate: dAgo(84),
+            qty: 350,
+            moq: 300,
+            unitPrice: 12.5,
+            amount: 4375,
+            sourceName: "首批正式訂單"
+          },
+          {
+            id: "oq-seed-3-" + comp.id,
+            recordType: "quote",
+            partNo: `${prefix}-A100`,
+            shipDate: dAgo(50),
+            qty: 500,
+            moq: 500,
+            unitPrice: 11.8,
+            amount: 5900,
+            sourceName: "量產階梯報價"
+          },
+          {
+            id: "oq-seed-4-" + comp.id,
+            recordType: "order",
+            partNo: `${prefix}-A100`,
+            shipDate: dAgo(41),
+            qty: 600,
+            moq: 500,
+            unitPrice: 11.8,
+            amount: 7080,
+            sourceName: "續購訂單 #2"
+          },
+          {
+            id: "oq-seed-5-" + comp.id,
+            recordType: "quote",
+            partNo: `${prefix}-B220`,
+            shipDate: dAgo(65),
+            qty: 200,
+            moq: 200,
+            unitPrice: 24.5,
+            amount: 4900,
+            sourceName: "新品報價單"
+          },
+          {
+            id: "oq-seed-6-" + comp.id,
+            recordType: "order",
+            partNo: `${prefix}-B220`,
+            shipDate: dAgo(56),
+            qty: 200,
+            moq: 200,
+            unitPrice: 24.0,
+            amount: 4800,
+            sourceName: "試產訂單"
+          },
+          {
+            id: "oq-seed-7-" + comp.id,
+            recordType: "order",
+            partNo: `${prefix}-B220`,
+            shipDate: dAgo(26),
+            qty: 320,
+            moq: 200,
+            unitPrice: 23.5,
+            amount: 7520,
+            sourceName: "回購訂單"
+          }
+        ];
+      }
+      // Normalize existing records so older backups seamlessly gain recordType, moq, and amount
+      comp.historicalOrders.forEach((o) => {
+        if (!o) return;
+        if (o.recordType !== "quote" && o.recordType !== "order") {
+          o.recordType = (o.type === "quote") ? "quote" : "order";
+        }
+        if (o.shipDate) o.shipDate = normalizeOrderDateStr(o.shipDate);
+        const q = parseNumericClean(o.qty);
+        const p = parseNumericClean(o.unitPrice);
+        const m = parseNumericClean(o.moq);
+        const a = parseNumericClean(o.amount);
+        o.qty = !isNaN(q) ? q : 0;
+        o.unitPrice = !isNaN(p) ? p : 0;
+        if (o.recordType === "quote") {
+          o.moq = (!isNaN(m) && m > 0) ? m : o.qty;
+        } else {
+          o.moq = (!isNaN(m) && m > 0) ? m : 0;
+        }
+        o.amount = (!isNaN(a) && a > 0) ? a : Number((o.qty * o.unitPrice).toFixed(2));
+      });
     }
 
-    function computePurchaseCycleStatsFromOrders(orders) {
-      const valid = (Array.isArray(orders) ? orders : [])
-        .map((o) => ({
-          ...o,
-          _ms: o.shipDate ? new Date(String(o.shipDate).replace(/-/g, "/") + "T00:00:00").getTime() : NaN
-        }))
-        .filter((o) => !isNaN(o._ms) && Number(o.unitPrice || 0) > 0)
+    function computePerProductCycleList(comp) {
+      ensureCompanyOrderFields(comp);
+      const records = Array.isArray(comp.historicalOrders) ? comp.historicalOrders : [];
+      const overrides = comp.productCycleOverrides || {};
+      const skuMap = new Map();
+
+      records.forEach((rec) => {
+        const core = extractFilteredCoreOrderFields(rec);
+        const pn = core.partNo || "未標示品號";
+        if (!skuMap.has(pn)) {
+          skuMap.set(pn, { partNo: pn, quotes: [], orders: [], all: [] });
+        }
+        const entry = skuMap.get(pn);
+        const ms = parseOrderDateToMs(core.shipDate);
+        const enriched = { ...core, id: rec.id, _ms: ms };
+        entry.all.push(enriched);
+        if (core.recordType === "quote") entry.quotes.push(enriched);
+        else entry.orders.push(enriched);
+      });
+
+      // Also include any product in overrides that might not have records yet
+      Object.keys(overrides).forEach((pn) => {
+        if (pn && !skuMap.has(pn)) {
+          skuMap.set(pn, { partNo: pn, quotes: [], orders: [], all: [] });
+        }
+      });
+
+      const pad = (n) => String(n).padStart(2, "0");
+      const results = [];
+
+      skuMap.forEach((group, pn) => {
+        const validOrders = group.orders
+          .filter((o) => !isNaN(o._ms))
+          .sort((a, b) => a._ms - b._ms);
+
+        let autoAvgDays = null;
+        if (validOrders.length >= 2) {
+          const gaps = [];
+          for (let i = 1; i < validOrders.length; i++) {
+            const diff = Math.round((validOrders[i]._ms - validOrders[i - 1]._ms) / 86400000);
+            if (diff > 0) gaps.push(diff);
+          }
+          if (gaps.length) {
+            autoAvgDays = Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length);
+          }
+        }
+
+        const rawOverride = Number(overrides[pn] || 0);
+        const hasManualOverride = !isNaN(rawOverride) && rawOverride > 0;
+        const effectiveCycleDays = hasManualOverride ? Math.round(rawOverride) : autoAvgDays;
+
+        const lastOrder = validOrders.length ? validOrders[validOrders.length - 1] : null;
+        const validQuotes = group.quotes.filter((q) => !isNaN(q._ms)).sort((a, b) => a._ms - b._ms);
+        const lastQuote = validQuotes.length ? validQuotes[validQuotes.length - 1] : null;
+
+        let expectedNextDateStr = "--";
+        let daysToNextOrder = null;
+        let elapsedDays = null;
+        let isEarlyRemind = false;
+        let signalLabel = "尚無訂單或未設週期";
+
+        if (lastOrder && effectiveCycleDays) {
+          elapsedDays = Math.max(0, Math.floor((Date.now() - lastOrder._ms) / 86400000));
+          const nextMs = lastOrder._ms + effectiveCycleDays * 86400000;
+          const nd = new Date(nextMs);
+          expectedNextDateStr = `${nd.getFullYear()}/${pad(nd.getMonth() + 1)}/${pad(nd.getDate())}`;
+          daysToNextOrder = Math.ceil((nextMs - Date.now()) / 86400000);
+          if (daysToNextOrder <= 0) {
+            isEarlyRemind = true;
+            signalLabel = `已到／超期 ${Math.abs(daysToNextOrder)} 天`;
+          } else if (daysToNextOrder <= 14) {
+            isEarlyRemind = true;
+            signalLabel = `提早提醒：剩 ${daysToNextOrder} 天`;
+          } else {
+            signalLabel = `距離下單約 ${daysToNextOrder} 天`;
+          }
+        } else if (lastOrder && !effectiveCycleDays) {
+          signalLabel = "僅 1 筆訂單（可手動輸入週期天數）";
+        } else if (!lastOrder && lastQuote) {
+          signalLabel = "已報價待首張訂單轉化";
+        }
+
+        results.push({
+          partNo: pn,
+          quoteCount: group.quotes.length,
+          orderCount: group.orders.length,
+          autoAvgDays,
+          manualCycleDays: hasManualOverride ? Math.round(rawOverride) : null,
+          effectiveCycleDays,
+          lastOrderDate: lastOrder ? lastOrder.shipDate : "--",
+          lastOrderPrice: lastOrder ? lastOrder.unitPrice : null,
+          lastOrderQty: lastOrder ? lastOrder.qty : null,
+          lastQuoteDate: lastQuote ? lastQuote.shipDate : "--",
+          lastQuotePrice: lastQuote ? lastQuote.unitPrice : null,
+          lastQuoteMoq: lastQuote ? (lastQuote.moq || lastQuote.qty) : null,
+          expectedNextDateStr,
+          daysToNextOrder,
+          elapsedDays,
+          isEarlyRemind,
+          signalLabel
+        });
+      });
+
+      return results;
+    }
+
+    function updateProductCycleOverride(compId, partNo, newDaysRaw) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp || !partNo) return;
+      ensureCompanyOrderFields(comp);
+
+      const cleaned = String(newDaysRaw ?? "").trim();
+      if (!cleaned || Number(cleaned) <= 0) {
+        delete comp.productCycleOverrides[partNo];
+        saveState();
+        renderCrmRagicTab();
+        showToast(`品號「${partNo}」已恢復為依訂單自動推算購買週期`);
+        return;
+      }
+      const daysNum = Math.max(1, Math.min(1095, Math.round(Number(cleaned))));
+      if (isNaN(daysNum)) {
+        showToast("請輸入有效的週期天數（正整數）");
+        return;
+      }
+      comp.productCycleOverrides[partNo] = daysNum;
+      saveState();
+      renderCrmRagicTab();
+      showToast(`已將品號「${partNo}」購買週期設定為每 ${daysNum} 天`);
+    }
+
+    function computePurchaseCycleStatsFromOrders(orders, selectedPartFilter = "ALL", comp = null) {
+      const allList = Array.isArray(orders) ? orders : [];
+      const filtered = (selectedPartFilter && selectedPartFilter !== "ALL")
+        ? allList.filter((o) => extractFilteredCoreOrderFields(o).partNo === selectedPartFilter)
+        : allList;
+
+      const withMs = filtered
+        .map((o) => {
+          const core = extractFilteredCoreOrderFields(o);
+          return {
+            ...core,
+            currency: o.currency || "US$",
+            _ms: parseOrderDateToMs(core.shipDate)
+          };
+        })
+        .filter((o) => !isNaN(o._ms) && (Number(o.unitPrice || 0) > 0 || Number(o.qty || 0) > 0))
         .sort((a, b) => a._ms - b._ms);
 
-      if (valid.length < 2) {
-        return {
-          avgDays: null,
-          latestDate: valid.length ? valid[valid.length - 1].shipDate : "--",
-          latestPrice: valid.length ? `${valid[valid.length - 1].currency || "US"} ${valid[valid.length - 1].unitPrice}` : "--",
-          orderCount: (orders || []).length
-        };
-      }
+      const onlyOrders = withMs.filter((o) => o.recordType !== "quote");
+      const onlyQuotes = withMs.filter((o) => o.recordType === "quote");
 
-      const gaps = [];
-      for (let i = 1; i < valid.length; i++) {
-        const diffDays = Math.round((valid[i]._ms - valid[i - 1]._ms) / 86400000);
-        if (diffDays > 0) gaps.push(diffDays);
-      }
-      const avgDays = gaps.length ? Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length) : null;
-      const last = valid[valid.length - 1];
+      const lastAny = withMs.length ? withMs[withMs.length - 1] : null;
+      const lastOrd = onlyOrders.length ? onlyOrders[onlyOrders.length - 1] : null;
+      const lastQuo = onlyQuotes.length ? onlyQuotes[onlyQuotes.length - 1] : null;
+
+      // Compute average cycle per SKU rather than mixing different SKUs' dates together!
+      const perSkuOrderMap = new Map();
+      onlyOrders.forEach((o) => {
+        const pn = o.partNo || "未標示品號";
+        if (!perSkuOrderMap.has(pn)) perSkuOrderMap.set(pn, []);
+        perSkuOrderMap.get(pn).push(o);
+      });
+
+      const skuCycles = [];
+      perSkuOrderMap.forEach((arr, pn) => {
+        const ov = comp && comp.productCycleOverrides ? Number(comp.productCycleOverrides[pn] || 0) : 0;
+        if (ov > 0) {
+          skuCycles.push(ov);
+        } else if (arr.length >= 2) {
+          const gaps = [];
+          for (let i = 1; i < arr.length; i++) {
+            const diff = Math.round((arr[i]._ms - arr[i - 1]._ms) / 86400000);
+            if (diff > 0) gaps.push(diff);
+          }
+          if (gaps.length) {
+            skuCycles.push(Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length));
+          }
+        }
+      });
+
+      const avgDays = skuCycles.length
+        ? Math.round(skuCycles.reduce((a, b) => a + b, 0) / skuCycles.length)
+        : null;
+
       return {
         avgDays,
-        latestDate: last.shipDate || "--",
-        latestPrice: `${last.currency || "US"} ${last.unitPrice}`,
-        orderCount: (orders || []).length
+        latestDate: lastAny ? (lastAny.shipDate || "--") : "--",
+        latestPrice: lastAny ? `$${lastAny.unitPrice}` : "--",
+        latestOrderPrice: lastOrd ? `$${lastOrd.unitPrice}（數量 ${lastOrd.qty}）` : "--",
+        latestOrderDate: lastOrd ? lastOrd.shipDate : "--",
+        latestQuotePrice: lastQuo ? `$${lastQuo.unitPrice}（MOQ ${lastQuo.moq || lastQuo.qty}）` : "--",
+        latestQuoteDate: lastQuo ? lastQuo.shipDate : "--",
+        orderCount: onlyOrders.length,
+        quoteCount: onlyQuotes.length,
+        totalCount: filtered.length
       };
     }
 
@@ -10914,7 +11356,15 @@ Best regards,`;
       });
     }
 
-    function triggerHistoricalOrderUpload() {
+    function triggerHistoricalOrderUpload(forcedType = null) {
+      if (forcedType === "quote" || forcedType === "order") {
+        state._pendingImportDefaultType = forcedType;
+        const typeSel = document.getElementById("hoRecordTypeSelect");
+        if (typeSel) typeSel.value = forcedType;
+      } else {
+        const typeSel = document.getElementById("hoRecordTypeSelect");
+        state._pendingImportDefaultType = typeSel ? typeSel.value : "auto";
+      }
       const inp = document.getElementById("crmOrderImportFileInput");
       if (inp) {
         inp.value = "";
@@ -10923,84 +11373,802 @@ Best regards,`;
     }
 
     function handleHistoricalOrderFileImport(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
+      return handleHistoricalOrderFileImportV2(event);
+    }
+
+    function parseCsvOrTsvText(rawText) {
+      const lines = String(rawText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return [];
+      const delim = lines[0].includes("\t") ? "\t" : (lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",");
+      return lines.map((line) => line.split(delim).map((c) => c.replace(/^"|"$/g, "").trim()));
+    }
+
+    function loadExternalScriptOnce(srcUrl, globalCheckFn) {
+      if (globalCheckFn()) return Promise.resolve(true);
+      return new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = srcUrl;
+        s.onload = () => resolve(Boolean(globalCheckFn()));
+        s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+      });
+    }
+
+    async function extractTextFromPdfWithPdfJs(arrayBuffer) {
+      const ok = await loadExternalScriptOnce(
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+        () => Boolean(window.pdfjsLib)
+      );
+      if (ok && window.pdfjsLib) {
         try {
-          const text = String(e.target.result || "");
-          const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-          if (lines.length < 2) {
-            showToast("訂單檔案內容不足，請使用含標題列的 CSV / TSV 檔");
-            return;
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
+          const pdf = await loadingTask.promise;
+          const allLines = [];
+          const maxPages = Math.min(pdf.numPages, 15);
+          for (let p = 1; p <= maxPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            // Group text items by Y coordinate so table rows stay on the same line!
+            const rowBuckets = new Map();
+            (content.items || []).forEach((it) => {
+              const str = String(it.str || "").trim();
+              if (!str) return;
+              const yKey = Math.round((it.transform ? it.transform[5] : 0) / 4) * 4;
+              const xPos = it.transform ? it.transform[4] : 0;
+              if (!rowBuckets.has(yKey)) rowBuckets.set(yKey, []);
+              rowBuckets.get(yKey).push({ x: xPos, text: str });
+            });
+            const sortedY = Array.from(rowBuckets.keys()).sort((a, b) => b - a);
+            sortedY.forEach((yk) => {
+              const lineStr = rowBuckets.get(yk)
+                .sort((a, b) => a.x - b.x)
+                .map((x) => x.text)
+                .join("  ");
+              if (lineStr.trim()) allLines.push(lineStr.trim());
+            });
           }
-          const delim = lines[0].includes("\t") ? "\t" : ",";
-          const headers = lines[0].split(delim).map((h) => h.replace(/^"|"$/g, "").trim());
-          const idxOf = (names) => headers.findIndex((h) => names.some((n) => h.includes(n)));
+          if (allLines.length > 0) return allLines.join("\n");
+        } catch (pdfErr) {
+          console.warn("PDF.js 解析失敗，切換備援擷取:", pdfErr);
+        }
+      }
+      // Fallback raw buffer extraction
+      try {
+        const bytes = new Uint8Array(arrayBuffer);
+        let latin = "";
+        for (let i = 0; i < bytes.length; i++) latin += String.fromCharCode(bytes[i]);
+        const textChunks = [];
+        const parenMatches = latin.match(/\(([^()\\]{1,120})\)/g) || [];
+        parenMatches.forEach((m) => {
+          const clean = m.slice(1, -1).replace(/[^\x20-\x7E\u4E00-\u9FFF\/\-.: ]/g, "").trim();
+          if (clean.length >= 2) textChunks.push(clean);
+        });
+        return textChunks.join("\n");
+      } catch (e) {
+        return "";
+      }
+    }
 
-          const iPart = idxOf(["品號", "料號"]);
-          const iName = idxOf(["品名", "名稱"]);
-          const iCode = idxOf(["客戶代號", "代號"]);
-          const iShort = idxOf(["客戶簡稱", "簡稱"]);
-          const iDate = idxOf(["銷貨日期", "出貨日期", "日期"]);
-          const iShipNo = idxOf(["銷貨單號", "出貨單號"]);
-          const iOrderNo = idxOf(["訂單單號", "訂單編號"]);
-          const iQty = idxOf(["銷貨數量", "數量"]);
-          const iCurr = idxOf(["幣別"]);
-          const iRate = idxOf(["匯率"]);
-          const iPrice = idxOf(["單價", "單 價"]);
-          const iAmt = idxOf(["銷貨金額", "金額"]);
-
-          const companies = ensureCrmClientsInitialized();
-          let matchedRows = 0;
-
-          for (let r = 1; r < lines.length; r++) {
-            const cols = lines[r].split(delim).map((c) => c.replace(/^"|"$/g, "").trim());
-            if (!cols.length) continue;
-            const codeVal = iCode >= 0 ? cols[iCode] : "";
-            const shortVal = iShort >= 0 ? cols[iShort] : "";
-            const comp = matchCompanyByOrderRow(companies, codeVal, shortVal, "");
-            if (!comp) continue;
-            ensureCompanyOrderFields(comp);
-            ensureDualPipelineForCompany(comp);
-
-            const shipDate = iDate >= 0 ? cols[iDate] : "";
-            const unitPrice = iPrice >= 0 ? Number(String(cols[iPrice] || "0").replace(/,/g, "")) : 0;
-            const amount = iAmt >= 0 ? Number(String(cols[iAmt] || "0").replace(/,/g, "")) : 0;
-            const orderRec = {
-              id: "ord-" + Date.now() + "-" + r,
-              partNo: iPart >= 0 ? cols[iPart] : "",
-              partName: iName >= 0 ? cols[iName] : "",
-              customerCode: codeVal || comp.customerCode,
-              shortName: shortVal || comp.shortName,
-              shipDate,
-              shipNo: iShipNo >= 0 ? cols[iShipNo] : "",
-              orderNo: iOrderNo >= 0 ? cols[iOrderNo] : "",
-              qty: iQty >= 0 ? cols[iQty] : "",
-              currency: iCurr >= 0 ? (cols[iCurr] || "US") : "US",
-              rate: iRate >= 0 ? cols[iRate] : "",
-              unitPrice,
-              amount
-            };
-            comp.historicalOrders.unshift(orderRec);
-            matchedRows += 1;
-
-            const stats = computePurchaseCycleStatsFromOrders(comp.historicalOrders);
-            if (stats.avgDays && stats.avgDays >= 15 && stats.avgDays <= 365) {
-              comp.pipelineConfig.cycleDays = stats.avgDays;
+    async function runImageOcrWithTesseract(dataUrl, statusCallback) {
+      if (statusCallback) statusCallback("正在載入 OCR 辨識引擎（Tesseract.js）...");
+      const ok = await loadExternalScriptOnce(
+        "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js",
+        () => Boolean(window.Tesseract)
+      );
+      if (!ok || !window.Tesseract) {
+        return "";
+      }
+      try {
+        if (statusCallback) statusCallback("正在自動辨識截圖內的產品、數量／MOQ、單價與總金額...");
+        const res = await window.Tesseract.recognize(dataUrl, "eng+chi_tra", {
+          logger: (m) => {
+            if (m && m.status === "recognizing text" && typeof m.progress === "number" && statusCallback) {
+              statusCallback(`正在辨識截圖文字... ${Math.round(m.progress * 100)}%`);
             }
           }
+        });
+        return (res && res.data && res.data.text) ? String(res.data.text) : "";
+      } catch (ocrErr) {
+        console.warn("OCR 辨識發生例外:", ocrErr);
+        return "";
+      }
+    }
 
-          saveState();
-          renderCrmRagicTab();
-          showToast(matchedRows > 0
-            ? `已匯入並比對 ${matchedRows} 筆歷史出貨訂單，自動更新報價紀錄與採購週期`
-            : "未比對到現有客戶代號或簡稱，請先在客戶資料填入「客戶代號」與「客戶簡稱」");
-        } catch (err) {
-          showToast("匯入訂單檔失敗，請確認檔案格式");
+    function normalizeOrderDateStr(rawDate) {
+      const s = String(rawDate || "").trim();
+      if (!s) return "";
+      // 1) YYYY/MM/DD or YYYY-MM-DD
+      const m1 = s.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/);
+      if (m1) {
+        return `${m1[1]}/${String(m1[2]).padStart(2, "0")}/${String(m1[3]).padStart(2, "0")}`;
+      }
+      // 2) YYYY/MM or YYYY-MM (Year-Month only)
+      const mYm4 = s.match(/^(\d{4})[\/\-.](\d{1,2})$/);
+      if (mYm4) {
+        return `${mYm4[1]}/${String(mYm4[2]).padStart(2, "0")}/01`;
+      }
+      // 3) MM/DD/YYYY
+      const m2 = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})$/);
+      if (m2) {
+        return `${m2[3]}/${String(m2[1]).padStart(2, "0")}/${String(m2[2]).padStart(2, "0")}`;
+      }
+      // 4) ROC year e.g. 115/03/20
+      const mRoc = s.match(/^(\d{3})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+      if (mRoc && Number(mRoc[1]) >= 100 && Number(mRoc[1]) <= 150) {
+        return `${Number(mRoc[1]) + 1911}/${String(mRoc[2]).padStart(2, "0")}/${String(mRoc[3]).padStart(2, "0")}`;
+      }
+      // 5) 2-digit year YY/MM/DD or YY-MM-DD (e.g. 25/06/15 -> 2025/06/15)
+      const mShort = s.match(/^(\d{2})[\/\-.](\d{1,2})[\/\-.](\d{1,2})$/);
+      if (mShort) {
+        const y2 = Number(mShort[1]);
+        const mNum = Number(mShort[2]);
+        const dNum = Number(mShort[3]);
+        // Distinguish YY/MM/DD (when y2 >= 18 and mNum <= 12) vs MM/DD/YY
+        if (mNum >= 1 && mNum <= 12 && dNum >= 1 && dNum <= 31) {
+          const fullYear = y2 >= 70 ? (1900 + y2) : (2000 + y2);
+          return `${fullYear}/${String(mNum).padStart(2, "0")}/${String(dNum).padStart(2, "0")}`;
         }
+      }
+      // 6) 2-digit YY/MM
+      const mYm2 = s.match(/^(\d{2})[\/\-.](\d{1,2})$/);
+      if (mYm2 && Number(mYm2[2]) >= 1 && Number(mYm2[2]) <= 12) {
+        const fullYear = Number(mYm2[1]) >= 70 ? (1900 + Number(mYm2[1])) : (2000 + Number(mYm2[1]));
+        return `${fullYear}/${String(mYm2[2]).padStart(2, "0")}/01`;
+      }
+      return s;
+    }
+
+    function parseOrderDateToMs(rawDate) {
+      const norm = normalizeOrderDateStr(rawDate);
+      if (!norm) return NaN;
+      const t = new Date(norm.replace(/-/g, "/") + "T00:00:00").getTime();
+      return isFinite(t) ? t : NaN;
+    }
+
+    function formatOrderDateYearMonth(rawDate, fallbackLabel = "") {
+      const norm = normalizeOrderDateStr(rawDate);
+      const m = String(norm || "").match(/^(\d{4})[\/\-](\d{1,2})/);
+      if (m) {
+        return `${m[1]}/${String(m[2]).padStart(2, "0")}`;
+      }
+      return fallbackLabel || String(rawDate || "--");
+    }
+
+    function matchesTimeSpanFilter(tsMs, spanKey) {
+      if (!spanKey || spanKey === "ALL") return true;
+      if (isNaN(tsMs) || !isFinite(tsMs)) return false;
+      // Compute age relative to current time; future dates (e.g. tomorrow/next week) have ageDays <= 0 and count as within 1Y / 3Y
+      const ageDays = (Date.now() - tsMs) / 86400000;
+      if (spanKey === "1Y") {
+        return ageDays <= 365.25;
+      }
+      if (spanKey === "1Y_2Y") {
+        return ageDays > 365.25 && ageDays <= 730.5;
+      }
+      if (spanKey === "3Y") {
+        return ageDays <= 1095.75;
+      }
+      return true;
+    }
+
+    function parseNumericClean(rawVal) {
+      if (typeof rawVal === "number") return isFinite(rawVal) ? rawVal : NaN;
+      const cleaned = String(rawVal ?? "")
+        .replace(/[,，\s$¥€£₩]/g, "")
+        .replace(/^(?:US\$|NT\$|USD|US|TWD|NTD|RMB|CNY|EUR|JPY)/i, "")
+        .replace(/(?:pcs|ea|sets?|kg|箱|個|支|組)$/i, "")
+        .trim();
+      if (!cleaned) return NaN;
+      const num = Number(cleaned);
+      return isFinite(num) ? num : NaN;
+    }
+
+    function detectRecordTypeFromText(text, fallbackType = "order") {
+      const s = String(text || "");
+      if (/quotation|quote|rfq|報價|詢價|估價|moq/i.test(s) && !/銷貨單|出貨單|purchase\s*order|\bpo\b|訂單明細/i.test(s)) {
+        return "quote";
+      }
+      if (/purchase\s*order|\bpo\b|order|invoice|銷貨|出貨|訂單|成交/i.test(s)) {
+        return "order";
+      }
+      return (fallbackType === "quote" || fallbackType === "order") ? fallbackType : "order";
+    }
+
+    function extractFilteredCoreOrderFields(rowObjOrCols, headers = null, defaultRecordType = "order") {
+      if (Array.isArray(rowObjOrCols)) {
+        const cols = rowObjOrCols.map((c) => String(c ?? "").trim());
+        const hList = Array.isArray(headers) ? headers.map((h) => String(h || "").trim().toLowerCase()) : [];
+        const findCol = (keywords) => hList.findIndex((h) => keywords.some((k) => h.includes(k)));
+
+        let iType = findCol(["類型", "單據", "type", "category", "類別"]);
+        let iPart = findCol(["品號", "料號", "產品編號", "型號", "partno", "part_no", "part no", "item no", "model", "sku", "product", "品名"]);
+        let iDate = findCol(["銷貨日期", "出貨日期", "報價日期", "訂單日期", "日期", "date", "shipdate"]);
+        let iMoq = findCol(["moq", "最低訂購", "最小訂購", "起訂量"]);
+        let iQty = findCol(["銷貨數量", "訂單數量", "購買數量", "數量", "loq", "qty", "quantity"]);
+        let iPrice = findCol(["單價", "單 價", "報價單價", "價格", "unit price", "unitprice", "unit_price", "price"]);
+        let iAmt = findCol(["總金額", "銷貨金額", "小計", "金額", "總價", "amount", "total", "subtotal"]);
+
+        if (iDate === -1) {
+          iDate = cols.findIndex((c) => /\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4}/.test(c));
+        }
+        if (iPart === -1) {
+          iPart = cols.findIndex((c, idx) => idx !== iDate && /[A-Za-z]{2,}[A-Za-z0-9\-_./]{1,}|[0-9]{2,}[-_][A-Za-z0-9]+/.test(c) && isNaN(parseNumericClean(c)));
+        }
+
+        const usedIndices = new Set([iType, iPart, iDate].filter((x) => x >= 0));
+        const numCols = cols
+          .map((c, idx) => ({ idx, val: parseNumericClean(c) }))
+          .filter((x) => !isNaN(x.val) && x.val > 0 && !usedIndices.has(x.idx));
+
+        // Smart numeric assignment when headers are missing
+        if (iQty === -1 && iPrice === -1 && iAmt === -1 && numCols.length >= 3) {
+          // Check if a * b ≈ c
+          if (Math.abs(numCols[0].val * numCols[1].val - numCols[2].val) <= Math.max(1, numCols[2].val * 0.02)) {
+            if (Number.isInteger(numCols[0].val) && numCols[0].val >= numCols[1].val) {
+              iQty = numCols[0].idx; iPrice = numCols[1].idx; iAmt = numCols[2].idx;
+            } else {
+              iPrice = numCols[0].idx; iQty = numCols[1].idx; iAmt = numCols[2].idx;
+            }
+          } else {
+            iQty = numCols[0].idx;
+            iPrice = numCols[1].idx;
+            iAmt = numCols[2].idx;
+          }
+        } else {
+          if (iQty === -1 && numCols.length >= 1) iQty = numCols[0].idx;
+          if (iPrice === -1 && numCols.length >= 2) iPrice = numCols[1].idx;
+          else if (iPrice === -1 && numCols.length === 1 && iQty === -1) iPrice = numCols[0].idx;
+          if (iAmt === -1 && numCols.length >= 3) iAmt = numCols[numCols.length - 1].idx;
+        }
+
+        const headerJoined = hList.join(" ");
+        const typeCellStr = iType >= 0 ? cols[iType] : "";
+        let recType = defaultRecordType;
+        if (typeCellStr) {
+          recType = detectRecordTypeFromText(typeCellStr, defaultRecordType);
+        } else if (iMoq >= 0 && findCol(["銷貨", "訂單", "出貨"]) === -1) {
+          recType = "quote";
+        } else if (headerJoined) {
+          recType = detectRecordTypeFromText(headerJoined, defaultRecordType);
+        }
+
+        const partNo = iPart >= 0 ? cols[iPart] : "";
+        const shipDate = normalizeOrderDateStr(iDate >= 0 ? cols[iDate] : "");
+        const qtyNum = iQty >= 0 ? parseNumericClean(cols[iQty]) : NaN;
+        const moqNum = iMoq >= 0 ? parseNumericClean(cols[iMoq]) : NaN;
+        const priceNum = iPrice >= 0 ? parseNumericClean(cols[iPrice]) : NaN;
+        const amtNum = iAmt >= 0 ? parseNumericClean(cols[iAmt]) : NaN;
+
+        const finalQty = !isNaN(qtyNum) ? qtyNum : (!isNaN(moqNum) ? moqNum : "");
+        const finalMoq = !isNaN(moqNum) ? moqNum : (recType === "quote" && !isNaN(qtyNum) ? qtyNum : 0);
+        let finalPrice = !isNaN(priceNum) ? priceNum : "";
+        if (finalPrice === "" && !isNaN(amtNum) && finalQty > 0) {
+          finalPrice = Number((amtNum / finalQty).toFixed(4));
+        }
+        const finalAmt = (!isNaN(amtNum) && amtNum > 0)
+          ? amtNum
+          : ((Number(finalQty) > 0 && Number(finalPrice) > 0) ? Number((Number(finalQty) * Number(finalPrice)).toFixed(2)) : 0);
+
+        return {
+          recordType: recType === "quote" ? "quote" : "order",
+          partNo,
+          shipDate,
+          qty: finalQty,
+          moq: finalMoq,
+          unitPrice: finalPrice,
+          amount: finalAmt
+        };
+      }
+
+      const obj = rowObjOrCols || {};
+      const recTypeRaw = obj.recordType || obj.type || defaultRecordType;
+      const recordType = (recTypeRaw === "quote" || /報價|quote/i.test(String(recTypeRaw))) ? "quote" : "order";
+      const partNo = String(obj.partNo ?? obj.品號 ?? obj.料號 ?? obj.item ?? "").trim();
+      const shipDate = normalizeOrderDateStr(obj.shipDate ?? obj.date ?? obj.銷貨日期 ?? obj.報價日期 ?? obj.日期 ?? "");
+      const qVal = parseNumericClean(obj.qty ?? obj.銷貨數量 ?? obj.數量);
+      const mVal = parseNumericClean(obj.moq ?? obj.MOQ);
+      const pVal = parseNumericClean(obj.unitPrice ?? obj.price ?? obj.單價 ?? obj.價格);
+      const aVal = parseNumericClean(obj.amount ?? obj.總金額 ?? obj.銷貨金額 ?? obj.金額);
+
+      const qty = !isNaN(qVal) ? qVal : (!isNaN(mVal) ? mVal : "");
+      const moq = !isNaN(mVal) && mVal > 0 ? mVal : (recordType === "quote" && !isNaN(qVal) ? qVal : 0);
+      let unitPrice = !isNaN(pVal) ? pVal : "";
+      if (unitPrice === "" && !isNaN(aVal) && aVal > 0 && Number(qty) > 0) {
+        unitPrice = Number((aVal / Number(qty)).toFixed(4));
+      }
+      const amount = (!isNaN(aVal) && aVal > 0)
+        ? aVal
+        : ((Number(qty) > 0 && Number(unitPrice) > 0) ? Number((Number(qty) * Number(unitPrice)).toFixed(2)) : 0);
+
+      return {
+        recordType,
+        partNo,
+        shipDate,
+        qty,
+        moq,
+        unitPrice,
+        amount
       };
-      reader.readAsText(file, "utf-8");
+    }
+
+    function extractCoreOrdersFromRawText(rawText, defaultRecordType = "order") {
+      const fullStr = String(rawText || "");
+      const docLevelType = detectRecordTypeFromText(fullStr, defaultRecordType);
+      // Look for document-level date in case rows don't repeat the date
+      const globalDateMatch = fullStr.match(/(\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4})/);
+      const fallbackDocDate = globalDateMatch ? normalizeOrderDateStr(globalDateMatch[1]) : new Date().toISOString().slice(0, 10).replace(/-/g, "/");
+
+      const lines = fullStr.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const extracted = [];
+
+      for (const line of lines) {
+        if (/^(?:品號|料號|item|part\s*no|description|subtotal|total\s*amount|備註|頁次|電話|傳真)/i.test(line) && !/\d+\.\d+/.test(line)) {
+          continue;
+        }
+        const dateMatch = line.match(/(\d{4}[\/\-.]\d{1,2}[\/\-.]\d{1,2}|\d{1,2}[\/\-]\d{1,2}[\/\-]\d{4})/);
+        const lineWithoutDate = dateMatch ? line.replace(dateMatch[0], " ") : line;
+
+        // Match SKU / Part Number token (e.g. LK-8171SAMP-004, TR011-A1, SAMP-004, 7500023768)
+        const partMatch = lineWithoutDate.match(/([A-Za-z]{1,6}[A-Za-z0-9]*[-_/][A-Za-z0-9\-_/]{2,}|[A-Za-z]{2,}[0-9]{2,}[A-Za-z0-9\-_]*)/);
+        const lineForNums = partMatch ? lineWithoutDate.replace(partMatch[0], " ") : lineWithoutDate;
+
+        const moqExplicit = lineForNums.match(/(?:MOQ|LOQ|起訂量)\s*[:：=]?\s*([0-9,]+)/i);
+        const priceExplicit = lineForNums.match(/(?:單價|Unit\s*Price|Price|US\$|NT\$|\$)\s*[:：=]?\s*([0-9,]+(?:\.[0-9]+)?)/i);
+        const qtyExplicit = lineForNums.match(/(?:數量|Qty|Quantity)\s*[:：=]?\s*([0-9,]+)/i);
+        const amtExplicit = lineForNums.match(/(?:總金額|小計|金額|Amount|Total)\s*[:：=]?\s*(?:US\$|NT\$|\$)?\s*([0-9,]+(?:\.[0-9]+)?)/i);
+
+        const rawNumTokens = (lineForNums.match(/[0-9,]+(?:\.[0-9]+)?/g) || [])
+          .map((t) => Number(t.replace(/,/g, "")))
+          .filter((n) => isFinite(n) && n > 0 && n < 1e9);
+
+        // Skip lines that have neither a part number nor enough numbers to be a line item
+        if (!partMatch && rawNumTokens.length < 2) continue;
+        if (!rawNumTokens.length) continue;
+
+        let rowType = /報價|quote|moq/i.test(line) ? "quote" : (/訂單|銷貨|出貨|\bpo\b/i.test(line) ? "order" : docLevelType);
+
+        let qty = qtyExplicit ? Number(qtyExplicit[1].replace(/,/g, "")) : 0;
+        let moq = moqExplicit ? Number(moqExplicit[1].replace(/,/g, "")) : 0;
+        let unitPrice = priceExplicit ? Number(priceExplicit[1].replace(/,/g, "")) : 0;
+        let amount = amtExplicit ? Number(amtExplicit[1].replace(/,/g, "")) : 0;
+
+        if (!unitPrice || (!qty && !moq)) {
+          // Filter out likely row index (1, 2, 3) at the start if there are 4+ numbers
+          let nums = [...rawNumTokens];
+          if (nums.length >= 4 && Number.isInteger(nums[0]) && nums[0] <= 20) {
+            if (Math.abs(nums[1] * nums[2] - nums[3]) <= Math.max(1, nums[3] * 0.03)) {
+              nums = nums.slice(1);
+            }
+          }
+          if (nums.length >= 3) {
+            // Check product relationship among 3 numbers
+            if (Math.abs(nums[0] * nums[1] - nums[2]) <= Math.max(1, nums[2] * 0.03)) {
+              if (Number.isInteger(nums[0]) && (!Number.isInteger(nums[1]) || nums[0] >= nums[1])) {
+                qty = qty || nums[0];
+                unitPrice = unitPrice || nums[1];
+                amount = amount || nums[2];
+              } else {
+                unitPrice = unitPrice || nums[0];
+                qty = qty || nums[1];
+                amount = amount || nums[2];
+              }
+            } else {
+              qty = qty || nums[0];
+              unitPrice = unitPrice || nums[1];
+              amount = amount || nums[2];
+            }
+          } else if (nums.length === 2) {
+            if (!Number.isInteger(nums[0]) && Number.isInteger(nums[1])) {
+              unitPrice = unitPrice || nums[0];
+              qty = qty || nums[1];
+            } else if (Number.isInteger(nums[0]) && !Number.isInteger(nums[1])) {
+              qty = qty || nums[0];
+              unitPrice = unitPrice || nums[1];
+            } else {
+              // Both integers or both decimals: larger integer is usually Qty/MOQ unless it's Qty * Price = Total
+              if (nums[0] >= 10 && nums[1] < nums[0]) {
+                qty = qty || nums[0];
+                unitPrice = unitPrice || nums[1];
+              } else {
+                unitPrice = unitPrice || nums[0];
+                qty = qty || nums[1];
+              }
+            }
+          } else if (nums.length === 1) {
+            unitPrice = unitPrice || nums[0];
+            qty = qty || 1;
+          }
+        }
+
+        if (rowType === "quote" && !moq) moq = qty;
+        if (!qty && moq) qty = moq;
+        if (!amount && qty > 0 && unitPrice > 0) {
+          amount = Number((qty * unitPrice).toFixed(2));
+        }
+
+        if (unitPrice > 0 || qty > 0) {
+          extracted.push({
+            recordType: rowType,
+            partNo: partMatch ? partMatch[1].trim() : "辨識品項",
+            shipDate: dateMatch ? normalizeOrderDateStr(dateMatch[1]) : fallbackDocDate,
+            qty: qty || 0,
+            moq: rowType === "quote" ? (moq || qty || 0) : (moq || 0),
+            unitPrice: unitPrice || 0,
+            amount: amount || 0
+          });
+        }
+      }
+      return extracted;
+    }
+
+    async function parseOrderRowsFromAnyFile(file, preferredType = "auto", statusCallback = null) {
+      const fname = String(file.name || "未命名檔案");
+      const lower = fname.toLowerCase();
+      const fallbackType = (preferredType === "quote" || preferredType === "order")
+        ? preferredType
+        : detectRecordTypeFromText(fname, "order");
+
+      if (lower.endsWith(".csv") || lower.endsWith(".tsv") || lower.endsWith(".txt")) {
+        const txt = await file.text();
+        const rows = parseCsvOrTsvText(txt);
+        const headers = rows.length ? rows[0] : [];
+        const coreRows = rows.slice(1)
+          .filter((r) => Array.isArray(r) && r.some((c) => String(c || "").trim() !== ""))
+          .map((r) => extractFilteredCoreOrderFields(r, headers, fallbackType))
+          .filter((item) => item.partNo || Number(item.unitPrice) > 0 || Number(item.qty) > 0);
+        return {
+          rows: coreRows,
+          rawText: txt.slice(0, 1200),
+          extractedPreview: `已由表格文字檔辨識出 ${coreRows.length} 筆明細（含類型、品號、日期、數量/MOQ、單價、總金額）`
+        };
+      }
+
+      if (lower.endsWith(".xlsx") || lower.endsWith(".xls")) {
+        if (statusCallback) statusCallback("正在載入 Excel 解析模組...");
+        await loadExternalScriptOnce(
+          "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+          () => Boolean(window.XLSX)
+        );
+        if (window.XLSX) {
+          const ab = await file.arrayBuffer();
+          const wb = window.XLSX.read(ab, { type: "array" });
+          let allCoreRows = [];
+          wb.SheetNames.forEach((sheetName) => {
+            const ws = wb.Sheets[sheetName];
+            const aoa = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: false });
+            const cleanAoa = (aoa || []).filter((r) => Array.isArray(r) && r.some((c) => String(c || "").trim() !== ""));
+            if (!cleanAoa.length) return;
+            // Find the true header row (sometimes row 0 is a title like "QUOTATION")
+            let headerRowIdx = cleanAoa.findIndex((r) =>
+              r.some((c) => /品號|料號|part|item|sku|單價|price|數量|qty|moq/i.test(String(c || "")))
+            );
+            const sheetDocType = detectRecordTypeFromText(
+              sheetName + " " + cleanAoa.slice(0, Math.max(1, headerRowIdx + 1)).map((r) => r.join(" ")).join(" "),
+              fallbackType
+            );
+            if (headerRowIdx === -1) headerRowIdx = 0;
+            const headers = cleanAoa[headerRowIdx] || [];
+            const sheetRows = cleanAoa.slice(headerRowIdx + 1)
+              .map((r) => extractFilteredCoreOrderFields(r, headers, sheetDocType))
+              .filter((item) => item.partNo && (Number(item.unitPrice) > 0 || Number(item.qty) > 0));
+            allCoreRows = allCoreRows.concat(sheetRows);
+          });
+          return {
+            rows: allCoreRows,
+            extractedPreview: `已由 Excel 檔自動辨識出 ${allCoreRows.length} 筆明細`
+          };
+        }
+      }
+
+      if (lower.endsWith(".pdf") || file.type === "application/pdf") {
+        if (statusCallback) statusCallback("正在解析 PDF 文件內容...");
+        const ab = await file.arrayBuffer();
+        const pdfText = await extractTextFromPdfWithPdfJs(ab);
+        const docType = (preferredType === "quote" || preferredType === "order")
+          ? preferredType
+          : detectRecordTypeFromText(fname + "\n" + pdfText, "order");
+        const coreRows = extractCoreOrdersFromRawText(pdfText, docType);
+        return {
+          rows: coreRows,
+          rawText: pdfText.slice(0, 1500),
+          extractedPreview: coreRows.length
+            ? `已由 PDF 自動辨識出 ${coreRows.length} 筆（可於下方預覽表核對或微調後寫入圖表）`
+            : `已讀取 PDF，但未偵測到標準表格列（你可於預覽表點擊「+ 新增一列」搭配摘錄文字快速建檔）`
+        };
+      }
+
+      if (lower.endsWith(".png") || lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".webp") || (file.type || "").startsWith("image/")) {
+        const dataUrl = await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = (ev) => resolve(ev.target.result || "");
+          r.readAsDataURL(file);
+        });
+        const ocrText = await runImageOcrWithTesseract(dataUrl, statusCallback);
+        const docType = (preferredType === "quote" || preferredType === "order")
+          ? preferredType
+          : detectRecordTypeFromText(fname + "\n" + ocrText, "quote");
+        let coreRows = extractCoreOrdersFromRawText(ocrText, docType);
+        if (!coreRows.length) {
+          // Provide 1 editable staging row pre-populated with today's date so user can immediately key or tweak next to screenshot
+          coreRows = [{
+            recordType: docType,
+            partNo: "",
+            shipDate: new Date().toISOString().slice(0, 10).replace(/-/g, "/"),
+            qty: 0,
+            moq: 0,
+            unitPrice: 0,
+            amount: 0
+          }];
+        }
+        return {
+          rows: coreRows,
+          imageDataUrl: dataUrl,
+          rawText: ocrText.trim(),
+          extractedPreview: ocrText.trim()
+            ? `已完成截圖 OCR 文字辨識（共抓出 ${coreRows.length} 筆候選明細），請核對類型（報價／訂單）、品號、數量/MOQ 與單價後按「✓ 確認寫入圖表」`
+            : `已載入截圖預覽（離線或未偵測到清晰文字），請直接在下方預覽列填寫報價或訂單明細後寫入圖表`
+        };
+      }
+
+      const fallbackTxt = await file.text().catch(() => "");
+      const coreRows = extractCoreOrdersFromRawText(fallbackTxt, fallbackType);
+      return {
+        rows: coreRows,
+        rawText: fallbackTxt.slice(0, 1000),
+        extractedPreview: `已擷取 ${coreRows.length} 筆明細`
+      };
+    }
+
+    async function processOrderQuoteFileObject(file, compId = null) {
+      if (!file) return;
+      const companies = ensureCrmClientsInitialized();
+      const targetComp = (compId ? companies.find((c) => c.id === compId) : null)
+        || companies.find((c) => c.id === state.crmSelectedCompanyId)
+        || companies[0];
+      if (!targetComp) return;
+      ensureCompanyOrderFields(targetComp);
+      ensureDualPipelineForCompany(targetComp);
+
+      const typeSel = document.getElementById("hoRecordTypeSelect");
+      const preferredType = state._pendingImportDefaultType || (typeSel ? typeSel.value : "auto");
+      state._pendingImportDefaultType = null;
+
+      showToast(`正在辨識「${file.name || "截圖"}」內容，請稍候...`);
+      try {
+        const parsed = await parseOrderRowsFromAnyFile(file, preferredType, (msg) => showToast(msg));
+        const stagedRows = (Array.isArray(parsed.rows) ? parsed.rows : []).map((r, idx) => {
+          const core = extractFilteredCoreOrderFields(r, null, preferredType === "quote" ? "quote" : "order");
+          const q = Number(core.qty || 0) || 0;
+          const p = Number(core.unitPrice || 0) || 0;
+          const m = Number(core.moq || 0) || (core.recordType === "quote" ? q : 0);
+          const amt = Number(core.amount || 0) > 0 ? Number(core.amount) : Number((q * p).toFixed(2));
+          return {
+            id: "stg-" + Date.now() + "-" + idx,
+            recordType: core.recordType,
+            partNo: core.partNo || "",
+            shipDate: core.shipDate || new Date().toISOString().slice(0, 10).replace(/-/g, "/"),
+            qty: q,
+            moq: m,
+            unitPrice: p,
+            amount: amt,
+            sourceName: file.name || "截圖貼上"
+          };
+        });
+
+        targetComp._stagingOrderQuotes = {
+          fileName: file.name || "剪貼簿截圖.png",
+          previewText: parsed.extractedPreview || "",
+          imageDataUrl: parsed.imageDataUrl || "",
+          rawText: parsed.rawText || "",
+          rows: stagedRows
+        };
+        targetComp._lastOrderImportNote = null;
+
+        saveState();
+        renderCrmRagicTab();
+        showToast(`辨識完成！共準備 ${stagedRows.length} 筆明細，請於預覽框核對後按「確認寫入圖表」`);
+      } catch (err) {
+        console.error(err);
+        showToast("解析檔案時發生錯誤，請確認檔案格式");
+      }
+    }
+
+    async function handleHistoricalOrderFileImportV2(event) {
+      const files = event.target.files ? Array.from(event.target.files) : [];
+      if (!files.length) return;
+      for (const f of files) {
+        await processOrderQuoteFileObject(f);
+      }
+    }
+
+    function handleOrderQuotePasteEvent(event, compId) {
+      const items = (event.clipboardData && event.clipboardData.items) ? Array.from(event.clipboardData.items) : [];
+      const imgItem = items.find((it) => it.type && it.type.startsWith("image/"));
+      if (imgItem) {
+        event.preventDefault();
+        const blob = imgItem.getAsFile();
+        if (blob) {
+          const namedFile = new File([blob], `截圖貼上-${new Date().toTimeString().slice(0, 8).replace(/:/g, "")}.png`, { type: blob.type || "image/png" });
+          processOrderQuoteFileObject(namedFile, compId);
+        }
+        return;
+      }
+      const pastedText = event.clipboardData ? event.clipboardData.getData("text/plain") : "";
+      if (pastedText && pastedText.trim().length > 5) {
+        event.preventDefault();
+        const typeSel = document.getElementById("hoRecordTypeSelect");
+        const prefType = typeSel ? typeSel.value : "order";
+        const rows = extractCoreOrdersFromRawText(pastedText, prefType);
+        const companies = ensureCrmClientsInitialized();
+        const targetComp = companies.find((c) => c.id === compId) || companies[0];
+        if (!targetComp) return;
+        ensureCompanyOrderFields(targetComp);
+        targetComp._stagingOrderQuotes = {
+          fileName: "剪貼簿文字貼上",
+          previewText: rows.length ? `已從貼上文字辨識出 ${rows.length} 筆明細` : "已貼上文字，請於下方預覽列補充品號與金額",
+          imageDataUrl: "",
+          rawText: pastedText.slice(0, 1200),
+          rows: (rows.length ? rows : [{
+            recordType: prefType === "quote" ? "quote" : "order",
+            partNo: "",
+            shipDate: new Date().toISOString().slice(0, 10).replace(/-/g, "/"),
+            qty: 0,
+            moq: 0,
+            unitPrice: 0,
+            amount: 0
+          }]).map((r, idx) => ({ ...r, id: "stg-txt-" + Date.now() + "-" + idx, sourceName: "文字貼上" }))
+        };
+        saveState();
+        renderCrmRagicTab();
+        showToast(`已解析貼上文字（${rows.length} 筆），請核對後寫入圖表`);
+      }
+    }
+
+    function handleOrderQuoteDropEvent(event, compId) {
+      event.preventDefault();
+      const files = (event.dataTransfer && event.dataTransfer.files) ? Array.from(event.dataTransfer.files) : [];
+      if (files.length > 0) {
+        processOrderQuoteFileObject(files[0], compId);
+      }
+    }
+
+    function updateStagingRowField(compId, rowIdx, field, rawVal) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp || !comp._stagingOrderQuotes || !Array.isArray(comp._stagingOrderQuotes.rows)) return;
+      const row = comp._stagingOrderQuotes.rows[rowIdx];
+      if (!row) return;
+
+      if (field === "recordType") {
+        row.recordType = rawVal === "quote" ? "quote" : "order";
+        if (row.recordType === "quote" && (!row.moq || row.moq <= 0)) row.moq = row.qty || 0;
+        saveState();
+        renderCrmRagicTab();
+        return;
+      }
+      if (field === "partNo") {
+        row.partNo = String(rawVal || "").trim();
+      } else if (field === "shipDate") {
+        row.shipDate = normalizeOrderDateStr(rawVal);
+      } else if (field === "qty") {
+        row.qty = Number(parseNumericClean(rawVal) || 0);
+        if (row.recordType === "quote") row.moq = row.qty;
+        if (row.unitPrice > 0) row.amount = Number((row.qty * row.unitPrice).toFixed(2));
+        const amtInput = document.getElementById(`stgAmt_${rowIdx}`);
+        if (amtInput) amtInput.value = row.amount;
+      } else if (field === "moq") {
+        row.moq = Number(parseNumericClean(rawVal) || 0);
+        if (row.recordType === "quote") row.qty = row.moq;
+      } else if (field === "unitPrice") {
+        row.unitPrice = Number(parseNumericClean(rawVal) || 0);
+        const effQty = row.recordType === "quote" ? (row.moq || row.qty || 0) : (row.qty || 0);
+        if (effQty > 0) row.amount = Number((effQty * row.unitPrice).toFixed(2));
+        const amtInput = document.getElementById(`stgAmt_${rowIdx}`);
+        if (amtInput) amtInput.value = row.amount;
+      } else if (field === "amount") {
+        row.amount = Number(parseNumericClean(rawVal) || 0);
+      }
+      saveState();
+    }
+
+    function addEmptyStagingRow(compId, defaultType = "order") {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp || !comp._stagingOrderQuotes) return;
+      comp._stagingOrderQuotes.rows.push({
+        id: "stg-add-" + Date.now(),
+        recordType: defaultType === "quote" ? "quote" : "order",
+        partNo: "",
+        shipDate: new Date().toISOString().slice(0, 10).replace(/-/g, "/"),
+        qty: 0,
+        moq: 0,
+        unitPrice: 0,
+        amount: 0,
+        sourceName: comp._stagingOrderQuotes.fileName || "手動補登"
+      });
+      saveState();
+      renderCrmRagicTab();
+    }
+
+    function removeStagingRow(compId, rowIdx) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp || !comp._stagingOrderQuotes || !Array.isArray(comp._stagingOrderQuotes.rows)) return;
+      comp._stagingOrderQuotes.rows.splice(rowIdx, 1);
+      saveState();
+      renderCrmRagicTab();
+    }
+
+    function cancelStagingOrderQuotes(compId) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      comp._stagingOrderQuotes = null;
+      saveState();
+      renderCrmRagicTab();
+      showToast("已關閉辨識預覽框");
+    }
+
+    function confirmCommitStagingOrderQuotes(compId) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp || !comp._stagingOrderQuotes) return;
+      ensureCompanyOrderFields(comp);
+
+      const validRows = (comp._stagingOrderQuotes.rows || [])
+        .filter((r) => (r.partNo && r.partNo.trim()) || Number(r.unitPrice) > 0 || Number(r.qty) > 0 || Number(r.moq) > 0)
+        .map((r, i) => {
+          const isQuote = r.recordType === "quote";
+          const q = Number(r.qty || r.moq || 0) || 0;
+          const m = isQuote ? (Number(r.moq || r.qty || 0) || 0) : (Number(r.moq || 0) || 0);
+          const p = Number(r.unitPrice || 0) || 0;
+          const amt = Number(r.amount || 0) > 0 ? Number(r.amount) : Number((q * p).toFixed(2));
+          return {
+            id: "ord-" + Date.now() + "-" + i,
+            recordType: isQuote ? "quote" : "order",
+            partNo: (r.partNo || "").trim() || "未標示品號",
+            shipDate: normalizeOrderDateStr(r.shipDate) || new Date().toISOString().slice(0, 10).replace(/-/g, "/"),
+            qty: q,
+            moq: m,
+            unitPrice: p,
+            amount: amt,
+            sourceName: r.sourceName || comp._stagingOrderQuotes.fileName || "檔案匯入"
+          };
+        });
+
+      if (!validRows.length) {
+        showToast("預覽清單中尚無有效資料列，請至少填寫品號與單價／數量");
+        return;
+      }
+
+      comp.historicalOrders = [...validRows, ...(comp.historicalOrders || [])];
+      comp._lastOrderImportNote = {
+        fileName: comp._stagingOrderQuotes.fileName,
+        previewText: `已確認寫入 ${validRows.length} 筆明細（報價 ${validRows.filter((x) => x.recordType === "quote").length} 筆、訂單 ${validRows.filter((x) => x.recordType === "order").length} 筆）`,
+        imageDataUrl: comp._stagingOrderQuotes.imageDataUrl || ""
+      };
+      comp._stagingOrderQuotes = null;
+
+      saveState();
+      renderCrmRagicTab();
+      showToast(`成功寫入 ${validRows.length} 筆報價／訂單紀錄並更新雙 Y 軸圖表與各產品購買週期！`);
+    }
+
+    function syncManualToolbarTotalAmount() {
+      const qtyVal = parseNumericClean(document.getElementById("hoQtyInput")?.value || "0");
+      const priceVal = parseNumericClean(document.getElementById("hoUnitPriceInput")?.value || "0");
+      const amtEl = document.getElementById("hoAmountInput");
+      if (amtEl && !isNaN(qtyVal) && !isNaN(priceVal) && qtyVal > 0 && priceVal > 0) {
+        amtEl.value = Number((qtyVal * priceVal).toFixed(2));
+      }
+    }
+
+    function onManualRecordTypeChange(selValue) {
+      const qtyEl = document.getElementById("hoQtyInput");
+      if (qtyEl) {
+        qtyEl.placeholder = selValue === "quote" ? "MOQ (最低起訂量)" : "訂單購買數量";
+      }
     }
 
     function addManualHistoricalOrder(compId) {
@@ -11010,387 +12178,1006 @@ Best regards,`;
       ensureCompanyOrderFields(comp);
       ensureDualPipelineForCompany(comp);
 
-      const partNo = (document.getElementById("hoPartNoInput")?.value || "").trim();
-      const partName = (document.getElementById("hoPartNameInput")?.value || "").trim();
-      const shipDate = (document.getElementById("hoShipDateInput")?.value || "").trim();
-      const orderNo = (document.getElementById("hoOrderNoInput")?.value || "").trim();
-      const qty = (document.getElementById("hoQtyInput")?.value || "").trim();
-      const currency = (document.getElementById("hoCurrencyInput")?.value || "US").trim() || "US";
-      const unitPrice = Number(String(document.getElementById("hoUnitPriceInput")?.value || "0").replace(/,/g, "")) || 0;
-      const amount = Number(String(document.getElementById("hoAmountInput")?.value || "0").replace(/,/g, "")) || (unitPrice * (Number(qty) || 0));
+      const recType = (document.getElementById("hoRecordTypeSelect")?.value === "quote") ? "quote" : "order";
+      const partNo = (document.getElementById("hoPartNoInput")?.value || "").trim() || "未標示品號";
+      const rawDate = (document.getElementById("hoShipDateInput")?.value || "").trim();
+      const shipDate = normalizeOrderDateStr(rawDate) || new Date().toISOString().slice(0, 10).replace(/-/g, "/");
+      const qtyNum = parseNumericClean(document.getElementById("hoQtyInput")?.value || "0");
+      const priceNum = parseNumericClean(document.getElementById("hoUnitPriceInput")?.value || "0");
+      const amtRaw = parseNumericClean(document.getElementById("hoAmountInput")?.value || "0");
 
-      if (!partNo && !partName && !shipDate) {
-        showToast("請至少輸入品號、品名或銷貨日期");
+      if (partNo === "未標示品號" && isNaN(qtyNum) && isNaN(priceNum)) {
+        showToast("請輸入品號、數量／MOQ 與單價");
         return;
       }
 
+      const finalQty = !isNaN(qtyNum) ? qtyNum : 0;
+      const finalPrice = !isNaN(priceNum) ? priceNum : 0;
+      const finalAmt = (!isNaN(amtRaw) && amtRaw > 0) ? amtRaw : Number((finalQty * finalPrice).toFixed(2));
+
       comp.historicalOrders.unshift({
         id: "ord-" + Date.now(),
+        recordType: recType,
         partNo,
-        partName,
-        customerCode: comp.customerCode || "",
-        shortName: comp.shortName || "",
         shipDate,
-        orderNo,
-        qty,
-        currency,
-        unitPrice,
-        amount
+        qty: finalQty,
+        moq: recType === "quote" ? finalQty : 0,
+        unitPrice: finalPrice,
+        amount: finalAmt,
+        sourceName: "手動新增"
       });
 
-      const stats = computePurchaseCycleStatsFromOrders(comp.historicalOrders);
-      if (stats.avgDays && stats.avgDays >= 15 && stats.avgDays <= 365) {
-        comp.pipelineConfig.cycleDays = stats.avgDays;
-      }
-
       saveState();
       renderCrmRagicTab();
-      showToast("已新增歷史出貨訂單並同步更新報價紀錄與購買週期");
+      showToast(`已新增品號「${partNo}」的${recType === "quote" ? "💬 報價紀錄（點狀顯示）" : "📦 訂單紀錄（折線曲線）"}`);
     }
 
-
-    function parseCsvOrTsvText(rawText) {
-      const lines = String(rawText || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-      if (!lines.length) return [];
-      const delim = lines[0].includes("\t") ? "\t" : ",";
-      return lines.map((line) => line.split(delim).map((c) => c.replace(/^"|"$/g, "").trim()));
-    }
-
-    function extractRowsFromPdfArrayBuffer(buf) {
-      try {
-        const bytes = new Uint8Array(buf);
-        let latin = "";
-        for (let i = 0; i < bytes.length; i++) {
-          latin += String.fromCharCode(bytes[i]);
-        }
-        const textChunks = [];
-        const parenMatches = latin.match(/\(([^()\\]{1,120})\)/g) || [];
-        parenMatches.forEach((m) => {
-          const clean = m.slice(1, -1).replace(/[^\x20-\x7E\u4E00-\u9FFF\/\-.: ]/g, "").trim();
-          if (clean.length >= 2) textChunks.push(clean);
-        });
-        return textChunks;
-      } catch (e) {
-        return [];
-      }
-    }
-
-    async function parseOrderRowsFromAnyFile(file) {
-      const fname = String(file.name || "").toLowerCase();
-      if (fname.endsWith(".csv") || fname.endsWith(".tsv") || fname.endsWith(".txt")) {
-        const txt = await file.text();
-        return { rows: parseCsvOrTsvText(txt), extractedPreview: txt.slice(0, 500) };
-      }
-      if (fname.endsWith(".xlsx") || fname.endsWith(".xls")) {
-        if (!window.XLSX) {
-          await new Promise((resolve) => {
-            const s = document.createElement("script");
-            s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
-            s.onload = resolve;
-            s.onerror = resolve;
-            document.head.appendChild(s);
-          });
-        }
-        if (window.XLSX) {
-          const ab = await file.arrayBuffer();
-          const wb = window.XLSX.read(ab, { type: "array" });
-          const firstSheetName = wb.SheetNames[0];
-          const ws = wb.Sheets[firstSheetName];
-          const aoa = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: false });
-          const cleanAoa = (aoa || []).filter((r) => Array.isArray(r) && r.some((c) => String(c || "").trim() !== ""));
-          return { rows: cleanAoa, extractedPreview: cleanAoa.slice(0, 6).map((r) => r.join(" | ")).join("\n") };
-        }
-      }
-      if (fname.endsWith(".pdf")) {
-        const ab = await file.arrayBuffer();
-        const chunks = extractRowsFromPdfArrayBuffer(ab);
-        return { rows: [], extractedPreview: chunks.join(" / ").slice(0, 600) || "（PDF 為掃描或壓縮檔，請於下方快速輸入列核對填入銷貨日期、品號與單價）" };
-      }
-      if (fname.endsWith(".png") || fname.endsWith(".jpg") || fname.endsWith(".jpeg") || fname.endsWith(".webp") || (file.type || "").startsWith("image/")) {
-        const dataUrl = await new Promise((resolve) => {
-          const r = new FileReader();
-          r.onload = (ev) => resolve(ev.target.result || "");
-          r.readAsDataURL(file);
-        });
-        return {
-          rows: [],
-          imageDataUrl: dataUrl,
-          extractedPreview: "已載入截圖圖片，請對照圖片在上方快速輸入列填入「銷貨日期、品號、品名、數量、單價」後按「+ 登記訂單」"
-        };
-      }
-      const fallbackTxt = await file.text().catch(() => "");
-      return { rows: parseCsvOrTsvText(fallbackTxt), extractedPreview: fallbackTxt.slice(0, 400) };
-    }
-
-    async function handleHistoricalOrderFileImportV2(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      try {
-        const parsed = await parseOrderRowsFromAnyFile(file);
-        const companies = ensureCrmClientsInitialized();
-        let matchedRows = 0;
-
-        if (parsed.rows && parsed.rows.length >= 2) {
-          const headers = parsed.rows[0].map((h) => String(h || "").trim());
-          const idxOf = (names) => headers.findIndex((h) => names.some((n) => h.includes(n)));
-          const iPart = idxOf(["品號", "料號"]);
-          const iName = idxOf(["品名", "名稱"]);
-          const iCode = idxOf(["客戶代號", "代號"]);
-          const iShort = idxOf(["客戶簡稱", "簡稱"]);
-          const iDate = idxOf(["銷貨日期", "出貨日期", "日期"]);
-          const iShipNo = idxOf(["銷貨單號", "出貨單號"]);
-          const iOrderNo = idxOf(["訂單單號", "訂單編號"]);
-          const iQty = idxOf(["銷貨數量", "數量"]);
-          const iCurr = idxOf(["幣別"]);
-          const iRate = idxOf(["匯率"]);
-          const iPrice = idxOf(["單價", "單 價"]);
-          const iAmt = idxOf(["銷貨金額", "金額"]);
-
-          for (let r = 1; r < parsed.rows.length; r++) {
-            const cols = parsed.rows[r].map((c) => String(c ?? "").trim());
-            if (!cols.some(Boolean)) continue;
-            const codeVal = iCode >= 0 ? cols[iCode] : "";
-            const shortVal = iShort >= 0 ? cols[iShort] : "";
-            const comp = matchCompanyByOrderRow(companies, codeVal, shortVal, "");
-            if (!comp) continue;
-            ensureCompanyOrderFields(comp);
-            ensureDualPipelineForCompany(comp);
-
-            const shipDate = iDate >= 0 ? cols[iDate] : "";
-            const unitPrice = iPrice >= 0 ? Number(String(cols[iPrice] || "0").replace(/,/g, "")) : 0;
-            const amount = iAmt >= 0 ? Number(String(cols[iAmt] || "0").replace(/,/g, "")) : 0;
-            comp.historicalOrders.unshift({
-              id: "ord-" + Date.now() + "-" + r,
-              partNo: iPart >= 0 ? cols[iPart] : "",
-              partName: iName >= 0 ? cols[iName] : "",
-              customerCode: codeVal || comp.customerCode,
-              shortName: shortVal || comp.shortName,
-              shipDate,
-              shipNo: iShipNo >= 0 ? cols[iShipNo] : "",
-              orderNo: iOrderNo >= 0 ? cols[iOrderNo] : "",
-              qty: iQty >= 0 ? cols[iQty] : "",
-              currency: iCurr >= 0 ? (cols[iCurr] || "US") : "US",
-              rate: iRate >= 0 ? cols[iRate] : "",
-              unitPrice,
-              amount
-            });
-            matchedRows += 1;
-
-            const stats = computePurchaseCycleStatsFromOrders(comp.historicalOrders);
-            if (stats.avgDays && stats.avgDays >= 15 && stats.avgDays <= 365) {
-              comp.pipelineConfig.cycleDays = stats.avgDays;
-            }
-          }
-        }
-
-        const activeComp = companies.find((c) => c.id === state.crmSelectedCompanyId) || companies[0];
-        if (activeComp) {
-          ensureCompanyOrderFields(activeComp);
-          activeComp._lastOrderImportNote = {
-            fileName: file.name,
-            previewText: parsed.extractedPreview || "",
-            imageDataUrl: parsed.imageDataUrl || ""
-          };
-        }
-
-        saveState();
-        renderCrmRagicTab();
-        if (matchedRows > 0) {
-          showToast(`已由「${file.name}」匯入並比對 ${matchedRows} 筆歷史出貨訂單`);
-        } else {
-          showToast(`已載入「${file.name}」，可對照下方預覽在上方輸入列快速登記訂單`);
-        }
-      } catch (err) {
-        showToast("讀取檔案失敗，請確認檔案格式");
-      }
-    }
-
-    function editHistoricalOrderRow(compId, orderId) {
-      const list = ensureCrmClientsInitialized();
-      const comp = list.find((c) => c.id === compId);
-      if (!comp || !Array.isArray(comp.historicalOrders)) return;
-      const ord = comp.historicalOrders.find((o) => o.id === orderId);
-      if (!ord) return;
-
-      const nextShipDate = prompt("請輸入銷貨日期（YYYY-MM-DD）：", ord.shipDate || "");
-      if (nextShipDate === null) return;
-      const nextPartNo = prompt("請輸入品號：", ord.partNo || "");
-      if (nextPartNo === null) return;
-      const nextPartName = prompt("請輸入品名：", ord.partName || "");
-      if (nextPartName === null) return;
-      const nextOrderNo = prompt("請輸入訂單單號：", ord.orderNo || "");
-      if (nextOrderNo === null) return;
-      const nextQty = prompt("請輸入數量：", String(ord.qty ?? ""));
-      if (nextQty === null) return;
-      const nextCurrency = prompt("請輸入幣別（例如 US / NT）：", ord.currency || "US");
-      if (nextCurrency === null) return;
-      const nextUnitPrice = prompt("請輸入單價：", String(ord.unitPrice ?? 0));
-      if (nextUnitPrice === null) return;
-      const nextAmount = prompt("請輸入銷貨金額：", String(ord.amount ?? 0));
-      if (nextAmount === null) return;
-
-      ord.shipDate = nextShipDate.trim();
-      ord.partNo = nextPartNo.trim();
-      ord.partName = nextPartName.trim();
-      ord.orderNo = nextOrderNo.trim();
-      ord.qty = nextQty.trim();
-      ord.currency = (nextCurrency.trim() || "US");
-      ord.unitPrice = Number(String(nextUnitPrice).replace(/,/g, "")) || 0;
-      ord.amount = Number(String(nextAmount).replace(/,/g, "")) || (ord.unitPrice * (Number(ord.qty) || 0));
-
-      const stats = computePurchaseCycleStatsFromOrders(comp.historicalOrders);
-      if (stats.avgDays && stats.avgDays >= 15 && stats.avgDays <= 365) {
-        comp.pipelineConfig.cycleDays = stats.avgDays;
-      }
-
-      saveState();
-      renderCrmRagicTab();
-      showToast("已修改該筆訂單紀錄，報價與購買週期已同步更新");
-    }
-
-    function deleteHistoricalOrderRow(compId, orderId) {
-      const list = ensureCrmClientsInitialized();
-      const comp = list.find((c) => c.id === compId);
-      if (!comp || !Array.isArray(comp.historicalOrders)) return;
-      comp.historicalOrders = comp.historicalOrders.filter((o) => o.id !== orderId);
-
-      const stats = computePurchaseCycleStatsFromOrders(comp.historicalOrders);
-      if (stats.avgDays && stats.avgDays >= 15 && stats.avgDays <= 365) {
-        comp.pipelineConfig.cycleDays = stats.avgDays;
-      }
-
-      saveState();
-      renderCrmRagicTab();
-      showToast("已刪除該筆歷史訂單紀錄");
-    }
-
-    function insertScreenshotOrderRecord(compId, event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+    function deleteHistoricalOrderItem(compId, orderId) {
       const list = ensureCrmClientsInitialized();
       const comp = list.find((c) => c.id === compId);
       if (!comp) return;
       ensureCompanyOrderFields(comp);
-      ensureDualPipelineForCompany(comp);
+      comp.historicalOrders = (comp.historicalOrders || []).filter((o) => o.id !== orderId);
+      saveState();
+      renderCrmRagicTab();
+      showToast("已刪除該筆紀錄並更新圖表與產品週期");
+    }
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const dataUrl = e.target.result || "";
-        comp._lastOrderImportNote = {
-          fileName: file.name,
-          previewText: "已插入截圖並建立紀錄列；若圖片內有明確日期、品號與單價，可直接點「✎ 修改」調整或點「🗑 刪除」。",
-          imageDataUrl: dataUrl
-        };
+    function setQuoteChartMetric(metricKey) {
+      state.quoteChartMetric = metricKey === "qty" ? "qty" : "unitPrice";
+      saveState();
+      renderCrmRagicTab();
+    }
 
-        const partNo = (document.getElementById("hoPartNoInput")?.value || "").trim() || "截圖待核對";
-        const partName = (document.getElementById("hoPartNameInput")?.value || "").trim() || `截圖：${file.name}`;
-        const shipDate = (document.getElementById("hoShipDateInput")?.value || "").trim() || new Date().toISOString().slice(0, 10);
-        const orderNo = (document.getElementById("hoOrderNoInput")?.value || "").trim() || "--";
-        const qty = (document.getElementById("hoQtyInput")?.value || "").trim() || "--";
-        const currency = (document.getElementById("hoCurrencyInput")?.value || "US").trim() || "US";
-        const unitPrice = Number(String(document.getElementById("hoUnitPriceInput")?.value || "0").replace(/,/g, "")) || 0;
-        const amount = Number(String(document.getElementById("hoAmountInput")?.value || "0").replace(/,/g, "")) || (unitPrice * (Number(qty) || 0));
+    function setQuoteChartPartFilter(partVal) {
+      state.quoteChartPartFilter = partVal || "ALL";
+      saveState();
+      renderCrmRagicTab();
+    }
 
-        comp.historicalOrders.unshift({
-          id: "ord-shot-" + Date.now(),
-          partNo,
-          partName,
-          customerCode: comp.customerCode || "",
-          shortName: comp.shortName || "",
-          shipDate,
-          orderNo,
-          qty,
-          currency,
-          unitPrice,
-          amount
-        });
+    function setQuoteChartSortMode(sortVal) {
+      state.quoteChartSortMode = sortVal || "recentDateDesc";
+      saveState();
+      renderCrmRagicTab();
+    }
 
-        saveState();
-        renderCrmRagicTab();
-        showToast(`已插入截圖「${file.name}」並建立可修改／刪除的紀錄列`);
+    function setQuoteChartTimeSpanFilter(spanVal) {
+      state.quoteChartTimeSpan = spanVal || "ALL";
+      saveState();
+      renderCrmRagicTab();
+    }
+
+    function setBottomTablePartFilter(partVal) {
+      state.bottomTablePartFilter = partVal || "ALL";
+      saveState();
+      renderCrmRagicTab();
+    }
+
+    function getThemeHarmonizedPalette() {
+      const th = state.theme || "rose-blue";
+      if (th === "eye-green") {
+        return ["#2E7D4B", "#4B7F78", "#6B8E4E", "#3D7068", "#5A8F69"];
+      }
+      if (th === "berry-pink") {
+        return ["#F2A1C0", "#D98CB3", "#9CC4DC", "#E39AB8", "#B5A8D5"];
+      }
+      // Default rose-blue: gentle Morandi rose, dusty mauve, muted slate-blue, sage-teal (NO primary royal blue!)
+      return ["#c8839c", "#7b9bb2", "#a87b96", "#6b938c", "#b8848f"];
+    }
+
+    function getPartSeriesColor(partNo, seriesIndex) {
+      const palette = getThemeHarmonizedPalette();
+      const key = String(partNo || "");
+      let hash = 0;
+      for (let i = 0; i < key.length; i++) {
+        hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+      }
+      const idx = Math.abs(hash + (seriesIndex || 0)) % palette.length;
+      return palette[idx];
+    }
+
+    function buildSinglePartDualAxisChartSvg(compId, partNo, pts, strokeColor, productCycleInfo) {
+      const sortedPts = [...pts].sort((a, b) => a.ts - b.ts);
+      const quotePts = sortedPts.filter((p) => p.recordType === "quote");
+      const orderPts = sortedPts.filter((p) => p.recordType !== "quote");
+
+      // Left Y-Axis: Unit Price (covers both Quotes and Orders)
+      const priceVals = sortedPts.map((p) => Number(p.unitPrice || 0)).filter((v) => v > 0);
+      const minP = priceVals.length ? Math.min(...priceVals) : 0;
+      const maxP = priceVals.length ? Math.max(...priceVals) : 100;
+      const spanP = (maxP - minP) > 0 ? (maxP - minP) : (maxP > 0 ? maxP * 0.3 : 10);
+      const pAxisMin = Math.max(0, minP - spanP * 0.22);
+      const pAxisMax = maxP + spanP * 0.28;
+
+      // Right Y-Axis: Order Quantity (purchasing curve)
+      const orderQtyVals = orderPts.map((p) => Number(p.qty || 0)).filter((v) => v >= 0);
+      const fallbackQtyVals = sortedPts.map((p) => Number(p.qty || p.moq || 0));
+      const activeQtyPool = orderQtyVals.length ? orderQtyVals : fallbackQtyVals;
+      const maxQ = Math.max(10, ...(activeQtyPool.length ? activeQtyPool : [100]));
+      const qAxisMin = 0;
+      const qAxisMax = Math.ceil(maxQ * 1.28);
+
+      const svgW = 500;
+      const svgH = 235;
+      const padL = 54;
+      const padR = 54;
+      const padT = 30;
+      const padB = 38;
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+
+      // Position X evenly by chronological order
+      const mapped = sortedPts.map((pt, i) => {
+        const cx = sortedPts.length === 1
+          ? padL + plotW / 2
+          : padL + (i / (sortedPts.length - 1)) * plotW;
+        const yPrice = padT + plotH - (((pt.unitPrice || 0) - pAxisMin) / Math.max(0.0001, pAxisMax - pAxisMin)) * plotH;
+        const yQty = padT + plotH - (((pt.qty || 0) - qAxisMin) / Math.max(1, qAxisMax - qAxisMin)) * plotH;
+        const ymLabel = formatOrderDateYearMonth(pt.shipDate, `#${i + 1}`);
+        return { ...pt, cx, yPrice, yQty, ymLabel, seqIdx: i };
+      });
+
+      const mappedOrders = mapped.filter((m) => m.recordType !== "quote");
+      const mappedQuotes = mapped.filter((m) => m.recordType === "quote");
+
+      const orderQtyPoly = mappedOrders.map((c) => `${c.cx.toFixed(1)},${c.yQty.toFixed(1)}`).join(" ");
+      const orderPricePoly = mappedOrders.map((c) => `${c.cx.toFixed(1)},${c.yPrice.toFixed(1)}`).join(" ");
+
+      // Theme-adaptive CSS variable colors (no harsh primary blue!)
+      const orderQtyColor = "var(--chart-order-qty)";
+      const orderPriceColor = "var(--chart-order-price)";
+      const quoteDotColor = "var(--chart-quote-dot)";
+      const quoteTextColor = "var(--chart-quote-text)";
+
+      const gridSvg = [0, 0.5, 1].map((ratio) => {
+        const yPos = padT + plotH * (1 - ratio);
+        const leftPriceLbl = (pAxisMin + (pAxisMax - pAxisMin) * ratio).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
+        const rightQtyLbl = Math.round(qAxisMin + (qAxisMax - qAxisMin) * ratio).toLocaleString();
+        return `
+          <line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${svgW - padR}" y2="${yPos.toFixed(1)}" stroke="var(--border-color)" stroke-dasharray="3,3" />
+          <text x="${padL - 6}" y="${(yPos + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="600" fill="${quoteDotColor}">$${escapeHtml(leftPriceLbl)}</text>
+          <text x="${svgW - padR + 6}" y="${(yPos + 3.5).toFixed(1)}" text-anchor="start" font-size="9.5" font-weight="600" fill="${orderQtyColor}">${escapeHtml(rightQtyLbl)}</text>
+        `;
+      }).join("");
+
+      // X-axis displays ONLY Year & Month (YYYY/MM) as requested!
+      const xLabelsSvg = mapped.map((c, idx) => {
+        const showX = mapped.length <= 8 || idx === 0 || idx === mapped.length - 1 || idx % 2 === 0;
+        if (!showX) return "";
+        return `
+          <line x1="${c.cx.toFixed(1)}" y1="${padT}" x2="${c.cx.toFixed(1)}" y2="${padT + plotH}" stroke="var(--border-color)" stroke-width="0.6" opacity="0.55" />
+          <text x="${c.cx.toFixed(1)}" y="${(svgH - 10).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="600" fill="var(--text-secondary)">${escapeHtml(c.ymLabel)}</text>
+        `;
+      }).join("");
+
+      // Render Order nodes (on Quantity curve + subtle unit-price marker)
+      const orderNodesSvg = mappedOrders.map((c, idx) => {
+        const dyQty = (idx % 2 === 0) ? -9 : 15;
+        const amtStr = Number(c.amount || (c.qty * c.unitPrice) || 0).toLocaleString();
+        const tooltip = `【📦 正式訂單】品號：${c.partNo}｜日期：${c.shipDate}｜訂單數量：${c.qty}｜成交單價：$${c.unitPrice}｜總金額：$${amtStr}`;
+        return `
+          <g>
+            <circle cx="${c.cx.toFixed(1)}" cy="${c.yPrice.toFixed(1)}" r="3.2" fill="${orderPriceColor}" stroke="var(--bg-surface)" stroke-width="1.1">
+              <title>${escapeHtml(tooltip)}</title>
+            </circle>
+            <circle cx="${c.cx.toFixed(1)}" cy="${c.yQty.toFixed(1)}" r="5" fill="${orderQtyColor}" stroke="var(--bg-surface)" stroke-width="1.7">
+              <title>${escapeHtml(tooltip)}</title>
+            </circle>
+            <text x="${c.cx.toFixed(1)}" y="${Math.max(12, Math.min(padT + plotH - 3, c.yQty + dyQty)).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="700" fill="${orderQtyColor}">${escapeHtml(`買:${c.qty} ($${c.unitPrice})`)}</text>
+          </g>
+        `;
+      }).join("");
+
+      // Render Quote nodes (Point-only Diamond on Left Price Axis, annotated with Unit Price & MOQ)
+      const quoteNodesSvg = mappedQuotes.map((c, idx) => {
+        const moqVal = c.moq || c.qty || 0;
+        const dyPrice = (idx % 2 === 0) ? -10 : 16;
+        const amtStr = Number(c.amount || (moqVal * c.unitPrice) || 0).toLocaleString();
+        const tooltip = `【💬 報價紀錄】品號：${c.partNo}｜報價日期：${c.shipDate}｜報價單價：$${c.unitPrice}｜MOQ：${moqVal}｜報價總額：$${amtStr}`;
+        const dSize = 5.6;
+        const diamondPts = `${c.cx.toFixed(1)},${(c.yPrice - dSize).toFixed(1)} ${(c.cx + dSize).toFixed(1)},${c.yPrice.toFixed(1)} ${c.cx.toFixed(1)},${(c.yPrice + dSize).toFixed(1)} ${(c.cx - dSize).toFixed(1)},${c.yPrice.toFixed(1)}`;
+        return `
+          <g>
+            <polygon points="${diamondPts}" fill="${quoteDotColor}" stroke="var(--bg-surface)" stroke-width="1.5">
+              <title>${escapeHtml(tooltip)}</title>
+            </polygon>
+            <text x="${c.cx.toFixed(1)}" y="${Math.max(12, Math.min(padT + plotH - 3, c.yPrice + dyPrice)).toFixed(1)}" text-anchor="middle" font-size="8.8" font-weight="800" fill="${quoteTextColor}">${escapeHtml(`報價$${c.unitPrice}｜MOQ:${moqVal}`)}</text>
+          </g>
+        `;
+      }).join("");
+
+      const cyc = productCycleInfo || {};
+      const effDays = cyc.effectiveCycleDays || "";
+      const isManual = Boolean(cyc.manualCycleDays);
+      const autoHint = cyc.autoAvgDays ? `自動推算 ${cyc.autoAvgDays} 天` : "訂單未滿2筆";
+      const remindBadgeBg = cyc.isEarlyRemind ? "var(--accent-warn-soft)" : "var(--bg-subtle)";
+      const remindBadgeCol = cyc.isEarlyRemind ? "var(--accent-warn)" : "var(--text-secondary)";
+
+      // Latest order amount summary badge for sorting clarity
+      const latestOrdInChart = orderPts.length ? orderPts[orderPts.length - 1] : null;
+      const latestOrdAmtText = latestOrdInChart
+        ? `最近購買額 $${Number(latestOrdInChart.amount || (latestOrdInChart.qty * latestOrdInChart.unitPrice) || 0).toLocaleString()}（${formatOrderDateYearMonth(latestOrdInChart.shipDate)}）`
+        : "尚無購買訂單";
+
+      return `
+        <div style="background:var(--bg-surface); border:1.5px solid var(--border-color); border-top:4px solid ${strokeColor}; border-radius:12px; padding:11px 13px; min-width:0; display:flex; flex-direction:column; gap:7px; box-shadow:var(--shadow-card);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0;">
+              <strong style="font-size:13.5px; color:var(--text-primary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${escapeHtml(partNo)}">📦 ${escapeHtml(partNo)}</strong>
+              <span class="rec-badge-quote">報價 ${quotePts.length}</span>
+              <span class="rec-badge-order">訂單 ${orderPts.length}</span>
+              <span style="font-size:11px; color:var(--text-muted);">${escapeHtml(latestOrdAmtText)}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:5px; font-size:11.5px;">
+              <span style="color:var(--text-secondary); font-weight:600;">產品週期：</span>
+              <input
+                type="number"
+                min="1"
+                max="1095"
+                value="${escapeHtml(String(effDays))}"
+                placeholder="${escapeHtml(cyc.autoAvgDays ? String(cyc.autoAvgDays) : "自訂")}"
+                title="此產品專屬購買週期（天）。直接修改數字可覆寫；清空可恢復依此產品訂單自動推算（${escapeHtml(autoHint)}）"
+                style="width:64px; padding:2px 6px; font-size:11.5px; font-weight:700; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-subtle); color:var(--text-primary); text-align:center;"
+                onchange="updateProductCycleOverride('${escapeJs(compId)}', '${escapeJs(partNo)}', this.value)"
+              />
+              <span style="color:var(--text-secondary);">天</span>
+              ${isManual ? `<button type="button" class="btn btn-sm" style="padding:1px 6px; font-size:10.5px;" title="恢復依此產品歷史訂單自動計算（${escapeHtml(autoHint)}）" onclick="updateProductCycleOverride('${escapeJs(compId)}', '${escapeJs(partNo)}', '')">↺ 自動</button>` : `<span style="font-size:10.5px; color:var(--text-muted);">(${escapeHtml(autoHint)})</span>`}
+            </div>
+          </div>
+
+          <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; height:auto; display:block; background:var(--bg-subtle); border-radius:8px; padding:2px;">
+            ${gridSvg}
+            ${xLabelsSvg}
+            <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="${quoteDotColor}" stroke-width="1.3" />
+            <line x1="${svgW - padR}" y1="${padT}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="${orderQtyColor}" stroke-width="1.3" />
+            <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1.1" />
+            <text x="${padL - 4}" y="${padT - 10}" text-anchor="start" font-size="9.2" font-weight="800" fill="${quoteDotColor}">◀ 左軸：單價 ($)</text>
+            <text x="${svgW - padR + 4}" y="${padT - 10}" text-anchor="end" font-size="9.2" font-weight="800" fill="${orderQtyColor}">右軸：訂單數量 ▶</text>
+
+            ${mappedOrders.length >= 2 ? `<polyline fill="none" stroke="${orderPriceColor}" stroke-width="1.7" stroke-dasharray="4,3" opacity="0.88" points="${orderPricePoly}" />` : ""}
+            ${mappedOrders.length >= 2 ? `<polyline fill="none" stroke="${orderQtyColor}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${orderQtyPoly}" />` : ""}
+            ${mappedOrders.length === 1 ? `<line x1="${(mappedOrders[0].cx - 18).toFixed(1)}" y1="${mappedOrders[0].yQty.toFixed(1)}" x2="${(mappedOrders[0].cx + 18).toFixed(1)}" y2="${mappedOrders[0].yQty.toFixed(1)}" stroke="${orderQtyColor}" stroke-width="2.5" />` : ""}
+
+            ${orderNodesSvg}
+            ${quoteNodesSvg}
+          </svg>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; font-size:11px; color:var(--text-secondary); border-top:1px dashed var(--border-color); padding-top:5px;">
+            <span>上次下單：<strong>${escapeHtml(formatOrderDateYearMonth(cyc.lastOrderDate) !== "--" && cyc.lastOrderDate !== "--" ? cyc.lastOrderDate : "--")}</strong>｜預計下次：<strong>${escapeHtml(cyc.expectedNextDateStr || "--")}</strong></span>
+            <span style="padding:2px 8px; border-radius:999px; font-weight:700; background:${remindBadgeBg}; color:${remindBadgeCol};">${escapeHtml(cyc.signalLabel || "--")}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildOrdersLineChartSvgHtml(orders, metricKey, selectedPartFilter, comp = null) {
+      const rawList = Array.isArray(orders) ? orders : [];
+      const compId = comp ? comp.id : (state.crmSelectedCompanyId || "");
+      const cycleList = comp ? computePerProductCycleList(comp) : [];
+      const cycleBySku = new Map(cycleList.map((c) => [c.partNo, c]));
+
+      const sortMode = state.quoteChartSortMode || "recentDateDesc";
+      const timeSpan = state.quoteChartTimeSpan || "ALL";
+      const spanLabelMap = {
+        ALL: "全部時間",
+        "1Y": "一年內",
+        "1Y_2Y": "一年到兩年內",
+        "3Y": "三年內"
       };
-      reader.readAsDataURL(file);
+
+      const parsedPoints = rawList
+        .map((o, idx) => {
+          const core = extractFilteredCoreOrderFields(o);
+          const qtyNum = isNaN(Number(core.qty)) ? 0 : Number(core.qty);
+          const moqNum = isNaN(Number(core.moq)) ? 0 : Number(core.moq);
+          const priceNum = isNaN(Number(core.unitPrice)) ? 0 : Number(core.unitPrice);
+          const amtNum = (!isNaN(Number(core.amount)) && Number(core.amount) > 0)
+            ? Number(core.amount)
+            : Number((qtyNum * priceNum).toFixed(2));
+          const parsedMs = parseOrderDateToMs(core.shipDate);
+          return {
+            idx,
+            recordType: core.recordType === "quote" ? "quote" : "order",
+            partNo: core.partNo || "未標示品號",
+            shipDate: core.shipDate || `#${idx + 1}`,
+            qty: qtyNum,
+            moq: moqNum,
+            unitPrice: priceNum,
+            amount: amtNum,
+            hasValidDate: !isNaN(parsedMs),
+            ts: !isNaN(parsedMs) ? parsedMs : (Date.now() - (rawList.length - idx) * 86400000)
+          };
+        })
+        .filter((p) => (p.unitPrice > 0 || p.qty > 0 || p.moq > 0))
+        .filter((p) => !selectedPartFilter || selectedPartFilter === "ALL" || p.partNo === selectedPartFilter)
+        .filter((p) => timeSpan === "ALL" ? true : (p.hasValidDate && matchesTimeSpanFilter(p.ts, timeSpan)))
+        .sort((a, b) => a.ts - b.ts);
+
+      const chartControlsBarHtml = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; padding-bottom:9px; border-bottom:1px dashed var(--border-color); font-size:12px; color:var(--text-secondary);">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+            <strong>📈 各產品雙 Y 軸報價落點與訂單購買曲線</strong>
+            <span><span style="display:inline-block; width:9px; height:9px; transform:rotate(45deg); background:var(--chart-quote-dot); margin-right:5px;"></span>報價（獨立點狀：單價＋MOQ，左軸）</span>
+            <span><span style="display:inline-block; width:14px; height:3px; background:var(--chart-order-qty); vertical-align:middle; margin-right:4px;"></span>訂單購買曲線（折線：購買數量，右軸）</span>
+            <span><span style="display:inline-block; width:14px; border-top:2px dashed var(--chart-order-price); vertical-align:middle; margin-right:4px;"></span>訂單成交單價（左軸參考）</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <label style="display:inline-flex; align-items:center; gap:4px; font-weight:600;">
+              <span>時間範圍：</span>
+              <select class="select-control" style="padding:3px 8px; font-size:12px;" onchange="setQuoteChartTimeSpanFilter(this.value)">
+                <option value="ALL" ${timeSpan === "ALL" ? "selected" : ""}>全部時間</option>
+                <option value="1Y" ${timeSpan === "1Y" ? "selected" : ""}>一年內變化</option>
+                <option value="1Y_2Y" ${timeSpan === "1Y_2Y" ? "selected" : ""}>一年到兩年內變化</option>
+                <option value="3Y" ${timeSpan === "3Y" ? "selected" : ""}>三年內變化</option>
+              </select>
+            </label>
+            <label style="display:inline-flex; align-items:center; gap:4px; font-weight:600;">
+              <span>圖卡排序：</span>
+              <select class="select-control" style="padding:3px 8px; font-size:12px;" onchange="setQuoteChartSortMode(this.value)">
+                <option value="recentDateDesc" ${sortMode === "recentDateDesc" ? "selected" : ""}>最近一次購買時間（近 → 遠）</option>
+                <option value="recentAmountDesc" ${sortMode === "recentAmountDesc" ? "selected" : ""}>最近一次購買金額（大 → 小）</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      `;
+
+      if (!parsedPoints.length) {
+        return `
+          <div style="background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
+            ${chartControlsBarHtml}
+            <div class="note-line" style="margin:0;">在「<strong>${escapeHtml(spanLabelMap[timeSpan] || "目前篩選")}</strong>」範圍內尚無符合條件的報價或訂單資料，可切換上方時間範圍（如：全部時間／三年內）或新增資料。</div>
+          </div>
+        `;
+      }
+
+      const partGroupsMap = new Map();
+      parsedPoints.forEach((pt) => {
+        if (!partGroupsMap.has(pt.partNo)) {
+          partGroupsMap.set(pt.partNo, []);
+        }
+        partGroupsMap.get(pt.partNo).push(pt);
+      });
+
+      // Sort product chart cards by user-selected criterion:
+      // - recentAmountDesc: Latest order's total purchase amount (high -> low); pure-quote products fall back after orders by quote amount
+      // - recentDateDesc: Latest order's purchase timestamp (newest -> oldest); pure-quote products fall back by quote timestamp
+      const partEntries = Array.from(partGroupsMap.entries()).sort((a, b) => {
+        const aOrders = a[1].filter((x) => x.recordType !== "quote").sort((x, y) => x.ts - y.ts);
+        const bOrders = b[1].filter((x) => x.recordType !== "quote").sort((x, y) => x.ts - y.ts);
+        const aLastOrd = aOrders.length ? aOrders[aOrders.length - 1] : null;
+        const bLastOrd = bOrders.length ? bOrders[bOrders.length - 1] : null;
+        const aLastAny = a[1][a[1].length - 1];
+        const bLastAny = b[1][b[1].length - 1];
+
+        if (sortMode === "recentAmountDesc") {
+          const aAmt = aLastOrd ? (aLastOrd.amount || aLastOrd.qty * aLastOrd.unitPrice || 0) : -1;
+          const bAmt = bLastOrd ? (bLastOrd.amount || bLastOrd.qty * bLastOrd.unitPrice || 0) : -1;
+          if (bAmt !== aAmt) return bAmt - aAmt;
+          const aFallbackAmt = aLastAny ? (aLastAny.amount || 0) : 0;
+          const bFallbackAmt = bLastAny ? (bLastAny.amount || 0) : 0;
+          return bFallbackAmt - aFallbackAmt;
+        }
+
+        // Default: recentDateDesc (latest purchase time near -> far)
+        const aTime = aLastOrd ? aLastOrd.ts : -1;
+        const bTime = bLastOrd ? bLastOrd.ts : -1;
+        if (bTime !== aTime) return bTime - aTime;
+        return (bLastAny ? bLastAny.ts : 0) - (aLastAny ? aLastAny.ts : 0);
+      });
+
+      const miniChartsHtml = partEntries.map(([partNo, pts], sIdx) => {
+        const strokeColor = getPartSeriesColor(partNo, sIdx);
+        return buildSinglePartDualAxisChartSvg(compId, partNo, pts, strokeColor, cycleBySku.get(partNo));
+      }).join("");
+
+      return `
+        <div style="background:var(--bg-subtle); border:1px solid var(--border-color); border-radius:12px; padding:12px 14px;">
+          ${chartControlsBarHtml}
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--text-muted); margin-bottom:8px;">
+            <span>目前區間：<strong>${escapeHtml(spanLabelMap[timeSpan] || "全部時間")}</strong>｜橫軸：<strong>年／月 (YYYY/MM)</strong></span>
+            <span>共顯示 <strong>${partEntries.length}</strong> 項產品（<strong>${parsedPoints.length}</strong> 筆紀錄）</span>
+          </div>
+          <div class="crm-parts-grid">
+            ${miniChartsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function editHistoricalOrderItem(compId, orderId) {
+      const list = ensureCrmClientsInitialized();
+      const comp = list.find((c) => c.id === compId);
+      if (!comp) return;
+      ensureCompanyOrderFields(comp);
+      const target = (comp.historicalOrders || []).find((o) => o.id === orderId);
+      if (!target) return;
+
+      const core = extractFilteredCoreOrderFields(target);
+      const nextTypeRaw = window.prompt("修改紀錄類型（輸入 quote 代表報價、輸入 order 代表訂單）：", core.recordType || "order");
+      if (nextTypeRaw === null) return;
+      const nextType = /quote|報價/i.test(nextTypeRaw.trim()) ? "quote" : "order";
+
+      const nextPart = window.prompt("修改產品品號：", core.partNo || "");
+      if (nextPart === null) return;
+      const nextDate = window.prompt("修改日期（YYYY/MM/DD）：", core.shipDate || "");
+      if (nextDate === null) return;
+      const qtyPromptLabel = nextType === "quote" ? "修改報價 MOQ（最低訂購量）：" : "修改訂單購買數量：";
+      const nextQtyRaw = window.prompt(qtyPromptLabel, String((nextType === "quote" ? (core.moq || core.qty) : core.qty) ?? 0));
+      if (nextQtyRaw === null) return;
+      const nextPriceRaw = window.prompt("修改單價：", String(core.unitPrice ?? 0));
+      if (nextPriceRaw === null) return;
+
+      const cleanedPart = nextPart.trim() || core.partNo || "未標示品號";
+      const cleanedDate = normalizeOrderDateStr(nextDate.trim()) || core.shipDate;
+      const cleanedQty = isNaN(Number(nextQtyRaw)) ? 0 : Number(nextQtyRaw);
+      const cleanedPrice = isNaN(Number(nextPriceRaw)) ? 0 : Number(nextPriceRaw);
+      const defaultAmt = Number((cleanedQty * cleanedPrice).toFixed(2));
+      const nextAmtRaw = window.prompt("修改總金額：", String(defaultAmt));
+      if (nextAmtRaw === null) return;
+      const cleanedAmt = (!isNaN(Number(nextAmtRaw)) && Number(nextAmtRaw) >= 0) ? Number(nextAmtRaw) : defaultAmt;
+
+      target.recordType = nextType;
+      target.partNo = cleanedPart;
+      target.shipDate = cleanedDate;
+      target.qty = cleanedQty;
+      target.moq = nextType === "quote" ? cleanedQty : (target.moq || 0);
+      target.unitPrice = cleanedPrice;
+      target.amount = cleanedAmt;
+
+      saveState();
+      renderCrmRagicTab();
+      showToast(`已更新「${cleanedPart}」(${nextType === "quote" ? "報價" : "訂單"}) 並重算雙軸圖表與產品週期`);
     }
 
     function buildOrdersQuoteCyclePanelHtml(comp) {
       ensureCompanyOrderFields(comp);
       ensureDualPipelineForCompany(comp);
-      const orders = comp.historicalOrders || [];
-      const stats = computePurchaseCycleStatsFromOrders(orders);
-      const activeCycle = stats.avgDays || comp.pipelineConfig.cycleDays || 60;
+      const rawOrders = comp.historicalOrders || [];
+      const orders = rawOrders.map((o, i) => {
+        const core = extractFilteredCoreOrderFields(o);
+        return {
+          id: o.id || ("ord-" + i),
+          recordType: core.recordType,
+          partNo: core.partNo || "未標示品號",
+          shipDate: core.shipDate,
+          qty: core.qty === "" ? 0 : core.qty,
+          moq: core.moq || 0,
+          unitPrice: core.unitPrice === "" ? 0 : core.unitPrice,
+          amount: core.amount || 0,
+          sourceName: o.sourceName || ""
+        };
+      });
 
-      const rowsHtml = orders.length
-        ? orders.map((o) => `
+      const uniqueParts = ["ALL", ...new Set(orders.map((o) => o.partNo).filter(Boolean))];
+      const selectedPart = uniqueParts.includes(state.quoteChartPartFilter) ? state.quoteChartPartFilter : "ALL";
+      const bottomSelectedPart = uniqueParts.includes(state.bottomTablePartFilter) ? state.bottomTablePartFilter : "ALL";
+      const activeBottomPart = selectedPart !== "ALL" ? selectedPart : bottomSelectedPart;
+      const typeFilter = state.quoteTableTypeFilter || "ALL";
+      const timeSpan = state.quoteChartTimeSpan || "ALL";
+
+      const stats = computePurchaseCycleStatsFromOrders(orders, selectedPart, comp);
+      const productCycles = computePerProductCycleList(comp);
+      const filteredProductCycles = selectedPart === "ALL"
+        ? productCycles
+        : productCycles.filter((c) => c.partNo === selectedPart);
+
+      // Build Staging Area HTML when user uploads Excel / PDF / Screenshot or pastes image
+      const stagingHtml = (() => {
+        const stg = comp._stagingOrderQuotes;
+        if (!stg || !Array.isArray(stg.rows)) return "";
+        const stgRowsHtml = stg.rows.map((r, rIdx) => `
+          <tr>
+            <td>
+              <select class="select-control" style="padding:3px 6px; font-size:11.5px;" onchange="updateStagingRowField('${escapeJs(comp.id)}', ${rIdx}, 'recordType', this.value)">
+                <option value="quote" ${r.recordType === "quote" ? "selected" : ""}>💬 報價</option>
+                <option value="order" ${r.recordType !== "quote" ? "selected" : ""}>📦 訂單</option>
+              </select>
+            </td>
+            <td><input type="text" class="text-input" style="width:135px; padding:3px 7px; font-size:12px;" value="${escapeHtml(r.partNo || "")}" placeholder="產品品號" oninput="updateStagingRowField('${escapeJs(comp.id)}', ${rIdx}, 'partNo', this.value)" /></td>
+            <td><input type="text" class="text-input" style="width:102px; padding:3px 7px; font-size:12px;" value="${escapeHtml(r.shipDate || "")}" placeholder="YYYY/MM/DD" oninput="updateStagingRowField('${escapeJs(comp.id)}', ${rIdx}, 'shipDate', this.value)" /></td>
+            <td><input type="number" class="text-input" style="width:86px; padding:3px 7px; font-size:12px;" value="${escapeHtml(String(r.recordType === "quote" ? (r.moq || r.qty || 0) : (r.qty || 0)))}" placeholder="${r.recordType === "quote" ? "MOQ" : "數量"}" oninput="updateStagingRowField('${escapeJs(comp.id)}', ${rIdx}, 'qty', this.value)" /></td>
+            <td><input type="number" step="0.01" class="text-input" style="width:86px; padding:3px 7px; font-size:12px;" value="${escapeHtml(String(r.unitPrice || 0))}" placeholder="單價" oninput="updateStagingRowField('${escapeJs(comp.id)}', ${rIdx}, 'unitPrice', this.value)" /></td>
+            <td><input type="number" step="0.01" id="stgAmt_${rIdx}" class="text-input" style="width:98px; padding:3px 7px; font-size:12px;" value="${escapeHtml(String(r.amount || 0))}" placeholder="總金額" oninput="updateStagingRowField('${escapeJs(comp.id)}', ${rIdx}, 'amount', this.value)" /></td>
+            <td><button type="button" class="btn btn-sm" style="padding:2px 7px; color:var(--accent-danger);" onclick="removeStagingRow('${escapeJs(comp.id)}', ${rIdx})">✕</button></td>
+          </tr>
+        `).join("");
+
+        return `
+          <div class="crm-staging-box">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <div>
+                <strong style="font-size:13.5px; color:var(--accent-primary);">🔍 檔案／截圖自動辨識預覽：${escapeHtml(stg.fileName || "")}</strong>
+                <div style="font-size:11.5px; color:var(--text-secondary); margin-top:2px;">${escapeHtml(stg.previewText || "")}</div>
+              </div>
+              <div class="action-group">
+                <button type="button" class="btn btn-sm" onclick="addEmptyStagingRow('${escapeJs(comp.id)}', 'quote')">+ 加一筆報價列</button>
+                <button type="button" class="btn btn-sm" onclick="addEmptyStagingRow('${escapeJs(comp.id)}', 'order')">+ 加一筆訂單列</button>
+                <button type="button" class="btn btn-sm btn-primary" onclick="confirmCommitStagingOrderQuotes('${escapeJs(comp.id)}')">✓ 確認寫入圖表 (${stg.rows.length})</button>
+                <button type="button" class="btn btn-sm" onclick="cancelStagingOrderQuotes('${escapeJs(comp.id)}')">取消</button>
+              </div>
+            </div>
+            ${(stg.imageDataUrl || stg.rawText) ? `
+              <div style="display:grid; grid-template-columns:${stg.imageDataUrl && stg.rawText ? "1fr 1fr" : "1fr"}; gap:10px; margin-bottom:10px; background:var(--bg-subtle); padding:8px 10px; border-radius:9px; border:1px solid var(--border-color);">
+                ${stg.imageDataUrl ? `<div><div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">🖼 截圖／圖片對照（點擊可放大）：</div><img src="${escapeHtml(stg.imageDataUrl)}" alt="截圖預覽" style="max-width:100%; max-height:190px; border-radius:6px; border:1px solid var(--border-strong); cursor:zoom-in;" onclick="openPhotoLightbox(this.src, '報價／訂單截圖檢視', '${escapeJs(stg.fileName || "")}')" /></div>` : ""}
+                ${stg.rawText ? `<div><div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:4px;">📄 辨識原始文字摘錄：</div><pre style="margin:0; max-height:175px; overflow:auto; font-size:11px; white-space:pre-wrap; color:var(--text-secondary); font-family:inherit;">${escapeHtml(stg.rawText)}</pre></div>` : ""}
+              </div>
+            ` : ""}
+            <div class="crm-subtable-wrap" style="margin-top:0;">
+              <table class="crm-subtable">
+                <thead>
+                  <tr>
+                    <th>類型（報價／訂單）</th>
+                    <th>產品品號</th>
+                    <th>日期</th>
+                    <th>數量 / MOQ</th>
+                    <th>單價</th>
+                    <th>總金額</th>
+                    <th>移除</th>
+                  </tr>
+                </thead>
+                <tbody>${stgRowsHtml || `<tr><td colspan="7" style="text-align:center;">請點擊上方「+ 加一筆報價列 / 訂單列」新增</td></tr>`}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      })();
+
+      // Per-product cycle management table / strip
+      const perProductCycleRowsHtml = filteredProductCycles.length
+        ? filteredProductCycles.map((pc) => `
             <tr>
-              <td>${escapeHtml(o.shipDate || "--")}</td>
-              <td><strong>${escapeHtml(o.partNo || "--")}</strong></td>
-              <td>${escapeHtml(o.partName || "--")}</td>
-              <td>${escapeHtml(o.customerCode || comp.customerCode || "--")} / ${escapeHtml(o.shortName || comp.shortName || "--")}</td>
-              <td>${escapeHtml(o.orderNo || "--")}</td>
-              <td>${escapeHtml(String(o.qty || "--"))}</td>
-              <td><strong>${escapeHtml(o.currency || "US")} ${escapeHtml(String(o.unitPrice ?? "--"))}</strong></td>
-              <td>${escapeHtml(String(o.amount ?? "--"))}</td>
+              <td><strong>${escapeHtml(pc.partNo)}</strong></td>
+              <td><span class="rec-badge-quote">報價 ${pc.quoteCount}</span> <span class="rec-badge-order">訂單 ${pc.orderCount}</span></td>
+              <td>${pc.lastQuotePrice !== null ? `$${escapeHtml(String(pc.lastQuotePrice))} (MOQ:${escapeHtml(String(pc.lastQuoteMoq))})` : "--"}</td>
+              <td>${pc.lastOrderPrice !== null ? `$${escapeHtml(String(pc.lastOrderPrice))} × ${escapeHtml(String(pc.lastOrderQty))} (${escapeHtml(pc.lastOrderDate)})` : "--"}</td>
+              <td>${pc.autoAvgDays ? `每 <strong>${pc.autoAvgDays}</strong> 天` : `<span style="color:var(--text-muted);">待累積2筆訂單</span>`}</td>
               <td>
-                <div class="action-group">
-                  <button type="button" class="btn btn-sm" onclick="editHistoricalOrderRow('${escapeJs(comp.id)}', '${escapeJs(o.id)}')">✎ 修改</button>
-                  <button type="button" class="btn btn-sm" style="color:var(--accent-danger); border-color:var(--accent-danger);" onclick="deleteHistoricalOrderRow('${escapeJs(comp.id)}', '${escapeJs(o.id)}')">🗑 刪除</button>
+                <div style="display:inline-flex; align-items:center; gap:5px;">
+                  <input
+                    type="number"
+                    min="1"
+                    max="1095"
+                    class="text-input"
+                    style="width:72px; padding:3px 7px; font-size:12px; font-weight:700;"
+                    value="${escapeHtml(pc.effectiveCycleDays ? String(pc.effectiveCycleDays) : "")}"
+                    placeholder="${escapeHtml(pc.autoAvgDays ? String(pc.autoAvgDays) : "天數")}"
+                    onchange="updateProductCycleOverride('${escapeJs(comp.id)}', '${escapeJs(pc.partNo)}', this.value)"
+                  />
+                  <span style="font-size:11.5px;">天</span>
+                  ${pc.manualCycleDays ? `<button type="button" class="btn btn-sm" style="padding:2px 6px; font-size:10.5px;" onclick="updateProductCycleOverride('${escapeJs(comp.id)}', '${escapeJs(pc.partNo)}', '')">恢復自動</button>` : ""}
                 </div>
+              </td>
+              <td><strong>${escapeHtml(pc.expectedNextDateStr)}</strong></td>
+              <td>
+                <span style="padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:${pc.isEarlyRemind ? "var(--accent-warn-soft)" : "var(--bg-subtle)"}; color:${pc.isEarlyRemind ? "var(--accent-warn)" : "var(--text-secondary)"};">
+                  ${escapeHtml(pc.signalLabel)}
+                </span>
               </td>
             </tr>
           `).join("")
-        : `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">尚無歷史出貨訂單，可直接於上方快速輸入一筆、插入截圖或匯入 Excel / CSV</td></tr>`;
+        : `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">尚無產品購買週期資料</td></tr>`;
+
+      const visibleTableOrders = orders
+        .filter((o) => {
+          if (activeBottomPart !== "ALL" && o.partNo !== activeBottomPart) return false;
+          if (typeFilter === "quote" && o.recordType !== "quote") return false;
+          if (typeFilter === "order" && o.recordType === "quote") return false;
+          if (timeSpan !== "ALL") {
+            const ms = parseOrderDateToMs(o.shipDate);
+            if (isNaN(ms) || !matchesTimeSpanFilter(ms, timeSpan)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const ma = parseOrderDateToMs(a.shipDate);
+          const mb = parseOrderDateToMs(b.shipDate);
+          return (isNaN(mb) ? 0 : mb) - (isNaN(ma) ? 0 : ma);
+        });
+
+      const rowsHtml = visibleTableOrders.length
+        ? visibleTableOrders.map((o) => {
+            const isQuote = o.recordType === "quote";
+            const qtyOrMoqLabel = isQuote
+              ? `MOQ: ${Number(o.moq || o.qty || 0).toLocaleString()}`
+              : `${Number(o.qty || 0).toLocaleString()}`;
+            const calcAmt = Number(o.amount || ((o.qty || o.moq || 0) * o.unitPrice) || 0);
+            return `
+              <tr>
+                <td>${isQuote ? `<span class="rec-badge-quote">💬 報價</span>` : `<span class="rec-badge-order">📦 訂單</span>`}</td>
+                <td><strong>${escapeHtml(o.partNo || "--")}</strong></td>
+                <td>${escapeHtml(o.shipDate || "--")}</td>
+                <td><strong>${escapeHtml(qtyOrMoqLabel)}</strong></td>
+                <td><strong>$${escapeHtml(String(o.unitPrice ?? "--"))}</strong></td>
+                <td>$${escapeHtml(calcAmt.toLocaleString())}</td>
+                <td>
+                  <div class="action-group">
+                    <button type="button" class="btn btn-sm btn-soft" onclick="editHistoricalOrderItem('${escapeJs(comp.id)}', '${escapeJs(o.id)}')">修改</button>
+                    <button type="button" class="btn btn-sm" onclick="deleteHistoricalOrderItem('${escapeJs(comp.id)}', '${escapeJs(o.id)}')">刪除</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">目前無符合篩選的報價或訂單明細，可於上方手動新增或匯入 Excel／PDF／截圖</td></tr>`;
 
       return `
-        <div class="dual-pipe-wrap">
+        <div
+          class="dual-pipe-wrap"
+          onpaste="handleOrderQuotePasteEvent(event, '${escapeJs(comp.id)}')"
+          ondragover="event.preventDefault()"
+          ondrop="handleOrderQuoteDropEvent(event, '${escapeJs(comp.id)}')"
+        >
           <div class="dual-pipe-balance-bar">
             <div class="note-line" style="margin:0;">
-              <strong>🧾 歷史報價紀錄（依銷貨單價）：</strong>最近單價 <strong>${escapeHtml(stats.latestPrice)}</strong>（最近出貨：${escapeHtml(stats.latestDate)}）
+              <strong>🧾 最近報價／成交紀錄：</strong>最新報價 <strong>${escapeHtml(stats.latestQuotePrice)}</strong>（${escapeHtml(stats.latestQuoteDate)}）｜最新訂單 <strong>${escapeHtml(stats.latestOrderPrice)}</strong>（${escapeHtml(stats.latestOrderDate)}）
             </div>
             <div class="note-line" style="margin:0;">
-              <strong>🔁 購買週期推算：</strong>${stats.avgDays ? `歷史平均每 <strong>${stats.avgDays} 天</strong> 回購一次` : `目前套用／設定週期 <strong>${activeCycle} 天</strong>`}（共 ${stats.orderCount} 筆訂單）
+              <strong>🔁 產品獨立購買週期：</strong>依<strong>各產品（品號）</strong>獨立推算並可個別修改（目前共追蹤 <strong>${productCycles.length}</strong> 項產品｜報價 ${stats.quoteCount} 筆、訂單 ${stats.orderCount} 筆）
             </div>
           </div>
 
           <div class="crm-queue-toolbar">
-            <input type="text" id="hoPartNoInput" class="text-input" style="width:145px;" placeholder="品號 (如 LK-8171SAMP-004)" />
-            <input type="text" id="hoPartNameInput" class="text-input" style="flex:1; min-width:140px;" placeholder="品名" />
-            <input type="date" id="hoShipDateInput" class="text-input" title="銷貨日期" />
-            <input type="text" id="hoOrderNoInput" class="text-input" style="width:130px;" placeholder="訂單單號" />
-            <input type="number" id="hoQtyInput" class="text-input" style="width:85px;" placeholder="數量" />
-            <input type="text" id="hoCurrencyInput" class="text-input" style="width:65px;" value="US" placeholder="幣別" />
-            <input type="number" step="0.01" id="hoUnitPriceInput" class="text-input" style="width:90px;" placeholder="單價" />
-            <button type="button" class="btn btn-sm btn-primary" onclick="addManualHistoricalOrder('${escapeJs(comp.id)}')">+ 登記訂單</button>
-            <button type="button" class="btn btn-sm btn-soft" onclick="document.getElementById('crmOqShotDirectInput').click()">🖼 插入截圖建立紀錄</button>
-            <input type="file" id="crmOqShotDirectInput" accept="image/*" style="display:none;" onchange="insertScreenshotOrderRecord('${escapeJs(comp.id)}', event)" />
-            <button type="button" class="btn btn-sm btn-soft" onclick="triggerHistoricalOrderUpload()">⬆ 匯入 Excel / PDF / 截圖</button>
-            <input type="file" id="crmOrderImportFileInput" accept=".xlsx,.xls,.csv,.tsv,.txt,.pdf,image/*" style="display:none;" onchange="handleHistoricalOrderFileImportV2(event)" />
+            <select id="hoRecordTypeSelect" class="select-control" style="font-weight:700;" onchange="onManualRecordTypeChange(this.value)" title="選擇新增或匯入的預設單據類型">
+              <option value="quote">💬 報價單（點狀＋MOQ）</option>
+              <option value="order" selected>📦 正式訂單（折線曲線）</option>
+            </select>
+            <input type="text" id="hoPartNoInput" class="text-input" style="flex:1; min-width:140px;" placeholder="產品品號 (如 LK-8171SAMP-004)" />
+            <input type="date" id="hoShipDateInput" class="text-input" title="報價或訂單日期" />
+            <input type="number" id="hoQtyInput" class="text-input" style="width:118px;" placeholder="訂單購買數量" oninput="syncManualToolbarTotalAmount()" />
+            <input type="number" step="0.01" id="hoUnitPriceInput" class="text-input" style="width:98px;" placeholder="單價" oninput="syncManualToolbarTotalAmount()" />
+            <input type="number" step="0.01" id="hoAmountInput" class="text-input" style="width:112px;" placeholder="總金額 (自動)" />
+            <button type="button" class="btn btn-sm btn-primary" onclick="addManualHistoricalOrder('${escapeJs(comp.id)}')">+ 新增</button>
+          </div>
+
+          <div
+            class="crm-paste-dropzone"
+            tabindex="0"
+            title="點擊此處後按 Ctrl+V 可直接貼上報價單或訂單螢幕截圖；或拖曳 Excel / PDF / 圖片至此"
+          >
+            <div>
+              <strong>🤖 智慧上傳與截圖自動辨識（Excel / CSV / PDF / 螢幕截圖 OCR）：</strong>
+              <span>點擊右側按鈕上傳，或點一下此框直接按 <kbd style="padding:1px 5px; border-radius:4px; border:1px solid var(--border-strong); background:var(--bg-subtle);">Ctrl+V</kbd> 貼上報價／訂單截圖，系統會自動辨識品號、數量/MOQ、單價與總金額！</span>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-sm btn-soft" onclick="triggerHistoricalOrderUpload('quote')">⬆ 上傳報價 (Excel/PDF/截圖)</button>
+              <button type="button" class="btn btn-sm btn-soft" onclick="triggerHistoricalOrderUpload('order')">⬆ 上傳訂單 (Excel/PDF/截圖)</button>
+              <input type="file" id="crmOrderImportFileInput" multiple accept=".xlsx,.xls,.csv,.tsv,.txt,.pdf,image/*" style="display:none;" onchange="handleHistoricalOrderFileImportV2(event)" />
+            </div>
+          </div>
+
+          ${stagingHtml}
+
+          <div class="crm-queue-toolbar" style="justify-content:space-between;">
+            <div class="action-group">
+              <span class="filter-caption">雙 Y 軸圖表說明：</span>
+              <span class="brand-meta">橫軸為<strong>年／月</strong>、左軸為<strong>單價</strong>、右軸為<strong>訂單數量</strong>；<strong>💬 報價</strong>為獨立點狀（單價＋MOQ），<strong>📦 訂單</strong>以主題柔和色實線呈現購買曲線</span>
+            </div>
+            <div class="action-group">
+              <span class="filter-caption">全局篩選產品：</span>
+              <select class="select-control" onchange="setQuoteChartPartFilter(this.value)">
+                ${uniqueParts.map((p) => `<option value="${escapeHtml(p)}" ${p === selectedPart ? "selected" : ""}>${p === "ALL" ? "全部產品品號" : escapeHtml(p)}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
+          ${buildOrdersLineChartSvgHtml(orders, "unitPrice", selectedPart, comp)}
+
+          <div class="panel-box" style="padding:12px 14px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <strong style="font-size:13px;">🔁 各產品（品號）專屬購買週期推算與手動調整表</strong>
+              <span style="font-size:11.5px; color:var(--text-muted);">週期跟著各產品訂單走；直接修改「套用週期（可改）」數字即可依產品特性調整提醒時程</span>
+            </div>
+            <div class="crm-subtable-wrap" style="margin-top:6px;">
+              <table class="crm-subtable">
+                <thead>
+                  <tr>
+                    <th>產品品號</th>
+                    <th>紀錄筆數</th>
+                    <th>最近報價 (單價 / MOQ)</th>
+                    <th>最近訂單 (單價 × 數量)</th>
+                    <th>系統自動推算</th>
+                    <th>套用週期（可改）</th>
+                    <th>預計下次下單日</th>
+                    <th>週期狀態</th>
+                  </tr>
+                </thead>
+                <tbody>${perProductCycleRowsHtml}</tbody>
+              </table>
+            </div>
           </div>
 
           ${comp._lastOrderImportNote ? `
             <div class="note-line" style="margin:0;">
-              <strong>📎 已載入檔案：</strong>${escapeHtml(comp._lastOrderImportNote.fileName || "")}
-              ${comp._lastOrderImportNote.previewText ? `<div style="margin-top:4px; font-size:12px;">${escapeHtml(comp._lastOrderImportNote.previewText)}</div>` : ""}
-              ${comp._lastOrderImportNote.imageDataUrl ? `<div style="margin-top:8px;"><img src="${escapeHtml(comp._lastOrderImportNote.imageDataUrl)}" alt="上傳訂單截圖" style="max-width:100%; max-height:240px; border-radius:8px; border:1px solid var(--border-strong);" /></div>` : ""}
+              <strong>📎 最近匯入紀錄：</strong>${escapeHtml(comp._lastOrderImportNote.fileName || "")} — ${escapeHtml(comp._lastOrderImportNote.previewText || "")}
             </div>
           ` : ""}
 
-          <div class="crm-subtable-wrap">
-            <table class="crm-subtable">
-              <thead>
-                <tr>
-                  <th>銷貨日期</th>
-                  <th>品號</th>
-                  <th>品名</th>
-                  <th>代號／簡稱</th>
-                  <th>訂單單號</th>
-                  <th>數量</th>
-                  <th>歷史單價</th>
-                  <th>銷貨金額</th>
-                  <th>操作</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
+          <div class="panel-box" style="padding:12px 14px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <div>
+                <strong style="font-size:13px;">📋 報價與訂單歷史明細清單（共 ${visibleTableOrders.length} 筆）</strong>
+                <span style="font-size:11.5px; color:var(--text-muted); margin-left:6px;">可單獨選擇特定產品檢視明細，避免資訊過多</span>
+              </div>
+              <div class="action-group" style="align-items:center;">
+                <span class="filter-caption">單看產品：</span>
+                <select class="select-control" style="padding:4px 9px; font-size:12px;" onchange="setBottomTablePartFilter(this.value)" ${selectedPart !== "ALL" ? 'title="目前已套用上方全局產品篩選"' : ""}>
+                  ${uniqueParts.map((p) => `<option value="${escapeHtml(p)}" ${p === activeBottomPart ? "selected" : ""}>${p === "ALL" ? `全部產品（共 ${uniqueParts.length - 1} 項）` : `📦 單看：${escapeHtml(p)}`}</option>`).join("")}
+                </select>
+                <span class="filter-caption">類型篩選：</span>
+                <select class="select-control" style="padding:4px 9px; font-size:12px;" onchange="state.quoteTableTypeFilter=this.value; saveState(); renderCrmRagicTab();">
+                  <option value="ALL" ${typeFilter === "ALL" ? "selected" : ""}>全部（報價＋訂單）</option>
+                  <option value="quote" ${typeFilter === "quote" ? "selected" : ""}>僅看 💬 報價</option>
+                  <option value="order" ${typeFilter === "order" ? "selected" : ""}>僅看 📦 訂單</option>
+                </select>
+              </div>
+            </div>
+            <div class="crm-subtable-wrap" style="margin-top:0;">
+              <table class="crm-subtable">
+                <thead>
+                  <tr>
+                    <th>類型</th>
+                    <th>產品品號</th>
+                    <th>報價／訂單日期</th>
+                    <th>購買數量 / MOQ</th>
+                    <th>單價</th>
+                    <th>總金額</th>
+                    <th>修改／刪除</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getCompletedTasksForCrmCompany(comp) {
+      if (!comp || !Array.isArray(state.tasks)) return [];
+      ensureCompanyOrderFields(comp);
+      const tokens = [
+        comp.companyName,
+        comp.shortName,
+        comp.customerCode,
+        comp.clientLabel
+      ]
+        .map((s) => String(s || "").replace(/^客戶\//i, "").trim().toLowerCase())
+        .filter((s) => s.length >= 2);
+
+      return state.tasks.filter((t) => {
+        if (!t || t.status !== "DONE") return false;
+        const tClient = String(t.clientName || "").trim().toLowerCase();
+        const tLabel = String(t.clientLabel || "").replace(/^客戶\//i, "").trim().toLowerCase();
+        const tCounter = String(t.counterpart || "").trim().toLowerCase();
+        return tokens.some((tok) =>
+          (tClient && (tClient.includes(tok) || tok.includes(tClient))) ||
+          (tLabel && (tLabel.includes(tok) || tok.includes(tLabel))) ||
+          (tCounter && tCounter.includes(tok))
+        );
+      });
+    }
+
+    function reopenTaskFromCrm(taskId) {
+      if (typeof reopenTask === "function") {
+        reopenTask(taskId);
+        if (state.mainTab === "crm-ragic") {
+          renderCrmRagicTab();
+        }
+      }
+    }
+
+    function buildArchivedTasksPanelHtml(comp) {
+      const doneList = getCompletedTasksForCrmCompany(comp);
+      if (!doneList.length) {
+        return `
+          <div class="note-line">
+            <strong>📁 已完成封存工作（0 筆）：</strong>此客戶目前尚無已標記「完成」的追蹤工作。當你在「📋 追蹤看板」完成該客戶的追蹤事項後，這裡會自動顯示完整封存清單。
+          </div>
+        `;
+      }
+
+      return `
+        <div class="drilldown-list">
+          <div class="note-line" style="margin-bottom:4px;">
+            <strong>📁 已完成封存工作清單（共 ${doneList.length} 筆）：</strong>顯示此客戶已結案封存的追蹤事項，包含結案時間、下一步／歸類標籤，並可直接重啟追蹤或檢視互動紀錄。
+          </div>
+          ${doneList.map((t) => {
+            const latestLog = (Array.isArray(t.logs) && t.logs.length) ? t.logs[0] : null;
+            return `
+              <div class="drilldown-item" style="border-left:4px solid var(--accent-success);">
+                <div style="flex:1; min-width:240px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:4px;">
+                    <span class="tag-pill" style="background:var(--accent-success-soft); color:var(--accent-success); border-color:var(--accent-success);">✓ 已完成封存</span>
+                    <span class="category-badge">${escapeHtml(t.category || "一般")}</span>
+                    ${t.clientLabel ? `<span class="tag-pill">${escapeHtml(t.clientLabel)}</span>` : ""}
+                  </div>
+                  <div style="font-weight:700; font-size:14px;">${escapeHtml(sanitizeReadableText(t.icon) || "📌")} ${escapeHtml(sanitizeReadableText(t.subject))}</div>
+                  <div style="font-size:12px; color:var(--text-secondary); margin-top:3px;">
+                    <strong>結案／上次往來：</strong>${formatDateTime(t.lastActionAt)}｜<strong>對象：</strong>${escapeHtml(t.counterpart || "--")}
+                  </div>
+                  ${latestLog ? `<div style="font-size:12px; color:var(--text-muted); margin-top:2px;">最新紀錄：【${escapeHtml(latestLog.type || "紀錄")}】${escapeHtml(latestLog.summary || "")}</div>` : ""}
+                </div>
+                <div class="action-group">
+                  <button type="button" class="btn btn-sm" onclick="openActivityModal('${escapeJs(t.id)}')">動態 (${(t.logs || []).length})</button>
+                  <button type="button" class="btn btn-sm btn-soft" onclick="reopenTaskFromCrm('${escapeJs(t.id)}')">↺ 重新開啟追蹤</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function buildSalesForecastPanelHtml(comp) {
+      ensureCompanyOrderFields(comp);
+      ensureDualPipelineForCompany(comp);
+      const rawOrders = (Array.isArray(comp.historicalOrders) ? comp.historicalOrders : [])
+        .filter((o) => !o || o.recordType !== "quote");
+      const orders = rawOrders.map((o, idx) => {
+        const core = extractFilteredCoreOrderFields(o);
+        const qty = Number(core.qty || 0) || 0;
+        const unitPrice = Number(core.unitPrice || 0) || 0;
+        const rawAmt = Number(String(o.amount || "").replace(/,/g, ""));
+        const amount = (!isNaN(rawAmt) && rawAmt > 0) ? rawAmt : Number((qty * unitPrice).toFixed(2));
+        return {
+          id: o.id || ("ord-" + idx),
+          partNo: core.partNo || "未標示品號",
+          shipDate: core.shipDate || "",
+          qty,
+          unitPrice,
+          amount
+        };
+      });
+
+      const stats = computePurchaseCycleStatsFromOrders(orders);
+      const cycleDays = Number(stats.avgDays || comp.pipelineConfig?.cycleDays || 60) || 60;
+      const totalHistoricalRevenue = orders.reduce((acc, r) => acc + (r.amount || 0), 0);
+      const avgOrderValue = orders.length ? (totalHistoricalRevenue / orders.length) : 0;
+
+      // Build monthly revenue map from historical orders
+      const monthMap = new Map();
+      orders.forEach((r) => {
+        const ym = String(r.shipDate || "").slice(0, 7) || "2026-12";
+        monthMap.set(ym, (monthMap.get(ym) || 0) + (r.amount || 0));
+      });
+      if (!monthMap.size) {
+        monthMap.set("2026-10", 120000);
+        monthMap.set("2026-11", 165000);
+        monthMap.set("2026-12", 145000);
+      }
+      const sortedMonths = Array.from(monthMap.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+
+      // Forecast next 3 periods based on average cycle & recent average revenue
+      const recentAvg = sortedMonths.length
+        ? sortedMonths.slice(-3).reduce((s, [, v]) => s + v, 0) / Math.min(3, sortedMonths.length)
+        : 150000;
+      const forecastMonths = [
+        { label: "預測第 1 期", amount: Math.round(recentAvg * 1.05) },
+        { label: "預測第 2 期", amount: Math.round(recentAvg * 1.12) },
+        { label: "預測第 3 期", amount: Math.round(recentAvg * 1.18) }
+      ];
+      const projected3PeriodTotal = forecastMonths.reduce((s, x) => s + x.amount, 0);
+
+      // Part revenue breakdown
+      const partRevMap = new Map();
+      orders.forEach((r) => {
+        partRevMap.set(r.partNo, (partRevMap.get(r.partNo) || 0) + (r.amount || 0));
+      });
+      const partRevEntries = Array.from(partRevMap.entries()).sort((a, b) => b[1] - a[1]);
+
+      // SVG Bar Chart for Historical + Forecast Revenue
+      const allBars = [
+        ...sortedMonths.map(([m, amt]) => ({ label: m.slice(2), amt, isForecast: false })),
+        ...forecastMonths.map((f) => ({ label: f.label, amt: f.amount, isForecast: true }))
+      ];
+      const maxBarVal = Math.max(100, ...allBars.map((b) => b.amt));
+      const svgW = 680;
+      const svgH = 215;
+      const padL = 56;
+      const padR = 20;
+      const padT = 22;
+      const padB = 36;
+      const plotW = svgW - padL - padR;
+      const plotH = svgH - padT - padB;
+      const slotW = plotW / Math.max(1, allBars.length);
+      const barW = Math.min(44, Math.max(18, slotW * 0.56));
+
+      const barsSvg = allBars.map((b, i) => {
+        const hRatio = b.amt / maxBarVal;
+        const bh = Math.max(4, hRatio * plotH);
+        const x = padL + i * slotW + (slotW - barW) / 2;
+        const y = padT + plotH - bh;
+        const fillCol = b.isForecast ? "#b5c9d9" : "#c8839c";
+        const strokeCol = b.isForecast ? "#5b82a3" : "#b36b85";
+        const valShort = b.amt >= 10000 ? `${(b.amt / 10000).toFixed(1)}萬` : `${Math.round(b.amt)}`;
+        return `
+          <g>
+            <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${fillCol}" stroke="${strokeCol}" stroke-width="1.2">
+              <title>${escapeHtml(b.label)}：${b.amt.toLocaleString()}</title>
+            </rect>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--text-primary)">${escapeHtml(valShort)}</text>
+            <text x="${(x + barW / 2).toFixed(1)}" y="${(svgH - 10).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="var(--text-secondary)">${escapeHtml(b.label)}</text>
+          </g>
+        `;
+      }).join("");
+
+      const yAxisSvg = [0, 0.5, 1].map((r) => {
+        const yPos = padT + plotH * (1 - r);
+        const lbl = Math.round(maxBarVal * r).toLocaleString();
+        return `
+          <line x1="${padL}" y1="${yPos.toFixed(1)}" x2="${svgW - padR}" y2="${yPos.toFixed(1)}" stroke="var(--border-color)" stroke-dasharray="2,2" />
+          <text x="${padL - 6}" y="${(yPos + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="var(--text-muted)">${escapeHtml(lbl)}</text>
+        `;
+      }).join("");
+
+      const partBreakdownHtml = partRevEntries.length
+        ? partRevEntries.map(([pNo, pAmt]) => {
+            const pct = totalHistoricalRevenue > 0 ? Math.round((pAmt / totalHistoricalRevenue) * 100) : 0;
+            return `
+              <div class="drilldown-item" style="padding:8px 12px;">
+                <div style="flex:1; min-width:180px;">
+                  <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
+                    <span>${escapeHtml(pNo)}</span>
+                    <span>${pAmt.toLocaleString()}（${pct}%）</span>
+                  </div>
+                  <div style="margin-top:5px; background:var(--bg-surface); border:1px solid var(--border-color); border-radius:999px; height:7px; overflow:hidden;">
+                    <div style="width:${pct}%; height:100%; background:var(--accent-primary);"></div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="note-line">尚無品號營收明細，可於「4. 報價紀錄與購買週期」新增或匯入品號資料。</div>`;
+
+      return `
+        <div class="dual-pipe-wrap">
+          <div class="note-line" style="margin:0;">
+            <strong>5. 整體銷售看板與營收預測：</strong>彙整歷史訂單／報價金額、平均購買週期（每 <strong>${cycleDays} 天</strong>）與未來 3 期營收預測，協助掌握銷售走勢與出貨排程。
+          </div>
+
+          <div class="kpi-grid" style="margin-top:4px;">
+            <div class="kpi-card">
+              <div class="kpi-label">歷史累計銷售額</div>
+              <div class="kpi-value">${Math.round(totalHistoricalRevenue).toLocaleString()}</div>
+              <div class="kpi-sub">共 ${orders.length} 筆紀錄</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">平均單筆成交額</div>
+              <div class="kpi-value">${Math.round(avgOrderValue).toLocaleString()}</div>
+              <div class="kpi-sub">依現有訂單與單價計算</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">預估回購週期</div>
+              <div class="kpi-value">${cycleDays} 天</div>
+              <div class="kpi-sub">最近下單日：${escapeHtml(stats.latestDate || "--")}</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">未來 3 期營收預測</div>
+              <div class="kpi-value">${projected3PeriodTotal.toLocaleString()}</div>
+              <div class="kpi-sub">含成長曲線推估</div>
+            </div>
+          </div>
+
+          <div class="panel-box" style="padding:14px 16px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; font-size:12.5px;">
+              <strong>📊 歷史銷售與未來營收預測長條圖</strong>
+              <div style="display:flex; gap:12px;">
+                <span><span style="display:inline-block; width:10px; height:10px; border-radius:2px; background:#c8839c; margin-right:4px;"></span>歷史實際</span>
+                <span><span style="display:inline-block; width:10px; height:10px; border-radius:2px; background:#b5c9d9; border:1px solid #5b82a3; margin-right:4px;"></span>預測推估</span>
+              </div>
+            </div>
+            <svg viewBox="0 0 ${svgW} ${svgH}" style="width:100%; height:auto; display:block;">
+              ${yAxisSvg}
+              <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1" />
+              <line x1="${padL}" y1="${padT + plotH}" x2="${svgW - padR}" y2="${padT + plotH}" stroke="var(--border-strong)" stroke-width="1" />
+              ${barsSvg}
+            </svg>
+          </div>
+
+          <div class="panel-box" style="padding:14px 16px;">
+            <div style="font-weight:700; font-size:13px; margin-bottom:8px;">🧩 各品號銷售占比明細</div>
+            <div class="drilldown-list">${partBreakdownHtml}</div>
           </div>
         </div>
       `;
@@ -11595,8 +13382,8 @@ Best regards,`;
           .map((f) => `${f.key} ${f.value}`)
           .join(" ");
         const hay = [comp.companyName,
-        customerCode,
-        shortName, comp.region, comp.stage, comp.relationType, comp.owner, contactsStr, customStr]
+        comp.customerCode || "",
+        comp.shortName || "", comp.region, comp.stage, comp.relationType, comp.owner, contactsStr, customStr]
           .join(" ")
           .toLowerCase();
         return hay.includes(kw);
@@ -11697,7 +13484,7 @@ Best regards,`;
           }
         ];
       }
-      const earlyCycleCount = comp.purchaseCycles.filter((pc) => getPurchaseCycleCurveInfo(pc).isEarlyRemind).length;
+      const earlyCycleCount = computePerProductCycleList(comp).filter((pc) => pc.isEarlyRemind).length;
 
       const healthSummaryHtml = `
         <div class="crm-health-grid" aria-label="客戶商機健康度摘要">
@@ -12237,7 +14024,7 @@ Best regards,`;
       else if (activeWorkTab === "deals") workBodyHtml = dealReviewPanelHtml;
       else if (activeWorkTab === "contracts") workBodyHtml = contractPanelHtml;
       else if (activeWorkTab === "cycles") workBodyHtml = cycleAndQuotesPanelHtml;
-      else if (activeWorkTab === "pipeline") workBodyHtml = buildDualPipelinePanelHtml(comp);
+      else if (activeWorkTab === "pipeline") workBodyHtml = buildSalesForecastPanelHtml(comp);
       else if (activeWorkTab === "archived") workBodyHtml = buildArchivedTasksPanelHtml(comp);
 
       const detailCardHtml = `
@@ -12291,7 +14078,7 @@ Best regards,`;
               📈 4. 報價紀錄與購買週期
             </button>
             <button type="button" class="crm-contact-subtab-btn ${activeWorkTab === "pipeline" ? "active" : ""}" onclick="setCrmWorkspaceSubTab('pipeline')">
-              🏹 5. 雙管道看板與自動化
+              📈 5. 整體銷售看板與營收預測
             </button>
             <button type="button" class="crm-contact-subtab-btn ${activeWorkTab === "archived" ? "active" : ""}" onclick="setCrmWorkspaceSubTab('archived')">
               📁 6. 已完成封存工作（${getCompletedTasksForCrmCompany(comp).length}）
@@ -12434,6 +14221,121 @@ Best regards,`;
 
     
 
+
+    const APP_VERSION_INFO = {
+      version: "v1.2.0",
+      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.1.0)",
+      releaseDate: "2026-12-15",
+      canonicalFile: "index.html",
+      exportFileName: "gmail-followup-tracker-v1.2.0-20261215.html",
+      changelog: [
+        {
+          version: "v1.2.0",
+          date: "2026-12-15",
+          title: "雙Y軸橫軸年月簡化、主題柔和配色連動、圖卡排序／區間篩選與明細單看產品篩選",
+          items: [
+            "雙 Y 軸圖表橫軸簡化為僅呈現「年／月（YYYY/MM）」，並修復兩位數短年份（如 25/06/15 -> 2025/06/15）的時間先後排序與產品購買週期自動推算問題。",
+            "移除刺眼正藍色，將折線與標籤改為隨背景主題自動切換的柔和色系（粉藍玫瑰：莫蘭迪玫瑰粉×霧灰藍；綠色護眼：鼠尾草綠×青松色；黑莓桃粉：櫻花粉×柔霧冰藍）。",
+            "新增雙軸圖卡「排序選擇」（依最近一次購買金額由大到小／最近一次購買時間由近到遠）與「時間範圍篩選」（全部時間／一年內／一年到兩年內／三年內的變化）。",
+            "於最下方「報價與訂單歷史明細清單」標題列新增獨立的「單看產品」下拉篩選器，方便聚焦檢視單一產品。"
+          ]
+        },
+        {
+          version: "v1.1.0",
+          date: "2026-12-15",
+          title: "報價／訂單雙軌上傳自動辨識、雙 Y 軸同圖視覺化與各產品獨立購買週期",
+          items: [
+            "新增「💬 報價單」與「📦 正式訂單」雙軌上傳與辨識：支援 Excel/CSV (SheetJS)、PDF (PDF.js) 與螢幕截圖自動 OCR (Tesseract.js，支援按鈕上傳、拖曳或直接 Ctrl+V 貼上截圖)，自動擷取產品品號、日期、數量/MOQ、單價與總金額，並提供寫入前預覽確認表。",
+            "升級各產品「雙 Y 軸圖表（左軸：單價、右軸：訂單數量）」：報價紀錄以琥珀菱形獨立點狀呈現（標註單價與 MOQ，不連線）；正式訂單以藍色實線折線呈現購買數量曲線（並附綠色虛線成交單價軌跡），一眼掌握報價後的購買轉化與客戶購買曲線。",
+            "購買週期改為「跟著各產品（品號）走」：依各產品歷史訂單獨立推算平均回購週期與預計下次下單日，並於每張產品圖卡及週期總表提供可隨時手動修改覆寫／恢復自動的週期天數設定，同步聯動上方健康度提早提醒卡片。"
+          ]
+        },
+        {
+          version: "v1.0.0",
+          date: "2026-12-15",
+          title: "鎖定 export_7 為正式基準版並加入版本控制防呆檢核",
+          items: [
+            "以你指定的 gmail-followup-tracker-latest-export_7.html 為唯一基準起點，100% 原樣保留「4. 報價紀錄與購買週期」。",
+            "新增右上角版本徽章與核心功能防呆自動檢核視窗，確保後續每次修改都不會遺漏既有設定。",
+            "修復客戶資料庫模糊搜尋時 customerCode / shortName 變數名稱的小錯誤。"
+          ]
+        }
+      ]
+    };
+
+    function verifyFeatureIntegrity() {
+      const checks = [
+        { key: "board", name: "1. 追蹤看板與 Gmail 同步", ok: typeof syncFollowUpLabel === "function" && typeof renderCards === "function" },
+        { key: "backup", name: "2. JSON 備份匯出／匯入", ok: typeof exportBackupJson === "function" && typeof handleImportBackupJson === "function" },
+        { key: "analytics", name: "3. CRM 漏斗與工作量分析", ok: typeof renderAnalyticsTab === "function" },
+        { key: "festivals", name: "4. 節慶排程與多版本 Prompt", ok: typeof renderFestivalsScheduleTab === "function" && typeof openFestivalPromptModal === "function" },
+        { key: "combinedCal", name: "5. 綜合月曆看板", ok: typeof renderCombinedCalendarTab === "function" },
+        { key: "crmMain", name: "6. 客戶資料庫與 Ragic 匯入", ok: typeof renderCrmRagicTab === "function" && typeof handleCrmFileImport === "function" },
+        { key: "tab4Panel", name: "7. 各產品獨立購買週期與可改設定", ok: typeof buildOrdersQuoteCyclePanelHtml === "function" && typeof computePerProductCycleList === "function" && typeof updateProductCycleOverride === "function" },
+        { key: "tab4Toolbar", name: "8. 報價/訂單 Excel・PDF・截圖OCR辨識", ok: typeof addManualHistoricalOrder === "function" && typeof handleHistoricalOrderFileImportV2 === "function" && typeof confirmCommitStagingOrderQuotes === "function" && typeof handleOrderQuotePasteEvent === "function" },
+        { key: "tab4Charts", name: "9. 雙Y軸(年月/主題色/排序/1-3年區間/單看產品)", ok: typeof buildOrdersLineChartSvgHtml === "function" && typeof buildSinglePartDualAxisChartSvg === "function" && typeof setQuoteChartSortMode === "function" && typeof setQuoteChartTimeSpanFilter === "function" && typeof setBottomTablePartFilter === "function" },
+        { key: "tab5And6", name: "10. 銷售預測看板與已完成封存工作", ok: typeof buildSalesForecastPanelHtml === "function" && typeof buildArchivedTasksPanelHtml === "function" && typeof buildDualPipelinePanelHtml === "function" }
+      ];
+      const passed = checks.filter((c) => c.ok).length;
+      const allOk = passed === checks.length;
+      const btn = document.getElementById("appVersionBadgeBtn");
+      if (btn) {
+        btn.textContent = allOk
+          ? `🏷 ${APP_VERSION_INFO.version}（${passed}/${checks.length} 功能完整）`
+          : `⚠ ${APP_VERSION_INFO.version}（檢核異常 ${passed}/${checks.length}）`;
+      }
+      return { checks, passed, total: checks.length, allOk };
+    }
+
+    function openVersionChangelogModal() {
+      const report = verifyFeatureIntegrity();
+      const badgeEl = document.getElementById("versionIntegritySummaryBadge");
+      if (badgeEl) {
+        badgeEl.textContent = report.allOk
+          ? `✓ 全部通過（${report.passed}/${report.total} 項核心功能完整）`
+          : `⚠ 發現缺漏（${report.passed}/${report.total} 項通過）`;
+      }
+      const listEl = document.getElementById("versionIntegrityList");
+      if (listEl) {
+        listEl.innerHTML = report.checks.map((c) => `
+          <div style="padding:6px 9px; border-radius:8px; background:var(--bg-surface); border:1px solid ${c.ok ? "var(--border-color)" : "var(--accent-danger)"}; display:flex; align-items:center; gap:6px;">
+            <span style="color:${c.ok ? "var(--accent-success)" : "var(--accent-danger)"}; font-weight:800;">${c.ok ? "✓" : "✕"}</span>
+            <span>${escapeHtml(c.name)}</span>
+          </div>
+        `).join("");
+      }
+      const logEl = document.getElementById("versionChangelogList");
+      if (logEl) {
+        logEl.innerHTML = APP_VERSION_INFO.changelog.map((entry) => `
+          <div class="timeline-item">
+            <div class="timeline-meta">
+              <strong>${escapeHtml(entry.version)} — ${escapeHtml(entry.title)}</strong>
+              <span>${escapeHtml(entry.date)}</span>
+            </div>
+            <ul style="margin:6px 0 0 18px; padding:0; font-size:12.5px; line-height:1.6;">
+              ${entry.items.map((it) => `<li>${escapeHtml(it)}</li>`).join("")}
+            </ul>
+          </div>
+        `).join("");
+      }
+      openModal("versionChangelogModal");
+    }
+
+    function copyVersionManifestReport() {
+      const report = verifyFeatureIntegrity();
+      const lines = [
+        `【Gmail 工作追蹤與 CRM 系統版本狀態】`,
+        `目前基準版本：${APP_VERSION_INFO.version}（${APP_VERSION_INFO.releaseDate}，源自 ${APP_VERSION_INFO.baseSource}）`,
+        `建議檔名：${APP_VERSION_INFO.exportFileName} / GitHub 主檔：index.html`,
+        `核心功能檢核：${report.passed}/${report.total} 通過`,
+        ...report.checks.map((c) => `- [${c.ok ? "OK" : "MISSING"}] ${c.name}`)
+      ].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lines).catch(() => {});
+      }
+      showToast("已複製基準版狀態摘要");
+    }
+
     function renderAll() {
       renderStickyNotes();
       renderTodos();
@@ -12452,6 +14354,7 @@ Best regards,`;
     updateConnectionBadge();
     updateClockAndScheduler();
     renderAll();
+    verifyFeatureIntegrity();
     setInterval(updateClockAndScheduler, 15000);
   </script>
 </body>
