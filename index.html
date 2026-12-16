@@ -2,13 +2,13 @@
 <!--
 ================================================================================
 GMAIL FOLLOWUP & CRM TRACKER — VERSION CONTROL & FEATURE MANIFEST
-Current Version : v1.2.0 (Built strictly upon v1.1.0 / v1.0.0 export_7 baseline)
-Release Date    : 2026-12-15
+Current Version : v1.3.0 (Built strictly upon v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
+Release Date    : 2026-12-16
 Canonical File  : index.html (for GitHub Pages: blairli-sane.github.io)
-Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
+Versioned Export: gmail-followup-tracker-v1.3.0-20261216.html
 
 [MANDATORY FEATURE MANIFEST - DO NOT REMOVE OR REGRESS]
-1. MainTab_Board        : 追蹤看板 (Gmail OAuth 同步、卡片/條列/依客戶彙總、便利貼、To-do、JSON備份匯出入) [syncFollowUpLabel, renderCards, exportBackupJson]
+1. MainTab_Board        : 追蹤看板 (Gmail OAuth 同步、Google Drive 跨裝置自動雲端同步 appDataFolder、卡片/條列/依客戶彙總、便利貼、To-do、JSON備份匯出入) [syncFollowUpLabel, connectAndSmartSyncDrive, pushStateToGoogleDrive, pullStateFromGoogleDrive, renderCards, exportBackupJson]
 2. MainTab_Analytics    : CRM 流程與工作量分析 (KPI 卡片、卡關警示、銷售漏斗關卡鑽取) [renderAnalyticsTab]
 3. MainTab_Festivals    : 節慶行銷排程 (年度切換、發生順序列表/月曆檢視、10:00 每日叫醒與多版本 Gemini Prompt 生成) [renderFestivalsScheduleTab, openFestivalPromptModal]
 4. MainTab_CombinedCal  : 綜合月曆看板 (跨月份整合節慶與待追蹤事項、拖曳改期) [renderCombinedCalendarTab]
@@ -22,7 +22,7 @@ Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gmail 工作追蹤與定時提醒工具 v1.2.0（CRM + Gmail 整合版）</title>
+  <title>Gmail 工作追蹤與定時提醒工具 v1.3.0（CRM + Gmail + 雲端自動同步版）</title>
   <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAdI0lEQVR4nNWbeZxU1bXvf3vvc07NVT1VT9ANNINAAzKKE6FbRSQxxojdmmhiyICJudHExMSnJtVtNF41iTe5wUSNURPjUB3UqyLBiA1GUWRqpmam6Yae55rrnLP3en9Ug6CoNMl9T9fnU5+uT1eds/f67rXXWWvtVQynKeFwlaiqrlMMIAAgIiOybeXMSPvBCsOKTO3e9U8pnL4JnvxRc6VtwU6nepNdB14Jjp/NTS17hyeQtSa34lubGePm0C1QXx/SKipqJGOMTndewxU23AsoHBbYWU2sFgpcR/c//3yh2bxhYXqg/RI7nZzKUgMQygTZJkwzhUQiCcYAITR4vF5woUMyHXAGQJxv946Zc0i5s38zYsF31zHGkkAGbnV1nfz3q/tBGRYAClcJVl0nAQ0tz/x4odV36BaeHryQpwYQjw4gmTKJG27SfHkkXF5ww8O4w8sZF1BmklQ6omQqDjvSw1Q6ylyGxpxuH6QzAD04vslbOn1ZTuU3H2GMRTY+tFSfff3D1v+W4kfllADQ0PcYQO3v/K0ytfWFW+Vg58WUHEBkcICEO0u5SqYwT9lZ3FU6E0ZwDHR/EFy8NwABIALseARm9yGkO/cgtm+dSjZvJbP/CHc4DJZbNBppZ3CLnVv+o3GLb3mdCAwIMcZq1f83AETEUMMYaogOPbpkiYz2PcriXRjs71d6VhH5py0S/mmL4B41FYIBkoB0dzOsgXbY0V7IeD9kKgbNlwcjtwS6LwgjOAZCywyd6mlFZPsqDGx6kVLtjdLn82vKlQNH4YT7x1z3u5+AMfrf3BIfCYAIDDUhhpoa2v/7Jc960m1VXe1HJIQDWXMWi5zzvgpXfgkIQLypAZGdq5Fs3gyrrxUyOQAQgZQESIEJDWAc3OmHHiiEo3AC/OUXwTP+XOgOA+lYBP3rn0XvW08qFe1GYfEIntZ9LxgLf3p78YSZjfWhkFZZW2sPV8FQKMTXoIKvra1U80MhvqbmRCf7oQCOrjyrBTXeNf8Zn0HVPV2dlqPwDC1/0Q+Zf/JnAACD21ej/51nkGzZCmXGAWlnFNUdABdguhOMCSgrCSgbZFuZ94yDO7xw5I9FYNYXkTXnCuhOFxJt+9Hx8r1I7HvTysrO1lnB5F5t6rUXjZxb2UDhsGDV1aduCUQMQ8pqAOxj/yZ2FMJJARCBgWXeNP6i4tmArqp6enosz8QL9MLLfwZndj6SHU3oevU3iO1aA5ACKQnh8sJRXA53yTQ4S6ZBeLLBtQwIslKAspHuPYJU6w4kWxqQ7twHMpNgQoNjxBQEL7wBgfL5kKZE58r70PvmX2y3x60ZxeW9noofXFRwxoyGcDgsqk8BwlElX35r06gntx++dHZJ3rXtkcQLv7x6wYOMseiQ7nQSAMQ2PnS9NmvpQ2z3ry//i0/2V/d0d1v+GV/Qi75YA+F0YGDzSnS+ci9kvBeMCTCHF/5pixCYfimcxZPAHQagjs0ERADjQ0MxgDHAjkeRaNqE/o3Lkdi/LgPCcCL73K8huOC7ELpA16oH0fX6g9LtcgrnmLN7HIt/V17kY12hUIjX1n64YwwTiWrG5KY9LZ95dOPul/f2RHzKsiB0A+VBb/MP500+v6SkpDUUCjHt/RdvfOh6bfb1D1u7Ddf9uVqq+kh7lxmYeolRdEUIwuFAzxt/QefK+yGEATAOzxnzkXfhd+AaORGQgLJSkIk4GDuRLR33hkBgmgFfeQV8kyoQaVyN7teWwezch961D8Hqb0HRFXcif+ENUHZa9Kx9xDZaN+fF/rrkQSL6MqqrZc1xZvx+qauuBgdQ17DrZ3u6Iz6kkykOGJaZtvYZ+qg/bzr4HwBubS8u1k4AQBTijNVaba//cXFyw9Pf6+jvsFwlU/WCy++AcDjRXf8ndK16ANxwgcCQv/AHyDnnGjBGUIl4ZmkZB+PiwxYnYwEAQAoymQEVmHIh3KNnoeOlexDbsQrRbStBSmFE9d3Iv+RGWANt2kDDS9ZIf9fipvDPbiyrq/tlfU3N8dv6RACTJ1MoFOIH+mM5TEkiQCeAC8EEKakaW7sKjn6Xv6c8sZqaWlAP+eP7337QSgw4yOkXhZf9lDn8ueh793l0rXoAwnCBCR0jrroPefOuAVkJKDOJzEOfn2w+H0qCDV1jJ+MQDg9GXH0vss65BhAaYjtWoXPFr8EZR8FnfwxH4Rla++FDNnU23t3b+NaUitpaGQ5XnZT0rPZiUVtbq0qzfUnK2IjNGJRSsKUiPjo/O/EBAGtqakRtLdT+FT/+ljFwMD8Rj9m553yFe0dPRbxlJ7peuR9cdwIAiq/8BXzl8yHjsYzSw1L8JCi4AEkLlE6i8NJbkDWnGuACAxvC6Hv3eTizg8hfcCOTXGdavNPoevOJ2xk4VZ3sZlVhsenh662lDy2f2dg1OI6UZLrL47CIc83jdY4NuOWiSWMfAcCKli6VHMisfkVNrSQir+xvujk20EvOEZN59jlfhjRT6Pz7r6HMBCBNBBfeDF/5fKh4DBAfcCH/CgUABGWmUfC5W+Aeew4gLfTU/wGJrsMITKmEf1Il7+/tUXq0bXH7+mfLUVWniELH6Ifq6zXtb9XyufU7b++VbPWApfKDLr1zhEs8PjE/a+8It7bs6umjZ54/ZUwDQKhlTGU0qKvjrBqy5eX/+o5bDhb3mqZdMPtKzeELoOed5Ugc3ADOObyTLkT22VdBJRLDVp4IUEQQnIGIQAD4+xwlGAekBDccKPjcT9DSuRdWXwv61v0FIy6/DTnnXsPie9+Qerpfj+995/+wubg2XNXIAWDpQxv12srZ1l/f2HzDyn3td3VGEyjL9fXMH1Oy8BsXztxKRE7GWOrxoZGAjAPlAFBTXU1EpKc79nwlOdhNRnA0809dCCuZQP/6Z8AYA3cFkHfR9wBSw84hiQBNMHhcBgDAoWtwO3QoOokT5xwynYSzqAzZc78EgCG6fRUSbQfgGTMLrrFn8+hgH6nepsr+/v6s6ro6NT9Urz18/Wxr6Z9fnvvEu7trdrd1Ymyuv/v8ktwF37hw5taqUNhgjKXm19drIaKMqR0dLhwOi1pARZu3jOfJ3kmJWIzcY88RjkAuonvfQrpzPwCC/8zPwVk4BmSmhrXniQBN4xhMprHstQ246al/4Efh1Vi7uxluhw46CQQmBMg0kTX7Chj542APtGNw6woIweCffAG3JCndjBRH//lwRVVVmL9RW2kvX7+9pjdqvpVUCE4IBnoun1hy8dKF5zeE6uu1utpqk4jY2spKu5axE+IHHty5jAFA75ZXzmKJHg2Gi7wTzgcARHe+CpIWuMOLwPTPg6TKPOqGIYwBUirc9dJb+OOb27CroxfvHGzDrcvXon5XM1wOA7ZUkIqghrYGwKBsC3pWHnyTKkEkkdj/Fqx0Cu6yuRD+QhIqSZHWvQvr6qrli+9u+/lzO1pCbYMxMbkw0P35CfkXf/H8GQ2h+nqttrLSzszj5DED70Y+BwCr9/B5GqWheYPkHFEOKxZBum0PQBLOEeVwFI4DWeawVl8qgqFr2NDUjvWH2lHg98Cpawi4HOCcIbyhEWnLhtdlwON2wKXrEJxBEUERoGwFz8T5EO5smN1NSLbthiN3JIzgKJ6IDjC3jE57vrHz5081NN2xv70LZ44M9lw9ddzFl5931pbjlf8o4WiEJCLDHuwYnYpHoWePYEZ2AdJdB2BFOsC4BnfpTHBDB2h4GalUBC40xC0bRy1dEcGSCl6Hjt0dffj6Yyvw8xffxAsbd2FXWzcSaQtuQ4fH7YSTA56iCdBzSyETA0h3HgDngCNYxpPJNNJMP/e5N9fdsa+zH2eVFfdcO7VkQeWMMxpOVXkA0Krr6iQBPuHPn5ds2wlfTinnDEh37AWZKTAh4BhxRia2P0XzV5lKBvxeJ3Yd6cQLm3dDFxxpy4YmBIgIsbSFPI8TTT0D2HakC89u2IVcrxt5XhemjQxiYkEuxhdkYVRhIdz5o5Bs3ox0514wAI6CcRCajoEje2Sru12cM35S781zxy8YM2bksJQHMlkiDm56jexId4oJ4RC+PDAAdqQTmVqQgHAFPvQGQxVRgGUSSKkITl0DQHh63XY8sW47OiMJlGT74NI1tEfiYAz4zPgSfLdyJvriKWxv7cLejj7sbOtBVzSO8MZe6ELAqTEUBQtwZUJipsZhRToyj0/DDRBIOFzs3DEFrVfOLf/8mDH5w1b+GAAc3ARKJxgDAxuK9pRlgpQN4QqCOQOwbTlUG6NjiY4igsY5hOCwFUEqBY/Lgebufix7fRPW7jkMMGDe+JH43gWzkOtzY9eRLnidOiYXB8E5w4gsD6aNLgSkRH88hUPdg9jT1YeGlk609PRjZ28Ue0yFuUJAZaYAbrggiWRxbo520wTHncEx+Vt2hMPGlMpKczjKvweg/yBI2ZlVHFKOSGYKA1yDx+WCbghAGEN7WEIqgtthIJJIoT+RQpbbgYDLiZe37MEjbzTg8EAMeR4Xrj5rEq49ewq0IUjnTR4LADAB2JQxHjlUOfY4DcwYXYgZZcW4as4k9EXjOBC1EX2rA8kNFlzHMmoORYDGGSSzeYiIl69Zc1p1wwyA7DKg71Amd7czEJnQwbgGMuN48NV/Irt0KibkuJGf5UW+3wOvy4mVW/fhiXXb0R9PoSjgQdDnxlsHWmHaCrNKC/C9C2Zh2qhCpNImUjbApIm2d5eDrBQ4F5kiijsA/7RLADBIWyJh20M7isHnMnBWdhZ6mrLRbNnwCA4GQNkpcBBLW5Z0CqOnljFVQ+Fhl/iPAcieVYV067skiWDH+0EAhDsABQYXmVi7rRE7dyYQEDYCHhdKsn3I87qx4VA7LElw6gJNvYPY29UPn9OBS6eNxdfPmwaP00A8aUJwQHAOaZroe30Z7FgvmGaAzBSM/DL4piyAcPnAiHA0zCQQpJlEShKi3YfBuAB3BTIA0nHSdE0MdLcO9N3z2b9nVqz69C0gu6yM9XjzNIsI9kArCIARHAsmBGzbxlfKg9iWVY4j7e3ojCaxvbUHRIQcjwu6yPgCp65DkYXppfn43sVnIZ02kTAtCM7wXuTJwJ1eCGkCmgEIHdzpBYiQatsDstNgjGcKJlzAyCkFkxJWTxOY0KBnZQqwZu/hzPbUXSJr8nwNWJsZ4jRsQKsPzdcARK2+5pU+n+/KRF+LsuNR4SwYD82TC3OwDed4B/DFz81FKhFHdyyF3kQKK7ftx8vbD8LvMI499qRS0IUGkhK2VBD8JEETKZBSYCpTRwQYlJVG2zO3wOxrAdOdINuE5snB6BuehkwMwOw+BG544MgvAwCkO/cByoazaFJy/NJHFWqPQh4+Ae4rPoMxxqSjZEaf5nSTPdhNqc79MHKLYeSWgDGO3r3vIDqQMdvCgBfTRxfjG5+ZjmyXA/3JFAAgadmwpULlhJJMvDBUEj/6gvqYIIpxMM7Bjv1l4LoL8YPvwhpsg55VCOfIKTAH+2D2NktfIJtkKr4aQJRC87XTPU/k0bY9BAB69shXpOZhyoyy+IH1EJzBM+5cgHHI/lYkm94F03XYto1YIok8rxv/ubgCs0cVgjGGAr8Hty46G/MnliJt2tBdHmhuD4TbA+H2gjudw5sZ41BWCtGdrwHShrN0OpzZQSQObYLZd4Rxw8WcI6ZtYozRmtPRfEi0ipo1ErWM+Sdes7Zr9+o2QzeKYrvrlTV/CfdPW4T+t5+CTPRiYP2z8E+5CExwaGBIWTbKRwTxwFUXoSuagNehI+BxImVaYFyg540/wezcB6a5QHYaWqAQWXOvGrKOj5mVkuBOL+L71iFxaCOE2w//tM8CACKNq0mQZCnhSTgKy14AgDWoUMDa0wLAGWMUrqri2WOyB3iguN7rz0K6bY+K7XsHrvwS+CZfABCQamnAwOaXwJ0ukJLgjCFp2ZBEKAx44DJ0JNJDZ5mMI7Z7LfrefhqDG5ajf/0ziGx7JVNLOKVZCSgzgb51T0Ilo3CWzoRvwrlIdrUgvm+d8nh9jHzFW0fNu/ZACPjIEvnHDgUAVeHJRATmCI7/T1PzEKTJB9Y/CyUVcuZdB+HNBRhH7+u/R7rnCLjhBJQ6VtExbQVJdEKFhzu80DzZEJ6szN+PCKdPlEzwJWN9sHoPgetO5Jy/BJphoH99HaxIBwxfLnONnLQMJFETPr3n/wkAGKtVqAmxkktv2q2yyza6vT4e2/uWGtj2Klz5o5Az7+tQ0oSM9aD9uRqQtMGEAFQGPGMn8b9Dp0UnOMJhCNN0yFQMgdmLESifh3jbPgxsfl55PX4WE76dJYt+8CyFwFF1es//EwAAQF15I2OMSac/fwk8OUpwUM/rf6D0YC/yzvsSfJMXgKRE6tBGtC0PgbgA042P9+6nJCc6BcY1yGQErtIZCC74LkhK9Ly2DHa0R/mDRdw15uy7GWP2mooQZ+xjPcpHyjEA1dV1Mhyu4qOr72yknPGP+Xw+YXbuk11//xUgdBRdfgccxZNAIER3rMSRp34EmYqCuzwZCKe6v0+mPDt6ppAxf5WOQQsUoWjxnTB82eh7O4zBHa/J3Nw8LSqyV4y+7Id/o6oqUVk5/NPiDwUAAFVVYUWhn/EJS357o5VV1u72erWBzS+q7vpHYfhzMfLq+2AExwFEiO9Zg+ZHvo7Y3rfBXR5ww3XM7E8dBgFcgzITICsJJhyQyUGIQCFGfPnXcBeNRWT32+hc9RtyOgxId25vYO6V32eMWQiH/y19RCcAYIwRagDGWJKNnHEp8+QlHQ6H6lm9TPWsexbO/FEouW4Z3GPOApQNq7cZR568Ca3hO5BsbQQz3NBc3szWOFlUdjwYIjCuQ0Z70Pr0zbBjvVDJCJwjp6Lkqw/CW1qOWNNWtC+/DbCSKqdolMDERTUFs76wn+pDGntfcfPfAiADoVZRuIqPv+zmza4519yZUzRK4yRlx8v3Uteax+DIKUTJ136PnHlfB4QGslOIbHkBLY8txZG/fh9965cj1XEAJM0TITAOZriPHwhMM6BSUaRbdwDKRta5X0HJdb+Hu6gM0f0b0fr0zZDxQTsnL1dE/ePvG3vJd37X8qsfuDL8Qv/acdTRaXzYB5kmpUes5lV/qNH3vxLqbT8M2zJV1pwref4lN8Pw+BA9sBl9bz6O+IF3oNLxjC8QBjR3AGAMJK1MciNtcJcfzuLJSDRvApQESXvI7HW4xsxB7nlfg2/SuSAC+t6pQ/erv4FKRwFiyul2MS1n9Jv5X314sd/v7z46RwqFOPsXYoCPBAAA9aH5WmXtWrvt9UdvT23524+tWJ8/EYvYzhFTtOCCGxGYfD4UgNj+jYg0vIxE0ybYg61QVjpj4kLLdFpwBpI2VDoBZrjAuIDmL4CrdDoC0y+Fd+J8CAEkO5rQ/doyRHesAtMMaP4COIsnY3D7qyo/189TRXPe0XNK/0fXtLF20bTflp5Zsf1fhfCxQcRRCE1198xQXQ3Ps8HDoyKRGBHTyF9+Ac+eWw3vuDngANLxKFKHtyPZ2gizcy9kKgaZjAIECKcb3OWFFiiGu3Q6XCXTYGQHwQCkeo6gf8NyDGx6QcnBDhLebKaSMR5c+APkVy5B6/N3o399WLk8Xu5wGODKAssbJ9mMqi+UzL50BdWHNHaaT4RTa5Mb6g/cu3evn16/5wE20LKEmTEWi0bAdKd0jprJ/eUXMO/Yc+EsHP2B1jjgg8GSOdiHRPMWRHevpdi+N8nubyWv1yd0Xw4sy0J8sF/pgXxeet3vkWzfg47nfgrGNaVsk4hx6daZQU7//kHiZ8+9bXXv6XaSnXIYebyptax6+Iu8fdMdsSM7pzm40uLRCNKmrTRfjjLyRnMjZxRzFo1nmjsLTDgyDYa2CZmOwew9Qumu/bD6jkiz/whjyhZenw+GJwBb8zTwoqn3wfB81tVcf21HR4fU/AVCmUlQOg6AkH/ZHRAOL1rDt0qf2yFsw9+gJlxw0eQrbjstCMPrFCUwVIOzOkgiEi1PfGu6SqVusiKd8zWyS7lMIRmLwJIE27KISEnOMt2SSkqAc6HrOgMp+H1+MIcbcalbjkDBu3rRpAdLLr/tGcaYIiK2/+Elj1LXniXJtFRkJbjmL0Dh5SH4Js0DY0DvumfR/sKddnZ2tiYDoxuC1z55USDAeofrE4Z1xj0UdspwuEowxiSATQC+2t+0JSv19pPnDbbvvgzukbMddnKsIdOBLL9fs610ZiDdgcFoDFY6NajllJrK7H5ZFE7b4codv3LMxdfvypy83I4doSoDAJFwSc4AyDQ5iiai+Kr74CwYM9RWA+ScexXsSLfW9dp/2zmMTR/4n5v+QUQX11Wz/o9rojpBp+EAOF4IYAiFWF1jLauuwzGzIyKBTXXeTuadHfC6yrqb9xOkQrBsAhuMJQ/GNz62sWxpGIyxwaPXhABeE65iqJpMjNUqIsppfvyG3oHGenKOmoWSr/2BCYcbdLQVJ9NpBW440fZ8LXrfftoO5hdo9sg5G8d+7cE59bfP1Spq1vy/6zonIkbhKkGZ+uIpSX0oU4+k0HsBDRExCoETkWvvH7/9zt6fzaBtd1XK/qZtlLJsSsbjlEwmM69EgpKpJKUsiw488X3a8qMzzKZfnEfb715QAwBDc/nYBf6XcumTCRFl/H1dmCMYZMCaoU8qgO5uyqSv9KHH1eGqKlFdVycPvXD/ZNn0zy3Rtt3CMXI6L/3GH5nQDBCp96ZNKpM8KRstj9+AdPNGOycvX4sZhbWTbnq6hkLzNX7nG/bJehA+0UKhkAYwHHw29KPWBxbS5pvHm83P/4LSik60gmSSkvE4pUyLon2dtPOXX6CGn0yxjvz6Yjr41I9DmXudmiV8ouTYliIy9j9+01vN95xPW34yze5qeJXSRJSMx94HIUZpW9Fg237afveFautPplqtv/0cNa94oAYAwlX40MbFf0tC8e8WxhhlHCIzcy688TvKP6JT54SOFfdRuuswmOE4MbPkAiqdgLNwLEZcfT+Dy6f1tLbY+qG1obY3ngpd9ZwhqT50Uv/0iQQADGWl9SEtp2TsNiqbd2NeyTgh+1rszhX3DhWQ3mfVXEAlY/CUzUDx4rtBukN0Hz5gs90v1uz72y8uZJW1dn3o5BA+0bLxoaU6uIY9D33znsO/rKRNPzzDbn39TyffCke3AxF1vL2cGm49UzbeMdPae+/FnU3hu6YDmYj2+Pt/Yi3gqMxa+pBNyuYTlj5yZ8pdtM3r84ru1X9QiYMN4E7PB2uSXEAl4sg++wrkXfQfPGVanJJ9+TTY9A8iKkRtLYWOg/CJB8AYI4TDjDGW9J/95e84c0fZ3IrK9pfuJjsZAdO09zKuo8IFVDKB4AXfRM7cah6PxW1t4FDeoefuWsQAqsCaTw8AAGDV1bI+FNIKZl66LqblfDu3qFRPtWyV3a/+Fkx3fBDAkJAtkfuZJdACQSgzSYm2XRUAUHHcdz4VAACgsrZW1ofma5O//chjcXfxitxggdb39tNycOsqcLf7g1uBcZA0ofmCMHJKAJlmZsf+xPvv+6kBAIAqatYoxpjKX3Tb96W3qMuhCep4+R4ye1ozlqDen/8MVaIyOQQZ2cXu99/00wQAjDFVHwppWaXj9yezRn85e0SZpgY7ZeeKewGhZVpslZ05iZIWhNOJRNNGpDsPgISDuQrHbQfeC86BTxkAAKisrbUpNF8rv+6B1RH4avzZ2Vq08XWrc8WvQIxDc3shXB5oHh+SrXvRsfJ+JcgWKmsU5cz71nMAWOY0OSOfrhh5SDK/ZwRjdwq1+7+/tNEXPzSrq6fPdo6awQJTFwru8CLduY8GG16SSPZr7uxC8JFnVo+99r/qlPopP/6XqJ9KAEDmB5E1AKJf+lJO9xv3/Zn6mhYhNYhIJAIiQHCCL6cAIqc0ndLzvjLxm7+rO1nJ7FMLAMgUZTLtFhxHVj98Cx14Y1bcoi8YDqdTca3H4Q++6DjzsmX542dvfu+H3yfK/wXQkV1lmED+tgAAAABJRU5ErkJggg==" />
   <link rel="apple-touch-icon" href="data:image/png;base64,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" />
   <style>
@@ -2700,6 +2700,43 @@ Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
       color: var(--accent-primary);
       border-color: var(--accent-primary);
     }
+    .cloud-sync-pill {
+      border-radius: 999px;
+      font-weight: 700;
+      padding: 6px 13px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .cloud-sync-pill.synced {
+      background: var(--accent-success-soft);
+      color: var(--accent-success);
+      border-color: var(--accent-success);
+    }
+    .cloud-sync-pill.syncing {
+      background: var(--accent-warn-soft);
+      color: var(--accent-warn);
+      border-color: var(--accent-warn);
+    }
+    .cloud-sync-pill.ready {
+      background: var(--accent-primary-soft);
+      color: var(--text-primary);
+      border-color: var(--accent-primary);
+    }
+    .cloud-sync-pill.error {
+      background: var(--accent-danger-soft);
+      color: var(--accent-danger);
+      border-color: var(--accent-danger);
+    }
+    .cloud-sync-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
 </style>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -2723,13 +2760,22 @@ Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
         <div class="header-right-controls">
           <button
             type="button"
+            id="cloudSyncStatusBtn"
+            class="btn btn-sm cloud-sync-pill"
+            onclick="handleHeaderCloudSyncClick()"
+            title="點擊立即連線或同步 Google Drive 跨裝置雲端資料"
+          >
+            ☁️ 跨裝置雲端同步
+          </button>
+          <button
+            type="button"
             id="appVersionBadgeBtn"
             class="btn btn-sm btn-soft"
             onclick="openVersionChangelogModal()"
             title="點擊查看版本更新日誌與核心功能完整性檢核"
             style="border-radius:999px; font-weight:800; padding:6px 13px;"
           >
-            🏷 v1.2.0
+            🏷 v1.3.0
           </button>
           <div class="theme-switcher" role="group" aria-label="配色風格切換">
             <span class="theme-label">配色風格：</span>
@@ -3597,19 +3643,40 @@ Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h3>Gmail API 與提醒設定</h3>
-          <div class="brand-meta">填入 Google OAuth Client ID 即可同步真實 Gmail；未填入時可先以示範資料操作</div>
+          <h3>Gmail API、Google Drive 跨裝置雲端同步與提醒設定</h3>
+          <div class="brand-meta">共用同一組 Google OAuth Client ID，即可同時支援 Gmail 信件追蹤與跨裝置自動雲端同步</div>
         </div>
         <button type="button" class="btn btn-sm" onclick="closeModal('settingsModal')">✕ 關閉</button>
       </div>
 
       <div class="note-line" style="margin-bottom:12px;">
-        <strong>真實 Gmail 同步說明：</strong>請先在 Google Cloud 啟用 <strong>Gmail API</strong>，並在 OAuth 用戶端「已授權的 JavaScript 來源」填入 <code>https://blairli-sane.github.io</code>。按「一鍵同步」時會跳出 Google 授權視窗，抓取包含 <code>FollowUp</code>（含子標籤如 <code>FollowUp/...</code>）的信件。
+        <strong>Google Cloud 啟用說明：</strong>請在 Google Cloud 專案啟用 <strong>Gmail API</strong> 與 <strong>Google Drive API</strong>，於 OAuth 資料存取範圍加入 <code>https://www.googleapis.com/auth/drive.appdata</code>，並在「已授權的 JavaScript 來源」填入 <code>https://blairli-sane.github.io</code>。
       </div>
 
       <div class="form-field">
         <label for="oauthClientIdInput">Google OAuth Client ID（.apps.googleusercontent.com）</label>
-        <input type="text" id="oauthClientIdInput" class="text-input" placeholder="貼上你的 Client ID" />
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="oauthClientIdInput" class="text-input" style="flex:1; min-width:240px;" placeholder="貼上你的 Client ID" />
+          <button type="button" class="btn btn-sm btn-soft" onclick="copyCrossDevicePairingUrl()" title="產生包含此 Client ID 的專屬網址，傳到手機或另一台電腦點開即自動帶入 Client ID！">🔗 複製新裝置免填 ID 連結</button>
+        </div>
+      </div>
+
+      <div class="cloud-sync-box">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+          <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; font-size:13.5px; margin:0;">
+            <input type="checkbox" id="driveAutoSyncCheckbox" checked />
+            <span>☁️ 啟用 Google Drive 跨裝置自動雲端同步（專屬隱藏空間 <code>appDataFolder</code>）</span>
+          </label>
+          <span id="settingsCloudSyncBadge" class="tag-pill">尚未連線雲端</span>
+        </div>
+        <div id="settingsCloudSyncMeta" style="font-size:12px; color:var(--text-secondary); margin-bottom:10px; line-height:1.5;">
+          連線後，你在任何裝置的新增／修改都會在 <strong>2 秒後自動上傳雲端</strong>；換電腦或手機打開並點選右上角「☁️ 雲端同步」就會自動載入最新進度，免手動匯出入檔案！
+        </div>
+        <div class="action-group">
+          <button type="button" class="btn btn-sm btn-primary" onclick="saveClientIdAndConnectDrive()">☁️ 立即登入並智慧同步雲端</button>
+          <button type="button" class="btn btn-sm" onclick="pullStateFromGoogleDrive(true)">⬇ 從雲端下載覆蓋本機</button>
+          <button type="button" class="btn btn-sm" onclick="pushStateToGoogleDrive(true)">⬆ 將本機上傳覆蓋雲端</button>
+        </div>
       </div>
 
       <div class="form-grid">
@@ -3993,7 +4060,7 @@ Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
     <div class="modal-card" style="max-width:780px;">
       <div class="modal-header">
         <div>
-          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.2.0）</h3>
+          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.3.0）</h3>
           <div class="brand-meta">以 <code>gmail-followup-tracker-latest-export_7.html</code> 為乾淨起點｜GitHub 部署主檔：<code>index.html</code></div>
         </div>
         <button type="button" class="btn btn-sm" onclick="closeModal('versionChangelogModal')">✕ 關閉</button>
@@ -5157,6 +5224,8 @@ Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
           myEmailAddress: "blair.li@sanemechanic.com, Blair Li",
           ignoredSenders: "reminders@mailsuite.com, Mailsuite Reminder",
           browserNotify: true,
+          driveAutoSync: true,
+          lastCloudSyncAt: "",
           gmailConnected: false,
           connectedEmail: ""
         },
@@ -5368,8 +5437,28 @@ Versioned Export: gmail-followup-tracker-v1.2.0-20261215.html
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    let __appBootstrapped = false;
+
+    function persistStateToLocalStorageOnly() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (quotaErr) {
+        console.warn("本機 localStorage 容量已達上限（可能包含多張高畫質截圖），完整資料將由 Google Drive 雲端同步保存：", quotaErr);
+      }
+    }
+
+    function saveState(options = null) {
+      const fromCloud = Boolean(options && options.fromCloud);
+      const skipTimestamp = Boolean(options && options.skipTimestamp);
+      if (__appBootstrapped && !fromCloud && !skipTimestamp) {
+        state._localUpdatedAt = Date.now();
+      }
+      persistStateToLocalStorageOnly();
+      if (__appBootstrapped && !fromCloud && !skipTimestamp) {
+        if (typeof scheduleAutoPushToGoogleDrive === "function") {
+          scheduleAutoPushToGoogleDrive();
+        }
+      }
     }
 
 
@@ -6915,6 +7004,14 @@ Best regards,`;
 
     let gmailAccessToken = null;
     let gmailTokenExpiresAt = 0;
+    let gmailGrantedScopes = "";
+    const DRIVE_SYNC_FILENAME = "gmail_crm_tracker_cloud_v1.json";
+    let driveCloudFileId = null;
+    let driveSyncStatus = "disconnected"; // disconnected | ready | syncing | synced | error
+    let driveSyncErrorMsg = "";
+    let driveSyncInFlight = false;
+    let drivePendingLocalPush = false;
+    let lastDriveRemoteCheckMs = 0;
 
     function clearDemoTasksKeepReal() {
       state.tasks = state.tasks.filter((t) => t.source === "gmail");
@@ -6923,9 +7020,19 @@ Best regards,`;
       showToast("已清除示範追蹤事項");
     }
 
-    function requestGmailAccessToken(clientId) {
+    function isTokenValidNow() {
+      return Boolean(gmailAccessToken && Date.now() < gmailTokenExpiresAt - 15000);
+    }
+
+    function hasDriveAppDataScope() {
+      return isTokenValidNow() && gmailGrantedScopes.includes("drive.appdata");
+    }
+
+    function requestGmailAccessToken(clientId, options = {}) {
+      const wantDrive = Boolean(options.requireDrive || (state.settings && state.settings.driveAutoSync !== false));
+      const onlyDrive = Boolean(options.onlyDrive);
       return new Promise((resolve, reject) => {
-        if (gmailAccessToken && Date.now() < gmailTokenExpiresAt - 15000) {
+        if (isTokenValidNow() && (!wantDrive || hasDriveAppDataScope())) {
           resolve(gmailAccessToken);
           return;
         }
@@ -6933,9 +7040,16 @@ Best regards,`;
           reject(new Error("Google 登入元件尚未載入，請確認網路連線或重新整理頁面"));
           return;
         }
+        const scopes = [];
+        if (!onlyDrive) {
+          scopes.push("https://www.googleapis.com/auth/gmail.readonly", "https://www.googleapis.com/auth/gmail.labels");
+        }
+        if (wantDrive) {
+          scopes.push("https://www.googleapis.com/auth/drive.appdata");
+        }
         const tokenClient = window.google.accounts.oauth2.initTokenClient({
           client_id: clientId,
-          scope: "https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.labels",
+          scope: scopes.join(" "),
           callback: (resp) => {
             if (resp && resp.error) {
               reject(new Error(resp.error_description || resp.error));
@@ -6947,12 +7061,485 @@ Best regards,`;
             }
             gmailAccessToken = resp.access_token;
             gmailTokenExpiresAt = Date.now() + (Number(resp.expires_in || 3600) * 1000);
+            gmailGrantedScopes = String(resp.scope || scopes.join(" "));
+            updateCloudSyncUiBadge();
             resolve(gmailAccessToken);
           }
         });
-        tokenClient.requestAccessToken({ prompt: "" });
+        tokenClient.requestAccessToken({ prompt: options.prompt !== undefined ? options.prompt : "" });
       });
     }
+
+    function formatShortTimeHm(isoOrMs) {
+      if (!isoOrMs) return "";
+      const d = new Date(isoOrMs);
+      if (isNaN(d.getTime())) return "";
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function updateCloudSyncUiBadge() {
+      const btn = document.getElementById("cloudSyncStatusBtn");
+      const modalBadge = document.getElementById("settingsCloudSyncBadge");
+      const modalMeta = document.getElementById("settingsCloudSyncMeta");
+      const hasCid = Boolean(state.settings && (state.settings.clientId || "").trim());
+      const autoOn = !(state.settings && state.settings.driveAutoSync === false);
+      const lastSyncStr = state.settings && state.settings.lastCloudSyncAt
+        ? formatDateTime(state.settings.lastCloudSyncAt)
+        : "";
+
+      if (!btn) return;
+      btn.classList.remove("synced", "syncing", "ready", "error");
+
+      if (!hasCid) {
+        btn.textContent = "☁️ 設定跨裝置同步";
+        if (modalBadge) modalBadge.textContent = "未填 Client ID";
+        return;
+      }
+
+      if (driveSyncStatus === "syncing" || drivePendingLocalPush) {
+        btn.classList.add("syncing");
+        btn.textContent = drivePendingLocalPush ? "☁️ 變更待上傳..." : "☁️ 雲端同步中...";
+        if (modalBadge) modalBadge.textContent = "同步處理中...";
+      } else if (driveSyncStatus === "error") {
+        btn.classList.add("error");
+        btn.textContent = "☁️ 雲端同步異常（點擊重試）";
+        if (modalBadge) modalBadge.textContent = "同步失敗";
+        if (modalMeta && driveSyncErrorMsg) {
+          modalMeta.innerHTML = `<span style="color:var(--accent-danger); font-weight:700;">⚠ ${escapeHtml(driveSyncErrorMsg)}</span>`;
+        }
+      } else if (hasDriveAppDataScope() && driveSyncStatus === "synced") {
+        btn.classList.add("synced");
+        const hm = formatShortTimeHm(state.settings.lastCloudSyncAt);
+        btn.textContent = `☁️ 雲端已自動同步${hm ? " " + hm.slice(0, 5) : ""}`;
+        if (modalBadge) modalBadge.textContent = `✓ 已連線雲端${autoOn ? "（自動同步中）" : ""}`;
+        if (modalMeta && lastSyncStr) {
+          modalMeta.innerHTML = `上次雲端同步時間：<strong>${escapeHtml(lastSyncStr)}</strong>｜你在任何裝置的變更皆會自動存入個人 Google Drive 專屬空間。`;
+        }
+      } else {
+        btn.classList.add("ready");
+        btn.textContent = "☁️ 點此登入雲端同步";
+        if (modalBadge) modalBadge.textContent = lastSyncStr ? `待登入（上次同步：${lastSyncStr.slice(5)}）` : "已設 ID，待登入授權";
+      }
+    }
+
+    async function findDriveAppDataFile(token) {
+      const q = encodeURIComponent(`name='${DRIVE_SYNC_FILENAME}' and trashed=false`);
+      const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=5&orderBy=modifiedTime desc&fields=files(id,name,modifiedTime,size)&q=${q}`;
+      const res = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) {
+        const errTxt = await res.text();
+        if (res.status === 403 && (errTxt.includes("accessNotConfigured") || errTxt.includes("Google Drive API"))) {
+          throw new Error("尚未在 Google Cloud 啟用「Google Drive API」！請至 Google Cloud Console 搜尋 Google Drive API 按下「啟用」，等 1 分鐘後再試。");
+        }
+        if (res.status === 401 || res.status === 403) {
+          throw new Error("Google Drive 權限不足或已過期，請確認已在 OAuth 範圍加入 drive.appdata 並重新授權。");
+        }
+        throw new Error(`讀取 Google Drive 失敗 (${res.status})：${errTxt.slice(0, 120)}`);
+      }
+      const data = await res.json();
+      const files = Array.isArray(data.files) ? data.files : [];
+      if (files.length > 0) {
+        driveCloudFileId = files[0].id;
+        return files[0];
+      }
+      return null;
+    }
+
+    async function downloadDriveAppDataJson(fileId, token) {
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) {
+        const errTxt = await res.text();
+        throw new Error(`下載雲端資料失敗 (${res.status})：${errTxt.slice(0, 120)}`);
+      }
+      return res.json();
+    }
+
+    async function uploadDriveAppDataJson(token, existingFileId = null) {
+      const nowMs = state._localUpdatedAt || Date.now();
+      state._localUpdatedAt = nowMs;
+      const snapshotState = JSON.parse(JSON.stringify(state));
+      const payloadObj = {
+        app: "gmail-crm-followup-tracker",
+        version: APP_VERSION_INFO.version,
+        updatedAt: nowMs,
+        exportedAt: new Date(nowMs).toISOString(),
+        state: snapshotState
+      };
+      const jsonBody = JSON.stringify(payloadObj);
+
+      if (existingFileId) {
+        const patchRes = await fetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(existingFileId)}?uploadType=media`, {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json; charset=UTF-8"
+          },
+          body: jsonBody
+        });
+        if (patchRes.status === 404) {
+          driveCloudFileId = null;
+          return uploadDriveAppDataJson(token, null);
+        }
+        if (!patchRes.ok) {
+          const errTxt = await patchRes.text();
+          throw new Error(`更新雲端備份檔失敗 (${patchRes.status})：${errTxt.slice(0, 120)}`);
+        }
+        const updatedMeta = await patchRes.json();
+        if (updatedMeta && updatedMeta.id) driveCloudFileId = updatedMeta.id;
+        return updatedMeta;
+      }
+
+      // Create new file in appDataFolder via multipart
+      const boundary = "-------DriveAppDataSyncBoundary" + Date.now();
+      const metadata = {
+        name: DRIVE_SYNC_FILENAME,
+        parents: ["appDataFolder"],
+        mimeType: "application/json"
+      };
+      const multipartBody =
+        `--${boundary}\r\n` +
+        `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+        `${JSON.stringify(metadata)}\r\n` +
+        `--${boundary}\r\n` +
+        `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+        `${jsonBody}\r\n` +
+        `--${boundary}--`;
+
+      const createRes = await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,modifiedTime", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": `multipart/related; boundary=${boundary}`
+        },
+        body: multipartBody
+      });
+      if (!createRes.ok) {
+        const errTxt = await createRes.text();
+        throw new Error(`建立 Google Drive 雲端檔失敗 (${createRes.status})：${errTxt.slice(0, 120)}`);
+      }
+      const createdMeta = await createRes.json();
+      if (createdMeta && createdMeta.id) driveCloudFileId = createdMeta.id;
+      return createdMeta;
+    }
+
+    function applyIncomingCloudState(cloudPayload) {
+      const incomingState = (cloudPayload && cloudPayload.state) ? cloudPayload.state : cloudPayload;
+      if (!incomingState || typeof incomingState !== "object" || !Array.isArray(incomingState.tasks)) {
+        throw new Error("雲端資料結構無法識別");
+      }
+      // Keep safety backup in memory before applying
+      window.__preCloudPullSnapshot = JSON.parse(JSON.stringify(state));
+
+      const currentClientId = (state.settings && state.settings.clientId) || "";
+      const base = createInitialState();
+      const cloudUpdatedAt = Number(cloudPayload.updatedAt || incomingState._localUpdatedAt || Date.now());
+
+      state = {
+        ...base,
+        ...incomingState,
+        _localUpdatedAt: cloudUpdatedAt,
+        settings: {
+          ...base.settings,
+          ...(incomingState.settings || {}),
+          clientId: currentClientId || (incomingState.settings && incomingState.settings.clientId) || "",
+          lastCloudSyncAt: new Date().toISOString()
+        }
+      };
+
+      saveState({ fromCloud: true });
+      document.body.setAttribute("data-theme", state.theme || "rose-blue");
+      const rb = document.getElementById("themeRoseBlueBtn");
+      const bp = document.getElementById("themeBerryPinkBtn");
+      const eg = document.getElementById("themeEyeGreenBtn");
+      if (rb) rb.classList.toggle("active", state.theme === "rose-blue");
+      if (bp) bp.classList.toggle("active", state.theme === "berry-pink");
+      if (eg) eg.classList.toggle("active", state.theme === "eye-green");
+
+      document.getElementById("viewListBtn")?.classList.toggle("btn-soft", state.viewMode === "list");
+      document.getElementById("viewRowsBtn")?.classList.toggle("btn-soft", state.viewMode === "rows");
+      document.getElementById("viewClientBtn")?.classList.toggle("btn-soft", state.viewMode === "client");
+      updateConnectionBadge();
+      renderAll();
+    }
+
+    async function pushStateToGoogleDrive(isManualForce = false) {
+      const clientId = (state.settings && state.settings.clientId || "").trim();
+      if (!clientId) {
+        if (isManualForce) {
+          showToast("請先貼上 Google OAuth Client ID");
+          openSettingsModal();
+        }
+        return false;
+      }
+      if (driveSyncInFlight) return false;
+      driveSyncInFlight = true;
+      driveSyncStatus = "syncing";
+      driveSyncErrorMsg = "";
+      updateCloudSyncUiBadge();
+
+      try {
+        const token = await requestGmailAccessToken(clientId, { requireDrive: true });
+        let targetId = driveCloudFileId;
+        if (!targetId) {
+          const found = await findDriveAppDataFile(token);
+          if (found) targetId = found.id;
+        }
+        await uploadDriveAppDataJson(token, targetId);
+        drivePendingLocalPush = false;
+        state.settings.lastCloudSyncAt = new Date().toISOString();
+        lastDriveRemoteCheckMs = Date.now();
+        persistStateToLocalStorageOnly();
+        driveSyncStatus = "synced";
+        updateCloudSyncUiBadge();
+        if (isManualForce) {
+          showToast("☁️ 已將本機最新資料完整上傳至 Google Drive 雲端！");
+        }
+        return true;
+      } catch (err) {
+        console.error("Google Drive push error:", err);
+        driveSyncStatus = "error";
+        driveSyncErrorMsg = err.message || "雲端上傳失敗";
+        updateCloudSyncUiBadge();
+        if (isManualForce) showToast(driveSyncErrorMsg);
+        return false;
+      } finally {
+        driveSyncInFlight = false;
+      }
+    }
+
+    async function pullStateFromGoogleDrive(isManualForce = false) {
+      const clientId = (state.settings && state.settings.clientId || "").trim();
+      if (!clientId) {
+        showToast("請先填入 Google OAuth Client ID");
+        openSettingsModal();
+        return false;
+      }
+      if (driveSyncInFlight) return false;
+      driveSyncInFlight = true;
+      driveSyncStatus = "syncing";
+      driveSyncErrorMsg = "";
+      updateCloudSyncUiBadge();
+
+      try {
+        const token = await requestGmailAccessToken(clientId, { requireDrive: true });
+        const cloudMeta = await findDriveAppDataFile(token);
+        if (!cloudMeta) {
+          driveSyncStatus = "synced";
+          updateCloudSyncUiBadge();
+          showToast("Google Drive 雲端尚無備份紀錄，請先在有資料的裝置執行上傳同步");
+          return false;
+        }
+        const cloudData = await downloadDriveAppDataJson(cloudMeta.id, token);
+        applyIncomingCloudState(cloudData);
+        drivePendingLocalPush = false;
+        lastDriveRemoteCheckMs = Date.now();
+        driveSyncStatus = "synced";
+        updateCloudSyncUiBadge();
+        showToast("☁️ 已從 Google Drive 下載並套用最新跨裝置雲端資料！");
+        return true;
+      } catch (err) {
+        console.error("Google Drive pull error:", err);
+        driveSyncStatus = "error";
+        driveSyncErrorMsg = err.message || "雲端讀取失敗";
+        updateCloudSyncUiBadge();
+        showToast(driveSyncErrorMsg);
+        return false;
+      } finally {
+        driveSyncInFlight = false;
+      }
+    }
+
+    async function connectAndSmartSyncDrive(silentIfUpToDate = false) {
+      const clientId = (state.settings && state.settings.clientId || "").trim();
+      if (!clientId) {
+        openSettingsModal();
+        showToast("請先貼上 Google OAuth Client ID 即可啟用跨裝置自動雲端同步");
+        return;
+      }
+      if (driveSyncInFlight) return;
+      driveSyncInFlight = true;
+      driveSyncStatus = "syncing";
+      driveSyncErrorMsg = "";
+      updateCloudSyncUiBadge();
+
+      try {
+        const token = await requestGmailAccessToken(clientId, { requireDrive: true });
+        const cloudMeta = await findDriveAppDataFile(token);
+
+        if (!cloudMeta) {
+          // First ever device connecting -> upload current local data to initialize cloud
+          await uploadDriveAppDataJson(token, null);
+          drivePendingLocalPush = false;
+          state.settings.lastCloudSyncAt = new Date().toISOString();
+          lastDriveRemoteCheckMs = Date.now();
+          persistStateToLocalStorageOnly();
+          driveSyncStatus = "synced";
+          updateCloudSyncUiBadge();
+          showToast("☁️ 已在 Google Drive 建立專屬雲端同步檔並完成首次備份！");
+          return;
+        }
+
+        // Cloud file exists -> compare timestamps safely
+        const cloudData = await downloadDriveAppDataJson(cloudMeta.id, token);
+        const cloudUpdatedAt = Number(
+          (cloudData && cloudData.updatedAt) ||
+          (cloudData && cloudData.state && cloudData.state._localUpdatedAt) ||
+          (cloudMeta.modifiedTime ? Date.parse(cloudMeta.modifiedTime) : 0) ||
+          0
+        );
+        const localUpdatedAt = Number(state._localUpdatedAt || 0);
+
+        if (!localUpdatedAt || cloudUpdatedAt > localUpdatedAt + 500) {
+          // Cloud is newer (or this is a fresh/newly opened device!) -> Pull from Cloud!
+          applyIncomingCloudState(cloudData);
+          drivePendingLocalPush = false;
+          lastDriveRemoteCheckMs = Date.now();
+          driveSyncStatus = "synced";
+          updateCloudSyncUiBadge();
+          showToast("☁️ 已自動載入另一台裝置在 Google Drive 上的最新資料！");
+        } else if (localUpdatedAt > cloudUpdatedAt + 500 || drivePendingLocalPush) {
+          // Local has newer edits -> Push to Cloud!
+          await uploadDriveAppDataJson(token, cloudMeta.id);
+          drivePendingLocalPush = false;
+          state.settings.lastCloudSyncAt = new Date().toISOString();
+          lastDriveRemoteCheckMs = Date.now();
+          persistStateToLocalStorageOnly();
+          driveSyncStatus = "synced";
+          updateCloudSyncUiBadge();
+          if (!silentIfUpToDate) {
+            showToast("☁️ 已將本機較新的變更自動同步至 Google Drive！");
+          }
+        } else {
+          // Already identical
+          state.settings.lastCloudSyncAt = new Date().toISOString();
+          lastDriveRemoteCheckMs = Date.now();
+          persistStateToLocalStorageOnly();
+          driveSyncStatus = "synced";
+          updateCloudSyncUiBadge();
+          if (!silentIfUpToDate) {
+            showToast("☁️ 雲端與本機資料已是最新同步狀態！");
+          }
+        }
+      } catch (err) {
+        console.error("Smart Drive Sync error:", err);
+        driveSyncStatus = "error";
+        driveSyncErrorMsg = err.message || "Google Drive 同步失敗";
+        updateCloudSyncUiBadge();
+        showToast(driveSyncErrorMsg);
+      } finally {
+        driveSyncInFlight = false;
+      }
+    }
+
+    function scheduleAutoPushToGoogleDrive() {
+      if (state.settings && state.settings.driveAutoSync === false) return;
+      const clientId = (state.settings && state.settings.clientId || "").trim();
+      if (!clientId) return;
+
+      drivePendingLocalPush = true;
+      updateCloudSyncUiBadge();
+
+      // Only auto-push silently if user already has an active Drive-authorized OAuth token in this session
+      if (!hasDriveAppDataScope()) return;
+
+      clearTimeout(window.__driveAutoPushTimer);
+      window.__driveAutoPushTimer = setTimeout(() => {
+        pushStateToGoogleDrive(false);
+      }, 2000);
+    }
+
+    function handleHeaderCloudSyncClick() {
+      const clientId = (state.settings && state.settings.clientId || "").trim();
+      if (!clientId) {
+        openSettingsModal();
+        setTimeout(() => document.getElementById("oauthClientIdInput")?.focus(), 80);
+        return;
+      }
+      connectAndSmartSyncDrive(false);
+    }
+
+    function saveClientIdAndConnectDrive() {
+      const cidInput = document.getElementById("oauthClientIdInput");
+      if (cidInput && cidInput.value.trim()) {
+        state.settings.clientId = cidInput.value.trim();
+      }
+      const autoChk = document.getElementById("driveAutoSyncCheckbox");
+      if (autoChk) {
+        state.settings.driveAutoSync = autoChk.checked;
+      }
+      saveState({ skipTimestamp: true });
+      updateConnectionBadge();
+      updateCloudSyncUiBadge();
+      connectAndSmartSyncDrive(false);
+    }
+
+    function copyCrossDevicePairingUrl() {
+      const cidFromInput = (document.getElementById("oauthClientIdInput")?.value || "").trim();
+      const cid = cidFromInput || (state.settings && state.settings.clientId || "").trim();
+      if (!cid) {
+        showToast("請先在欄位貼上 Google OAuth Client ID，再複製跨裝置連結");
+        return;
+      }
+      const baseOriginPath = window.location.href.split("#")[0].split("?")[0];
+      const targetBase = baseOriginPath.startsWith("http")
+        ? baseOriginPath
+        : "https://blairli-sane.github.io/";
+      const pairingUrl = `${targetBase}#cid=${encodeURIComponent(cid)}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pairingUrl).catch(() => {});
+      }
+      showToast("🔗 已複製「新裝置免填 ID 專屬連結」！在手機或另一台電腦點開並加入書籤，即可一鍵登入雲端同步");
+    }
+
+    function checkUrlHashForPairingClientId() {
+      const h = String(window.location.hash || "");
+      const m = h.match(/(?:^|[#&])cid=([^&]+)/);
+      if (m && m[1]) {
+        try {
+          const incomingCid = decodeURIComponent(m[1]).trim();
+          if (incomingCid) {
+            state.settings.clientId = incomingCid;
+            state.settings.gmailConnected = true;
+            state.settings.driveAutoSync = true;
+            persistStateToLocalStorageOnly();
+            if (window.history && window.history.replaceState) {
+              window.history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+            setTimeout(() => {
+              showToast("🔗 已自動帶入跨裝置 Client ID！請點擊右上角「☁️ 點此登入雲端同步」載入你的雲端資料");
+            }, 400);
+          }
+        } catch (e) {}
+      }
+    }
+
+    // Auto-check cloud updates when user switches back to this browser tab on another device
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        if (
+          state.settings &&
+          state.settings.driveAutoSync !== false &&
+          hasDriveAppDataScope() &&
+          !driveSyncInFlight &&
+          !drivePendingLocalPush &&
+          (Date.now() - lastDriveRemoteCheckMs > 25000)
+        ) {
+          connectAndSmartSyncDrive(true);
+        }
+      }
+    });
+
+    window.addEventListener("beforeunload", (e) => {
+      if (drivePendingLocalPush && hasDriveAppDataScope() && !driveSyncInFlight) {
+        clearTimeout(window.__driveAutoPushTimer);
+        pushStateToGoogleDrive(false);
+      }
+    });
 
     async function gmailApiGet(path, token) {
       const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`, {
@@ -7301,6 +7888,9 @@ Best regards,`;
         saveState();
         renderAll();
         showToast(`已同步 ${deduplicatedGmailTasks.length} 筆最新往來信件（同信串已合併留最新一封）`);
+        if (state.settings && state.settings.driveAutoSync !== false && hasDriveAppDataScope()) {
+          pushStateToGoogleDrive(false);
+        }
       } catch (err) {
         console.error(err);
         showToast(err.message || "Gmail 同步失敗，請檢查 Client ID 與 Google Cloud 授權來源");
@@ -7405,6 +7995,9 @@ Best regards,`;
       document.getElementById("myEmailAddressInput").value = state.settings.myEmailAddress || "";
       document.getElementById("ignoredSendersInput").value = state.settings.ignoredSenders || "";
       document.getElementById("browserNotifyCheckbox").checked = state.settings.browserNotify !== false;
+      const driveChk = document.getElementById("driveAutoSyncCheckbox");
+      if (driveChk) driveChk.checked = state.settings.driveAutoSync !== false;
+      updateCloudSyncUiBadge();
       openModal("settingsModal");
     }
 
@@ -7416,23 +8009,31 @@ Best regards,`;
       state.settings.myEmailAddress = document.getElementById("myEmailAddressInput").value.trim();
       state.settings.ignoredSenders = document.getElementById("ignoredSendersInput").value.trim();
       state.settings.browserNotify = document.getElementById("browserNotifyCheckbox").checked;
+      const driveChk = document.getElementById("driveAutoSyncCheckbox");
+      if (driveChk) state.settings.driveAutoSync = driveChk.checked;
       state.settings.gmailConnected = Boolean(state.settings.clientId);
       const merged = applyCompanyConsolidationNow();
-      saveState();
+      saveState({ skipTimestamp: !merged });
       updateConnectionBadge();
+      updateCloudSyncUiBadge();
       renderAll();
       closeModal("settingsModal");
-      showToast(merged > 0 ? `已儲存設定並更新／排除 ${merged} 筆項目` : "已儲存 Gmail API 與提醒設定");
+      showToast(merged > 0 ? `已儲存設定並更新／排除 ${merged} 筆項目` : "已儲存 Gmail 與 Google Drive 雲端同步設定");
     }
 
     function updateConnectionBadge() {
       const badge = document.getElementById("connectionStatusBadge");
       if (state.settings.clientId) {
-        badge.textContent = "已設定 Gmail OAuth Client ID";
+        badge.textContent = hasDriveAppDataScope()
+          ? "已連線 Gmail + Google Drive 雲端"
+          : "已設定 Google OAuth Client ID";
         badge.classList.remove("demo");
       } else {
-        badge.textContent = "示範模式（可接真實 Gmail API）";
+        badge.textContent = "示範模式（可接 Gmail + 雲端同步）";
         badge.classList.add("demo");
+      }
+      if (typeof updateCloudSyncUiBadge === "function") {
+        updateCloudSyncUiBadge();
       }
     }
 
@@ -14223,12 +14824,22 @@ Best regards,`;
 
 
     const APP_VERSION_INFO = {
-      version: "v1.2.0",
-      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.1.0)",
-      releaseDate: "2026-12-15",
+      version: "v1.3.0",
+      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.2.0)",
+      releaseDate: "2026-12-16",
       canonicalFile: "index.html",
-      exportFileName: "gmail-followup-tracker-v1.2.0-20261215.html",
+      exportFileName: "gmail-followup-tracker-v1.3.0-20261216.html",
       changelog: [
+        {
+          version: "v1.3.0",
+          date: "2026-12-16",
+          title: "新增 Google Drive 跨裝置自動雲端同步（appDataFolder 專屬空間）與免填 ID 快速配對連結",
+          items: [
+            "串接 Google Drive API（drive.appdata 專屬隱藏應用程式空間）：共用既有 Google OAuth Client ID，任何新增／修改於 2 秒後自動背景上傳雲端，並突破瀏覽器本機 5MB 容量上限。",
+            "智慧防覆蓋雙向同步：新裝置或未修改狀態登入時自動「先從雲端拉取最新資料」，絕不會讓空白示範資料誤蓋掉雲端真實紀錄；切換回分頁時亦會自動檢查其他裝置是否有更新。",
+            "右上角新增即時雲端狀態按鈕（☁️ 點此登入雲端同步 ／ ☁️ 雲端已自動同步 HH:MM），並於設定視窗提供「🔗 複製新裝置免填 ID 連結」，手機／平板／新電腦點開即自動帶入 Client ID。"
+          ]
+        },
         {
           version: "v1.2.0",
           date: "2026-12-15",
@@ -14274,7 +14885,8 @@ Best regards,`;
         { key: "tab4Panel", name: "7. 各產品獨立購買週期與可改設定", ok: typeof buildOrdersQuoteCyclePanelHtml === "function" && typeof computePerProductCycleList === "function" && typeof updateProductCycleOverride === "function" },
         { key: "tab4Toolbar", name: "8. 報價/訂單 Excel・PDF・截圖OCR辨識", ok: typeof addManualHistoricalOrder === "function" && typeof handleHistoricalOrderFileImportV2 === "function" && typeof confirmCommitStagingOrderQuotes === "function" && typeof handleOrderQuotePasteEvent === "function" },
         { key: "tab4Charts", name: "9. 雙Y軸(年月/主題色/排序/1-3年區間/單看產品)", ok: typeof buildOrdersLineChartSvgHtml === "function" && typeof buildSinglePartDualAxisChartSvg === "function" && typeof setQuoteChartSortMode === "function" && typeof setQuoteChartTimeSpanFilter === "function" && typeof setBottomTablePartFilter === "function" },
-        { key: "tab5And6", name: "10. 銷售預測看板與已完成封存工作", ok: typeof buildSalesForecastPanelHtml === "function" && typeof buildArchivedTasksPanelHtml === "function" && typeof buildDualPipelinePanelHtml === "function" }
+        { key: "tab5And6", name: "10. 銷售預測看板與已完成封存工作", ok: typeof buildSalesForecastPanelHtml === "function" && typeof buildArchivedTasksPanelHtml === "function" && typeof buildDualPipelinePanelHtml === "function" },
+        { key: "driveCloudSync", name: "11. Google Drive 跨裝置自動雲端同步", ok: typeof connectAndSmartSyncDrive === "function" && typeof pushStateToGoogleDrive === "function" && typeof pullStateFromGoogleDrive === "function" && Boolean(document.getElementById("cloudSyncStatusBtn")) }
       ];
       const passed = checks.filter((c) => c.ok).length;
       const allOk = passed === checks.length;
@@ -14347,14 +14959,17 @@ Best regards,`;
       if (state.mainTab === "crm-ragic") renderCrmRagicTab();
     }
 
+    checkUrlHashForPairingClientId();
     setTheme(state.theme || "rose-blue");
     setViewMode(state.viewMode || "list");
     setTodoFilter(state.todoFilter || "active");
     setMainTab(state.mainTab || "board");
     updateConnectionBadge();
+    updateCloudSyncUiBadge();
     updateClockAndScheduler();
     renderAll();
     verifyFeatureIntegrity();
+    __appBootstrapped = true;
     setInterval(updateClockAndScheduler, 15000);
   </script>
 </body>
