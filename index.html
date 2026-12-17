@@ -2,10 +2,10 @@
 <!--
 ================================================================================
 GMAIL FOLLOWUP & CRM TRACKER — VERSION CONTROL & FEATURE MANIFEST
-Current Version : v1.4.0 (Built strictly upon v1.3.9 / v1.3.8 / v1.3.7 / v1.3.6 / v1.3.5 / v1.3.4 / v1.3.3 / v1.3.2 / v1.3.1 / v1.3.0 / v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
-Release Date    : 2026-12-16
+Current Version : v1.4.1 (Built strictly upon v1.4.0 / v1.3.9 / v1.3.8 / v1.3.7 / v1.3.6 / v1.3.5 / v1.3.4 / v1.3.3 / v1.3.2 / v1.3.1 / v1.3.0 / v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
+Release Date    : 2026-12-17
 Canonical File  : index.html (for GitHub Pages: blairli-sane.github.io)
-Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
+Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
 
 [MANDATORY FEATURE MANIFEST - DO NOT REMOVE OR REGRESS]
 1. MainTab_Board        : 追蹤看板 (Gmail OAuth 同步、Google Drive 跨裝置自動雲端同步 appDataFolder、卡片/條列/依客戶彙總、便利貼、To-do、JSON備份匯出入) [syncFollowUpLabel, connectAndSmartSyncDrive, pushStateToGoogleDrive, pullStateFromGoogleDrive, renderCards, exportBackupJson]
@@ -22,7 +22,7 @@ Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gmail 工作追蹤與定時提醒工具 v1.4.0（CRM 跟進階段與名片正反面留檔版）</title>
+  <title>Gmail 工作追蹤與定時提醒工具 v1.4.1（節慶提醒 3 版本內容＋Gmail 同步修復版）</title>
   <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
   <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAdI0lEQVR4nNWbeZxU1bXvf3vvc07NVT1VT9ANNINAAzKKE6FbRSQxxojdmmhiyICJudHExMSnJtVtNF41iTe5wUSNURPjUB3UqyLBiA1GUWRqpmam6Yae55rrnLP3en9Ug6CoNMl9T9fnU5+uT1eds/f67rXXWWvtVQynKeFwlaiqrlMMIAAgIiOybeXMSPvBCsOKTO3e9U8pnL4JnvxRc6VtwU6nepNdB14Jjp/NTS17hyeQtSa34lubGePm0C1QXx/SKipqJGOMTndewxU23AsoHBbYWU2sFgpcR/c//3yh2bxhYXqg/RI7nZzKUgMQygTZJkwzhUQiCcYAITR4vF5woUMyHXAGQJxv946Zc0i5s38zYsF31zHGkkAGbnV1nfz3q/tBGRYAClcJVl0nAQ0tz/x4odV36BaeHryQpwYQjw4gmTKJG27SfHkkXF5ww8O4w8sZF1BmklQ6omQqDjvSw1Q6ylyGxpxuH6QzAD04vslbOn1ZTuU3H2GMRTY+tFSfff3D1v+W4kfllADQ0PcYQO3v/K0ytfWFW+Vg58WUHEBkcICEO0u5SqYwT9lZ3FU6E0ZwDHR/EFy8NwABIALseARm9yGkO/cgtm+dSjZvJbP/CHc4DJZbNBppZ3CLnVv+o3GLb3mdCAwIMcZq1f83AETEUMMYaogOPbpkiYz2PcriXRjs71d6VhH5py0S/mmL4B41FYIBkoB0dzOsgXbY0V7IeD9kKgbNlwcjtwS6LwgjOAZCywyd6mlFZPsqDGx6kVLtjdLn82vKlQNH4YT7x1z3u5+AMfrf3BIfCYAIDDUhhpoa2v/7Jc960m1VXe1HJIQDWXMWi5zzvgpXfgkIQLypAZGdq5Fs3gyrrxUyOQAQgZQESIEJDWAc3OmHHiiEo3AC/OUXwTP+XOgOA+lYBP3rn0XvW08qFe1GYfEIntZ9LxgLf3p78YSZjfWhkFZZW2sPV8FQKMTXoIKvra1U80MhvqbmRCf7oQCOrjyrBTXeNf8Zn0HVPV2dlqPwDC1/0Q+Zf/JnAACD21ej/51nkGzZCmXGAWlnFNUdABdguhOMCSgrCSgbZFuZ94yDO7xw5I9FYNYXkTXnCuhOFxJt+9Hx8r1I7HvTysrO1lnB5F5t6rUXjZxb2UDhsGDV1aduCUQMQ8pqAOxj/yZ2FMJJARCBgWXeNP6i4tmArqp6enosz8QL9MLLfwZndj6SHU3oevU3iO1aA5ACKQnh8sJRXA53yTQ4S6ZBeLLBtQwIslKAspHuPYJU6w4kWxqQ7twHMpNgQoNjxBQEL7wBgfL5kKZE58r70PvmX2y3x60ZxeW9noofXFRwxoyGcDgsqk8BwlElX35r06gntx++dHZJ3rXtkcQLv7x6wYOMseiQ7nQSAMQ2PnS9NmvpQ2z3ry//i0/2V/d0d1v+GV/Qi75YA+F0YGDzSnS+ci9kvBeMCTCHF/5pixCYfimcxZPAHQagjs0ERADjQ0MxgDHAjkeRaNqE/o3Lkdi/LgPCcCL73K8huOC7ELpA16oH0fX6g9LtcgrnmLN7HIt/V17kY12hUIjX1n64YwwTiWrG5KY9LZ95dOPul/f2RHzKsiB0A+VBb/MP500+v6SkpDUUCjHt/RdvfOh6bfb1D1u7Ddf9uVqq+kh7lxmYeolRdEUIwuFAzxt/QefK+yGEATAOzxnzkXfhd+AaORGQgLJSkIk4GDuRLR33hkBgmgFfeQV8kyoQaVyN7teWwezch961D8Hqb0HRFXcif+ENUHZa9Kx9xDZaN+fF/rrkQSL6MqqrZc1xZvx+qauuBgdQ17DrZ3u6Iz6kkykOGJaZtvYZ+qg/bzr4HwBubS8u1k4AQBTijNVaba//cXFyw9Pf6+jvsFwlU/WCy++AcDjRXf8ndK16ANxwgcCQv/AHyDnnGjBGUIl4ZmkZB+PiwxYnYwEAQAoymQEVmHIh3KNnoeOlexDbsQrRbStBSmFE9d3Iv+RGWANt2kDDS9ZIf9fipvDPbiyrq/tlfU3N8dv6RACTJ1MoFOIH+mM5TEkiQCeAC8EEKakaW7sKjn6Xv6c8sZqaWlAP+eP7337QSgw4yOkXhZf9lDn8ueh793l0rXoAwnCBCR0jrroPefOuAVkJKDOJzEOfn2w+H0qCDV1jJ+MQDg9GXH0vss65BhAaYjtWoXPFr8EZR8FnfwxH4Rla++FDNnU23t3b+NaUitpaGQ5XnZT0rPZiUVtbq0qzfUnK2IjNGJRSsKUiPjo/O/EBAGtqakRtLdT+FT/+ljFwMD8Rj9m553yFe0dPRbxlJ7peuR9cdwIAiq/8BXzl8yHjsYzSw1L8JCi4AEkLlE6i8NJbkDWnGuACAxvC6Hv3eTizg8hfcCOTXGdavNPoevOJ2xk4VZ3sZlVhsenh662lDy2f2dg1OI6UZLrL47CIc83jdY4NuOWiSWMfAcCKli6VHMisfkVNrSQir+xvujk20EvOEZN59jlfhjRT6Pz7r6HMBCBNBBfeDF/5fKh4DBAfcCH/CgUABGWmUfC5W+Aeew4gLfTU/wGJrsMITKmEf1Il7+/tUXq0bXH7+mfLUVWniELH6Ifq6zXtb9XyufU7b++VbPWApfKDLr1zhEs8PjE/a+8It7bs6umjZ54/ZUwDQKhlTGU0qKvjrBqy5eX/+o5bDhb3mqZdMPtKzeELoOed5Ugc3ADOObyTLkT22VdBJRLDVp4IUEQQnIGIQAD4+xwlGAekBDccKPjcT9DSuRdWXwv61v0FIy6/DTnnXsPie9+Qerpfj+995/+wubg2XNXIAWDpQxv12srZ1l/f2HzDyn3td3VGEyjL9fXMH1Oy8BsXztxKRE7GWOrxoZGAjAPlAFBTXU1EpKc79nwlOdhNRnA0809dCCuZQP/6Z8AYA3cFkHfR9wBSw84hiQBNMHhcBgDAoWtwO3QoOokT5xwynYSzqAzZc78EgCG6fRUSbQfgGTMLrrFn8+hgH6nepsr+/v6s6ro6NT9Urz18/Wxr6Z9fnvvEu7trdrd1Ymyuv/v8ktwF37hw5taqUNhgjKXm19drIaKMqR0dLhwOi1pARZu3jOfJ3kmJWIzcY88RjkAuonvfQrpzPwCC/8zPwVk4BmSmhrXniQBN4xhMprHstQ246al/4Efh1Vi7uxluhw46CQQmBMg0kTX7Chj542APtGNw6woIweCffAG3JCndjBRH//lwRVVVmL9RW2kvX7+9pjdqvpVUCE4IBnoun1hy8dKF5zeE6uu1utpqk4jY2spKu5axE+IHHty5jAFA75ZXzmKJHg2Gi7wTzgcARHe+CpIWuMOLwPTPg6TKPOqGIYwBUirc9dJb+OOb27CroxfvHGzDrcvXon5XM1wOA7ZUkIqghrYGwKBsC3pWHnyTKkEkkdj/Fqx0Cu6yuRD+QhIqSZHWvQvr6qrli+9u+/lzO1pCbYMxMbkw0P35CfkXf/H8GQ2h+nqttrLSzszj5DED70Y+BwCr9/B5GqWheYPkHFEOKxZBum0PQBLOEeVwFI4DWeawVl8qgqFr2NDUjvWH2lHg98Cpawi4HOCcIbyhEWnLhtdlwON2wKXrEJxBEUERoGwFz8T5EO5smN1NSLbthiN3JIzgKJ6IDjC3jE57vrHz5081NN2xv70LZ44M9lw9ddzFl5931pbjlf8o4WiEJCLDHuwYnYpHoWePYEZ2AdJdB2BFOsC4BnfpTHBDB2h4GalUBC40xC0bRy1dEcGSCl6Hjt0dffj6Yyvw8xffxAsbd2FXWzcSaQtuQ4fH7YSTA56iCdBzSyETA0h3HgDngCNYxpPJNNJMP/e5N9fdsa+zH2eVFfdcO7VkQeWMMxpOVXkA0Krr6iQBPuHPn5ds2wlfTinnDEh37AWZKTAh4BhxRia2P0XzV5lKBvxeJ3Yd6cQLm3dDFxxpy4YmBIgIsbSFPI8TTT0D2HakC89u2IVcrxt5XhemjQxiYkEuxhdkYVRhIdz5o5Bs3ox0514wAI6CcRCajoEje2Sru12cM35S781zxy8YM2bksJQHMlkiDm56jexId4oJ4RC+PDAAdqQTmVqQgHAFPvQGQxVRgGUSSKkITl0DQHh63XY8sW47OiMJlGT74NI1tEfiYAz4zPgSfLdyJvriKWxv7cLejj7sbOtBVzSO8MZe6ELAqTEUBQtwZUJipsZhRToyj0/DDRBIOFzs3DEFrVfOLf/8mDH5w1b+GAAc3ARKJxgDAxuK9pRlgpQN4QqCOQOwbTlUG6NjiY4igsY5hOCwFUEqBY/Lgebufix7fRPW7jkMMGDe+JH43gWzkOtzY9eRLnidOiYXB8E5w4gsD6aNLgSkRH88hUPdg9jT1YeGlk609PRjZ28Ue0yFuUJAZaYAbrggiWRxbo520wTHncEx+Vt2hMPGlMpKczjKvweg/yBI2ZlVHFKOSGYKA1yDx+WCbghAGEN7WEIqgtthIJJIoT+RQpbbgYDLiZe37MEjbzTg8EAMeR4Xrj5rEq49ewq0IUjnTR4LADAB2JQxHjlUOfY4DcwYXYgZZcW4as4k9EXjOBC1EX2rA8kNFlzHMmoORYDGGSSzeYiIl69Zc1p1wwyA7DKg71Amd7czEJnQwbgGMuN48NV/Irt0KibkuJGf5UW+3wOvy4mVW/fhiXXb0R9PoSjgQdDnxlsHWmHaCrNKC/C9C2Zh2qhCpNImUjbApIm2d5eDrBQ4F5kiijsA/7RLADBIWyJh20M7isHnMnBWdhZ6mrLRbNnwCA4GQNkpcBBLW5Z0CqOnljFVQ+Fhl/iPAcieVYV067skiWDH+0EAhDsABQYXmVi7rRE7dyYQEDYCHhdKsn3I87qx4VA7LElw6gJNvYPY29UPn9OBS6eNxdfPmwaP00A8aUJwQHAOaZroe30Z7FgvmGaAzBSM/DL4piyAcPnAiHA0zCQQpJlEShKi3YfBuAB3BTIA0nHSdE0MdLcO9N3z2b9nVqz69C0gu6yM9XjzNIsI9kArCIARHAsmBGzbxlfKg9iWVY4j7e3ojCaxvbUHRIQcjwu6yPgCp65DkYXppfn43sVnIZ02kTAtCM7wXuTJwJ1eCGkCmgEIHdzpBYiQatsDstNgjGcKJlzAyCkFkxJWTxOY0KBnZQqwZu/hzPbUXSJr8nwNWJsZ4jRsQKsPzdcARK2+5pU+n+/KRF+LsuNR4SwYD82TC3OwDed4B/DFz81FKhFHdyyF3kQKK7ftx8vbD8LvMI499qRS0IUGkhK2VBD8JEETKZBSYCpTRwQYlJVG2zO3wOxrAdOdINuE5snB6BuehkwMwOw+BG544MgvAwCkO/cByoazaFJy/NJHFWqPQh4+Ae4rPoMxxqSjZEaf5nSTPdhNqc79MHKLYeSWgDGO3r3vIDqQMdvCgBfTRxfjG5+ZjmyXA/3JFAAgadmwpULlhJJMvDBUEj/6gvqYIIpxMM7Bjv1l4LoL8YPvwhpsg55VCOfIKTAH+2D2NktfIJtkKr4aQJRC87XTPU/k0bY9BAB69shXpOZhyoyy+IH1EJzBM+5cgHHI/lYkm94F03XYto1YIok8rxv/ubgCs0cVgjGGAr8Hty46G/MnliJt2tBdHmhuD4TbA+H2gjudw5sZ41BWCtGdrwHShrN0OpzZQSQObYLZd4Rxw8WcI6ZtYozRmtPRfEi0ipo1ErWM+Sdes7Zr9+o2QzeKYrvrlTV/CfdPW4T+t5+CTPRiYP2z8E+5CExwaGBIWTbKRwTxwFUXoSuagNehI+BxImVaYFyg540/wezcB6a5QHYaWqAQWXOvGrKOj5mVkuBOL+L71iFxaCOE2w//tM8CACKNq0mQZCnhSTgKy14AgDWoUMDa0wLAGWMUrqri2WOyB3iguN7rz0K6bY+K7XsHrvwS+CZfABCQamnAwOaXwJ0ukJLgjCFp2ZBEKAx44DJ0JNJDZ5mMI7Z7LfrefhqDG5ajf/0ziGx7JVNLOKVZCSgzgb51T0Ilo3CWzoRvwrlIdrUgvm+d8nh9jHzFW0fNu/ZACPjIEvnHDgUAVeHJRATmCI7/T1PzEKTJB9Y/CyUVcuZdB+HNBRhH7+u/R7rnCLjhBJQ6VtExbQVJdEKFhzu80DzZEJ6szN+PCKdPlEzwJWN9sHoPgetO5Jy/BJphoH99HaxIBwxfLnONnLQMJFETPr3n/wkAGKtVqAmxkktv2q2yyza6vT4e2/uWGtj2Klz5o5Az7+tQ0oSM9aD9uRqQtMGEAFQGPGMn8b9Dp0UnOMJhCNN0yFQMgdmLESifh3jbPgxsfl55PX4WE76dJYt+8CyFwFF1es//EwAAQF15I2OMSac/fwk8OUpwUM/rf6D0YC/yzvsSfJMXgKRE6tBGtC0PgbgA042P9+6nJCc6BcY1yGQErtIZCC74LkhK9Ly2DHa0R/mDRdw15uy7GWP2mooQZ+xjPcpHyjEA1dV1Mhyu4qOr72yknPGP+Xw+YXbuk11//xUgdBRdfgccxZNAIER3rMSRp34EmYqCuzwZCKe6v0+mPDt6ppAxf5WOQQsUoWjxnTB82eh7O4zBHa/J3Nw8LSqyV4y+7Id/o6oqUVk5/NPiDwUAAFVVYUWhn/EJS357o5VV1u72erWBzS+q7vpHYfhzMfLq+2AExwFEiO9Zg+ZHvo7Y3rfBXR5ww3XM7E8dBgFcgzITICsJJhyQyUGIQCFGfPnXcBeNRWT32+hc9RtyOgxId25vYO6V32eMWQiH/y19RCcAYIwRagDGWJKNnHEp8+QlHQ6H6lm9TPWsexbO/FEouW4Z3GPOApQNq7cZR568Ca3hO5BsbQQz3NBc3szWOFlUdjwYIjCuQ0Z70Pr0zbBjvVDJCJwjp6Lkqw/CW1qOWNNWtC+/DbCSKqdolMDERTUFs76wn+pDGntfcfPfAiADoVZRuIqPv+zmza4519yZUzRK4yRlx8v3Uteax+DIKUTJ136PnHlfB4QGslOIbHkBLY8txZG/fh9965cj1XEAJM0TITAOZriPHwhMM6BSUaRbdwDKRta5X0HJdb+Hu6gM0f0b0fr0zZDxQTsnL1dE/ePvG3vJd37X8qsfuDL8Qv/acdTRaXzYB5kmpUes5lV/qNH3vxLqbT8M2zJV1pwref4lN8Pw+BA9sBl9bz6O+IF3oNLxjC8QBjR3AGAMJK1MciNtcJcfzuLJSDRvApQESXvI7HW4xsxB7nlfg2/SuSAC+t6pQ/erv4FKRwFiyul2MS1n9Jv5X314sd/v7z46RwqFOPsXYoCPBAAA9aH5WmXtWrvt9UdvT23524+tWJ8/EYvYzhFTtOCCGxGYfD4UgNj+jYg0vIxE0ybYg61QVjpj4kLLdFpwBpI2VDoBZrjAuIDmL4CrdDoC0y+Fd+J8CAEkO5rQ/doyRHesAtMMaP4COIsnY3D7qyo/189TRXPe0XNK/0fXtLF20bTflp5Zsf1fhfCxQcRRCE1198xQXQ3Ps8HDoyKRGBHTyF9+Ac+eWw3vuDngANLxKFKHtyPZ2gizcy9kKgaZjAIECKcb3OWFFiiGu3Q6XCXTYGQHwQCkeo6gf8NyDGx6QcnBDhLebKaSMR5c+APkVy5B6/N3o399WLk8Xu5wGODKAssbJ9mMqi+UzL50BdWHNHaaT4RTa5Mb6g/cu3evn16/5wE20LKEmTEWi0bAdKd0jprJ/eUXMO/Yc+EsHP2B1jjgg8GSOdiHRPMWRHevpdi+N8nubyWv1yd0Xw4sy0J8sF/pgXxeet3vkWzfg47nfgrGNaVsk4hx6daZQU7//kHiZ8+9bXXv6XaSnXIYebyptax6+Iu8fdMdsSM7pzm40uLRCNKmrTRfjjLyRnMjZxRzFo1nmjsLTDgyDYa2CZmOwew9Qumu/bD6jkiz/whjyhZenw+GJwBb8zTwoqn3wfB81tVcf21HR4fU/AVCmUlQOg6AkH/ZHRAOL1rDt0qf2yFsw9+gJlxw0eQrbjstCMPrFCUwVIOzOkgiEi1PfGu6SqVusiKd8zWyS7lMIRmLwJIE27KISEnOMt2SSkqAc6HrOgMp+H1+MIcbcalbjkDBu3rRpAdLLr/tGcaYIiK2/+Elj1LXniXJtFRkJbjmL0Dh5SH4Js0DY0DvumfR/sKddnZ2tiYDoxuC1z55USDAeofrE4Z1xj0UdspwuEowxiSATQC+2t+0JSv19pPnDbbvvgzukbMddnKsIdOBLL9fs610ZiDdgcFoDFY6NajllJrK7H5ZFE7b4codv3LMxdfvypy83I4doSoDAJFwSc4AyDQ5iiai+Kr74CwYM9RWA+ScexXsSLfW9dp/2zmMTR/4n5v+QUQX11Wz/o9rojpBp+EAOF4IYAiFWF1jLauuwzGzIyKBTXXeTuadHfC6yrqb9xOkQrBsAhuMJQ/GNz62sWxpGIyxwaPXhABeE65iqJpMjNUqIsppfvyG3oHGenKOmoWSr/2BCYcbdLQVJ9NpBW440fZ8LXrfftoO5hdo9sg5G8d+7cE59bfP1Spq1vy/6zonIkbhKkGZ+uIpSX0oU4+k0HsBDRExCoETkWvvH7/9zt6fzaBtd1XK/qZtlLJsSsbjlEwmM69EgpKpJKUsiw488X3a8qMzzKZfnEfb715QAwBDc/nYBf6XcumTCRFl/H1dmCMYZMCaoU8qgO5uyqSv9KHH1eGqKlFdVycPvXD/ZNn0zy3Rtt3CMXI6L/3GH5nQDBCp96ZNKpM8KRstj9+AdPNGOycvX4sZhbWTbnq6hkLzNX7nG/bJehA+0UKhkAYwHHw29KPWBxbS5pvHm83P/4LSik60gmSSkvE4pUyLon2dtPOXX6CGn0yxjvz6Yjr41I9DmXudmiV8ouTYliIy9j9+01vN95xPW34yze5qeJXSRJSMx94HIUZpW9Fg237afveFautPplqtv/0cNa94oAYAwlX40MbFf0tC8e8WxhhlHCIzcy688TvKP6JT54SOFfdRuuswmOE4MbPkAiqdgLNwLEZcfT+Dy6f1tLbY+qG1obY3ngpd9ZwhqT50Uv/0iQQADGWl9SEtp2TsNiqbd2NeyTgh+1rszhX3DhWQ3mfVXEAlY/CUzUDx4rtBukN0Hz5gs90v1uz72y8uZJW1dn3o5BA+0bLxoaU6uIY9D33znsO/rKRNPzzDbn39TyffCke3AxF1vL2cGm49UzbeMdPae+/FnU3hu6YDmYj2+Pt/Yi3gqMxa+pBNyuYTlj5yZ8pdtM3r84ru1X9QiYMN4E7PB2uSXEAl4sg++wrkXfQfPGVanJJ9+TTY9A8iKkRtLYWOg/CJB8AYI4TDjDGW9J/95e84c0fZ3IrK9pfuJjsZAdO09zKuo8IFVDKB4AXfRM7cah6PxW1t4FDeoefuWsQAqsCaTw8AAGDV1bI+FNIKZl66LqblfDu3qFRPtWyV3a/+Fkx3fBDAkJAtkfuZJdACQSgzSYm2XRUAUHHcdz4VAACgsrZW1ofma5O//chjcXfxitxggdb39tNycOsqcLf7g1uBcZA0ofmCMHJKAJlmZsf+xPvv+6kBAIAqatYoxpjKX3Tb96W3qMuhCep4+R4ye1ozlqDen/8MVaIyOQQZ2cXu99/00wQAjDFVHwppWaXj9yezRn85e0SZpgY7ZeeKewGhZVpslZ05iZIWhNOJRNNGpDsPgISDuQrHbQfeC86BTxkAAKisrbUpNF8rv+6B1RH4avzZ2Vq08XWrc8WvQIxDc3shXB5oHh+SrXvRsfJ+JcgWKmsU5cz71nMAWOY0OSOfrhh5SDK/ZwRjdwq1+7+/tNEXPzSrq6fPdo6awQJTFwru8CLduY8GG16SSPZr7uxC8JFnVo+99r/qlPopP/6XqJ9KAEDmB5E1AKJf+lJO9xv3/Zn6mhYhNYhIJAIiQHCCL6cAIqc0ndLzvjLxm7+rO1nJ7FMLAMgUZTLtFhxHVj98Cx14Y1bcoi8YDqdTca3H4Q++6DjzsmX542dvfu+H3yfK/wXQkV1lmED+tgAAAABJRU5ErkJggg==" />
   <style>
@@ -2495,6 +2495,216 @@ Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
       flex-shrink: 0;
     }
 
+    /* v1.4.1 節慶籌備提醒橫幅與 3 版本內容工作視窗 */
+    .fest-active-banner {
+      background: var(--bg-highlight);
+      border: 1.5px solid var(--accent-primary);
+      border-left: 5px solid var(--accent-primary);
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .fest-active-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .fest-active-banner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .fest-active-pill-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .fest-active-pill-btn:hover {
+      border-color: var(--accent-primary);
+      background: var(--accent-primary-soft);
+      transform: translateY(-1px);
+    }
+    .fest-active-pill-btn.ongoing {
+      border-color: var(--accent-danger);
+      background: var(--accent-danger-soft);
+    }
+    .fest-prompt-modal-wide {
+      max-width: 1120px !important;
+      width: 96% !important;
+    }
+    .fest-switcher-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .fest-switch-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fest-switch-chip.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+    .fest-work-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .fest-work-tab-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .fest-work-tab-btn.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+    .fest-work-tab-btn .done-dot {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--accent-success-soft);
+      color: var(--accent-success);
+    }
+    .fest-work-tab-btn.active .done-dot {
+      background: rgba(255,255,255,0.25);
+      color: #ffffff;
+    }
+    .fest-versions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 960px) {
+      .fest-versions-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .fest-version-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .fest-version-card.chosen {
+      border-color: var(--accent-primary);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 2px var(--accent-primary-soft);
+    }
+    .fest-version-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .fest-version-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .fest-version-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+    .fest-version-textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .fest-version-textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 2px var(--accent-primary-soft);
+    }
+    .fest-solemn-alert {
+      background: var(--accent-danger-soft);
+      border: 1px solid var(--accent-danger);
+      color: var(--accent-danger);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .fest-advanced-details {
+      border: 1px dashed var(--border-strong);
+      border-radius: 11px;
+      padding: 9px 12px;
+      background: var(--bg-subtle);
+      margin-top: 8px;
+    }
+    .fest-advanced-details summary {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      user-select: none;
+    }
+    .fest-controls-bar {
+      display: grid;
+      grid-template-columns: 150px 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 8px;
+      align-items: end;
+    }
+    @media (max-width: 780px) {
+      .fest-controls-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
 
     .fest-cal-day.drag-over {
       background: var(--accent-primary-soft) !important;
@@ -3062,7 +3272,7 @@ Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
             title="點擊查看版本更新日誌與核心功能完整性檢核"
             style="border-radius:999px; font-weight:800; padding:6px 13px;"
           >
-            🏷 v1.4.0
+            🏷 v1.4.1
           </button>
           <div class="theme-switcher" role="group" aria-label="配色風格切換">
             <span class="theme-label">配色：</span>
@@ -3321,6 +3531,7 @@ Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
           <h2 id="festivalsViewHeading" style="margin:0; font-size:16px;">🎊 節慶行銷排程總覽</h2>
           <span id="festivalsTabCountBadge" class="total-badge">0 項</span>
           <button type="button" class="btn btn-sm btn-soft" onclick="refreshFestivalDatesForSelectedYear()">↻ 更新節慶</button>
+          <button type="button" id="festActiveAlertsToolbarBtn" class="btn btn-sm btn-primary" onclick="openTodayActiveFestivalRemindersModal()">🔔 進行中提醒 (0)</button>
         </div>
 
         <div class="search-controls">
@@ -3404,6 +3615,7 @@ Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
         </div>
       </div>
 
+      <div id="festActiveRemindersBanner"></div>
       <div id="festivalsScheduleListContainer" class="festivals-cards-list"></div>
       <div id="festivalsCalendarContainer" class="fest-calendar-panel" style="display:none;"></div>
     </section>
@@ -4260,86 +4472,131 @@ Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
 
 
   <div id="festivalPromptModal" class="modal-backdrop" style="z-index:1160;" onclick="closeModalOnBackdrop(event, 'festivalPromptModal')">
-    <div class="modal-card" style="max-width:820px;">
+    <div class="modal-card fest-prompt-modal-wide">
       <div class="modal-header">
         <div>
-          <h3 id="festPromptModalTitle">🎊 節慶行銷 Prompt 叫醒與多版本生成</h3>
+          <h3 id="festPromptModalTitle">🎊 節慶提醒與 3 版本執行內容</h3>
           <div id="festPromptModalSub" class="brand-meta"></div>
         </div>
         <button type="button" class="btn btn-sm" onclick="closeModal('festivalPromptModal')">✕ 關閉</button>
       </div>
 
-      <div class="note-line" style="margin-bottom:12px;">
-        <strong>提醒時間：</strong>每天 <strong>10:00</strong>（可調整）。填寫目標對象、地區、核心目的、視覺與文案風格等條件後，系統會同時產出 <strong>多組版本（商務穩重版／溫暖關懷版／精簡業務跟進版）</strong> 供你比較，並組裝成可直接送出的 Gemini Prompt！
-      </div>
-
       <input type="hidden" id="festPromptItemIdHidden" />
+      <input type="hidden" id="festPromptYearHidden" />
 
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="festPromptTimeInput">每日叫醒提醒時間（預設 10:00）</label>
+      <div id="festActiveSwitcherStrip" class="fest-switcher-strip" style="display:none;"></div>
+      <div id="festSolemnWarningBox" class="fest-solemn-alert" style="display:none;"></div>
+
+      <div class="fest-controls-bar">
+        <div class="form-field" style="margin-bottom:0;">
+          <label for="festPromptTimeInput">每日提醒時間</label>
           <input type="time" id="festPromptTimeInput" class="text-input" value="10:00" onchange="saveFestPromptScheduleConfig()" />
         </div>
-        <div class="form-field">
-          <label for="festPromptTargetAudienceInput">目標對象</label>
-          <input type="text" id="festPromptTargetAudienceInput" class="text-input" placeholder="例如：現有客戶／潛在客戶／B2B 採購與工程窗口" oninput="rebuildFestivalGeminiPrompt()" />
+        <div class="form-field" style="margin-bottom:0;">
+          <label for="festPromptSignerInput">信件署名（自動帶入寫信範本）</label>
+          <input type="text" id="festPromptSignerInput" class="text-input" placeholder="例如：Blair Li" oninput="onFestSignerOrHolidayChange()" />
+        </div>
+        <div class="form-field" style="margin-bottom:0;">
+          <label for="festPromptHolidayDatesInput">我方休假公告日期（選填，帶入版本 A 信件）</label>
+          <input type="text" id="festPromptHolidayDatesInput" class="text-input" placeholder="例如：2026/12/25–2027/01/03" oninput="onFestSignerOrHolidayChange()" />
         </div>
       </div>
 
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="festPromptRegionInput">地區／文化重點</label>
-          <input type="text" id="festPromptRegionInput" class="text-input" placeholder="例如：日本、美國、德國、台灣或全球" oninput="rebuildFestivalGeminiPrompt()" />
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; padding:7px 10px; border-radius:9px; background:var(--bg-info); font-size:12px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:700;">
+            <input type="checkbox" id="festAutoWakeEnabledCheckbox" checked onchange="toggleFestAutoWakeEnabled(this.checked)" />
+            <span>籌備期與當天自動跳出提醒（分頁開啟時）</span>
+          </label>
+          <span id="festPromptStatusText" style="color:var(--text-secondary);"></span>
         </div>
-        <div class="form-field">
-          <label for="festPromptPurposeInput">核心目的</label>
-          <input type="text" id="festPromptPurposeInput" class="text-input" placeholder="例如：維繫關係、提醒休假與交期、帶動檔期詢問" oninput="rebuildFestivalGeminiPrompt()" />
-        </div>
-      </div>
-
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="festPromptNeedCardInput">卡片／素材需求</label>
-          <input type="text" id="festPromptNeedCardInput" class="text-input" placeholder="例如：節慶賀卡、LinkedIn 貼文圖卡、EDM 主視覺" oninput="rebuildFestivalGeminiPrompt()" />
-        </div>
-        <div class="form-field">
-          <label for="festPromptStyleInput">視覺風格</label>
-          <input type="text" id="festPromptStyleInput" class="text-input" placeholder="例如：日系溫暖、極簡商務、喜慶俐落、科技現代" oninput="rebuildFestivalGeminiPrompt()" />
-        </div>
-      </div>
-
-      <div class="form-grid">
-        <div class="form-field">
-          <label for="festPromptToneInput">文案口氣／建議方向</label>
-          <input type="text" id="festPromptToneInput" class="text-input" placeholder="例如：誠懇專業、親切溫馨、精簡不推銷" oninput="rebuildFestivalGeminiPrompt()" />
-        </div>
-        <div class="form-field">
-          <label for="festPromptIdeaInput">今年這個節日的想法或補充需求</label>
-          <input type="text" id="festPromptIdeaInput" class="text-input" placeholder="例如：順便確認年前/年後交期與新年度合作方向" oninput="rebuildFestivalGeminiPrompt()" />
-        </div>
-      </div>
-
-      <div class="form-field">
-        <label>多版本比較切換（一次提供 3 種方向供你比較）</label>
-        <div class="action-group" id="festVersionSwitchGroup">
-          <button type="button" class="btn btn-sm btn-soft" data-fver="business" onclick="selectFestivalPromptVersion('business')">版本 A：誠懇商務穩重版</button>
-          <button type="button" class="btn btn-sm" data-fver="warm" onclick="selectFestivalPromptVersion('warm')">版本 B：溫暖親切關懷版</button>
-          <button type="button" class="btn btn-sm" data-fver="concise" onclick="selectFestivalPromptVersion('concise')">版本 C：精簡業務跟進版</button>
-        </div>
-      </div>
-
-      <div class="form-field">
-        <label for="festPromptOutputBox">選定版本之完整方案與 Gemini Prompt（確認後複製或送出即可執行）</label>
-        <textarea id="festPromptOutputBox" rows="9" class="textarea-control" style="background:var(--bg-subtle);"></textarea>
-      </div>
-
-      <div class="action-group" style="justify-content:space-between;">
-        <button type="button" class="btn btn-sm" onclick="copyFestivalPromptText()">📋 複製目前版本 Prompt</button>
         <div class="action-group">
-          <button type="button" class="btn btn-sm btn-soft" onclick="sendFestivalPromptToChatAndGenerate()">⚡ 存為便條並準備送出</button>
-          <button type="button" class="btn btn-sm btn-primary" onclick="saveFestPromptDraftOnly()">✓ 儲存我的條件與想法</button>
+          <button type="button" id="festDismissTodayBtn" class="btn btn-sm" onclick="toggleDismissFestivalToday()">今日不再自動彈出此節慶</button>
+          <button type="button" class="btn btn-sm" onclick="resetCurrentWorkTemplates()">↺ 恢復預設範本</button>
         </div>
       </div>
+
+      <div class="fest-work-tabs" role="tablist" aria-label="節慶工作事項切換">
+        <button type="button" id="festWorkTabPostBtn" class="fest-work-tab-btn active" onclick="selectFestivalWorkTab('post')">
+          <span>📱 社群 PO 文</span>
+          <span id="festWorkDoneBadgePost" class="done-dot" style="display:none;">已完成</span>
+        </button>
+        <button type="button" id="festWorkTabEmailBtn" class="fest-work-tab-btn" onclick="selectFestivalWorkTab('email')">
+          <span>✉️ 寫信給客戶</span>
+          <span id="festWorkDoneBadgeEmail" class="done-dot" style="display:none;">已完成</span>
+        </button>
+        <button type="button" id="festWorkTabVisualBtn" class="fest-work-tab-btn" onclick="selectFestivalWorkTab('visual')">
+          <span>🎨 視覺圖卡／素材建議</span>
+          <span id="festWorkDoneBadgeVisual" class="done-dot" style="display:none;">已完成</span>
+        </button>
+      </div>
+
+      <div id="festWorkMetaRow" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+        <div id="festWorkMetaDesc" style="font-size:12.5px; color:var(--text-secondary);"></div>
+        <div class="action-group">
+          <button type="button" id="festMarkWorkDoneBtn" class="btn btn-sm btn-success" onclick="toggleCurrentFestWorkCompleted()">✓ 標記此工作已完成</button>
+          <button type="button" class="btn btn-sm btn-soft" onclick="addCurrentFestWorkToTodo()">+ 加入 To-do List</button>
+        </div>
+      </div>
+
+      <div id="festVersionsGridContainer" class="fest-versions-grid"></div>
+
+      <details class="fest-advanced-details">
+        <summary>🤖 進階：客製條件與 Gemini Prompt 延伸（想讓 AI 依特定產品線重寫時展開）</summary>
+        <div style="margin-top:10px;">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="festPromptTargetAudienceInput">目標對象</label>
+              <input type="text" id="festPromptTargetAudienceInput" class="text-input" placeholder="例如：現有客戶／潛在客戶／B2B 採購與工程窗口" oninput="rebuildFestivalGeminiPrompt()" />
+            </div>
+            <div class="form-field">
+              <label for="festPromptRegionInput">地區／文化重點</label>
+              <input type="text" id="festPromptRegionInput" class="text-input" placeholder="例如：日本、美國、德國、台灣或全球" oninput="rebuildFestivalGeminiPrompt()" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="festPromptPurposeInput">核心目的</label>
+              <input type="text" id="festPromptPurposeInput" class="text-input" placeholder="例如：維繫關係、提醒休假與交期、帶動檔期詢問" oninput="rebuildFestivalGeminiPrompt()" />
+            </div>
+            <div class="form-field">
+              <label for="festPromptNeedCardInput">卡片／素材需求</label>
+              <input type="text" id="festPromptNeedCardInput" class="text-input" placeholder="例如：節慶賀卡、LinkedIn 貼文圖卡、EDM 主視覺" oninput="rebuildFestivalGeminiPrompt()" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="festPromptStyleInput">視覺風格</label>
+              <input type="text" id="festPromptStyleInput" class="text-input" placeholder="例如：日系溫暖、極簡商務、喜慶俐落、科技現代" oninput="rebuildFestivalGeminiPrompt()" />
+            </div>
+            <div class="form-field">
+              <label for="festPromptToneInput">文案口氣／建議方向</label>
+              <input type="text" id="festPromptToneInput" class="text-input" placeholder="例如：誠懇專業、親切溫馨、精簡不推銷" oninput="rebuildFestivalGeminiPrompt()" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="festPromptIdeaInput">今年這個節日的想法或補充需求</label>
+            <input type="text" id="festPromptIdeaInput" class="text-input" placeholder="例如：順便確認年前/年後交期與新年度合作方向" oninput="rebuildFestivalGeminiPrompt()" />
+          </div>
+          <div class="form-field">
+            <label>Prompt 方向切換</label>
+            <div class="action-group" id="festVersionSwitchGroup">
+              <button type="button" class="btn btn-sm btn-soft" data-fver="business" onclick="selectFestivalPromptVersion('business')">版本 A：誠懇商務穩重版</button>
+              <button type="button" class="btn btn-sm" data-fver="warm" onclick="selectFestivalPromptVersion('warm')">版本 B：溫暖親切關懷版</button>
+              <button type="button" class="btn btn-sm" data-fver="concise" onclick="selectFestivalPromptVersion('concise')">版本 C：精簡業務跟進版</button>
+            </div>
+          </div>
+          <div class="form-field" style="margin-bottom:8px;">
+            <label for="festPromptOutputBox">Gemini Prompt 延伸指令</label>
+            <textarea id="festPromptOutputBox" rows="6" class="textarea-control" style="background:var(--bg-surface);"></textarea>
+          </div>
+          <div class="action-group" style="justify-content:flex-end;">
+            <button type="button" class="btn btn-sm" onclick="copyFestivalPromptText()">📋 複製 Prompt</button>
+            <button type="button" class="btn btn-sm btn-soft" onclick="sendFestivalPromptToChatAndGenerate()">⚡ 存為便條並準備送出</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="saveFestPromptDraftOnly()">✓ 儲存條件與想法</button>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -4347,7 +4604,7 @@ Versioned Export: gmail-followup-tracker-v1.4.0-20261216.html
     <div class="modal-card" style="max-width:780px;">
       <div class="modal-header">
         <div>
-          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.4.0）</h3>
+          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.4.1）</h3>
           <div class="brand-meta">以 <code>gmail-followup-tracker-latest-export_7.html</code> 為乾淨起點｜GitHub 部署主檔：<code>index.html</code></div>
         </div>
         <button type="button" class="btn btn-sm" onclick="closeModal('versionChangelogModal')">✕ 關閉</button>
@@ -7218,7 +7475,7 @@ Best regards,`;
           task.nextStep = nextStep;
           task.blocker = blocker;
           task.note = note;
-          task.lastActionAt = new Date().toISOString();
+          // 僅更新排程與下一步欄位，保留原始信件往來時間（lastActionAt / gmailMessageDateMs），避免蓋掉新回信偵測基準
           task.logs.unshift({
             id: "l-" + Date.now(),
             type: "編輯排程",
@@ -7828,15 +8085,31 @@ Best regards,`;
       }
     });
 
-    async function gmailApiGet(path, token) {
-      const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`, {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      if (!res.ok) {
+    async function gmailApiGet(path, token, retries = 2) {
+      let attempt = 0;
+      while (true) {
+        const res = await fetch(`https://gmail.googleapis.com/gmail/v1/users/me/${path}`, {
+          headers: { Authorization: `Bearer ${token}` },
+          cache: "no-store"
+        });
+        if (res.ok) return res.json();
+
+        const shouldRetry = (res.status === 429 || res.status >= 500) && attempt < retries;
+        if (shouldRetry) {
+          attempt += 1;
+          await new Promise((r) => setTimeout(r, 450 * attempt));
+          continue;
+        }
+
+        if (res.status === 401) {
+          gmailAccessToken = null;
+          gmailTokenExpiresAt = 0;
+          updateCloudSyncUiBadge();
+          throw new Error("Gmail 登入授權已過期（401），請重新點擊同步並登入授權");
+        }
         const errText = await res.text();
         throw new Error(`Gmail API 錯誤 (${res.status})：${errText.slice(0, 140)}`);
       }
-      return res.json();
     }
 
     function decodeHeader(headers, name) {
@@ -7888,11 +8161,52 @@ Best regards,`;
     }
 
     function isIgnoredSender(fromHeader, subject = "", snippet = "") {
-      const defaultIgnored = ["reminders@mailsuite.com", "mailsuite reminder"];
+      const defaultIgnored = [
+        "reminders@mailsuite.com",
+        "mailsuite reminder",
+        "notification@mailsuite.com",
+        "mailsuite notification"
+      ];
       const userIgnored = splitListTokens(state.settings && state.settings.ignoredSenders);
       const ignoredList = [...new Set([...defaultIgnored, ...userIgnored])];
       const combined = `${fromHeader || ""} ${subject || ""} ${snippet || ""}`.toLowerCase();
       return ignoredList.some((tok) => tok && combined.includes(tok));
+    }
+
+    function getMessageInternalMs(msgObj) {
+      const num = Number(msgObj && msgObj.internalDate);
+      if (Number.isFinite(num) && num > 0) return num;
+      const headers = (msgObj && msgObj.payload && msgObj.payload.headers) || [];
+      const dateStr = decodeHeader(headers, "Date");
+      const parsed = dateStr ? Date.parse(dateStr) : 0;
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+    }
+
+    function getLatestValidThreadMessage(messages, labelMap, prefix) {
+      const list = Array.isArray(messages) ? messages : [];
+      let matchedSub = "";
+      const prefixLower = String(prefix || "FollowUp").toLowerCase();
+
+      if (labelMap && prefix) {
+        for (const m of list) {
+          const names = (m.labelIds || []).map((id) => labelMap[id]).filter(Boolean);
+          const sub = names.find((n) => n.toLowerCase().startsWith(`${prefixLower}/`));
+          if (sub) { matchedSub = sub; break; }
+        }
+      }
+
+      const valid = list.filter((m) => {
+        const labels = m.labelIds || [];
+        if (labels.includes("DRAFT") || labels.includes("TRASH") || labels.includes("SPAM")) return false;
+        const headers = (m.payload && m.payload.headers) || [];
+        const from = decodeHeader(headers, "From") || "";
+        const subject = decodeHeader(headers, "Subject") || "";
+        return !isIgnoredSender(from, subject, m.snippet || "");
+      });
+
+      if (!valid.length) return { latest: null, matchedSub };
+      valid.sort((a, b) => getMessageInternalMs(a) - getMessageInternalMs(b));
+      return { latest: valid[valid.length - 1], matchedSub };
     }
 
     function formatDomainAsCompany(domain) {
@@ -8011,38 +8325,12 @@ Best regards,`;
       const prefix = (state.settings.labelPrefix || "FollowUp").trim() || "FollowUp";
 
       if (!clientId) {
-        showToast("尚未填入 Google OAuth Client ID，先為你建立一筆示範項目");
-        const nowIso = new Date().toISOString();
-        state.tasks.unshift({
-          id: "t-demo-" + Date.now(),
-          source: "demo",
-          icon: "📌",
-          threadId: "th-demo-" + Date.now(),
-          gmailUrl: "https://mail.google.com/mail/u/0/#inbox",
-          subject: "【示範】請先於設定填入 Client ID 以同步真實 Gmail",
-          clientName: "研華科技 (Advantech)",
-          counterpart: "sales@advantech.com",
-          category: state.categories[0] || "跨單位-業務",
-          stage: "需求確認／跨單位協調",
-          notifyMode: "no-reply",
-          status: "PENDING",
-          hasNewReply: false,
-          nextStep: "前往「⚙ Gmail API 與提醒設定」填入 Client ID",
-          blocker: "",
-          note: "",
-          snippet: "填入 Client ID 並按一鍵同步後，將抓取真實 FollowUp 信件。",
-          lastActionAt: nowIso,
-          followUpAt: daysFromNow(3),
-          clientLabel: "客戶/研華科技 (Advantech)",
-          logs: [{ id: "l-" + Date.now(), type: "示範", time: nowIso, summary: "建立示範追蹤項目" }]
-        });
-        saveState();
-        renderAll();
+        showToast("請先於「⚙ Gmail API 與提醒設定」填入 Google OAuth Client ID");
         return;
       }
 
       try {
-        showToast("正在連線 Google 帳號並查詢 Gmail...");
+        showToast("正在連線 Gmail 並讀取全部追蹤信件串...");
         const token = await requestGmailAccessToken(clientId);
 
         const labelsRes = await gmailApiGet("labels", token);
@@ -8054,127 +8342,171 @@ Best regards,`;
           l.name.toLowerCase() === prefix.toLowerCase() ||
           l.name.toLowerCase().startsWith(`${prefix.toLowerCase()}/`)
         );
+        const query = matchedLabels.length > 0
+          ? matchedLabels.map((l) => `label:"${l.name}"`).join(" OR ")
+          : `label:${prefix}`;
 
-        let messages = [];
-        if (matchedLabels.length > 0) {
-          const query = matchedLabels.map((l) => `label:"${l.name}"`).join(" OR ");
-          const listRes = await gmailApiGet(`messages?q=${encodeURIComponent(query)}&maxResults=100`, token);
-          messages = listRes.messages || [];
-        } else {
-          const listRes = await gmailApiGet(`messages?q=${encodeURIComponent(`label:${prefix}`)}&maxResults=100`, token);
-          messages = listRes.messages || [];
-        }
+        // 改用 threads 分頁查詢（pageToken），避免超過 100 封訊息時被截斷漏抓
+        const threadIds = [];
+        const seenThreadIds = new Set();
+        let pageToken = "";
+        do {
+          const qs = `threads?q=${encodeURIComponent(query)}&maxResults=100${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`;
+          const listRes = await gmailApiGet(qs, token);
+          for (const th of (listRes.threads || [])) {
+            if (th && th.id && !seenThreadIds.has(th.id)) {
+              seenThreadIds.add(th.id);
+              threadIds.push(th.id);
+            }
+          }
+          pageToken = listRes.nextPageToken || "";
+        } while (pageToken);
 
-        if (!messages.length) {
+        if (!threadIds.length) {
           state.tasks = state.tasks.filter((t) => t.source !== "gmail");
           saveState();
           renderAll();
-          showToast(`Gmail 中目前沒有 ${prefix} 標籤信件（共 0 封）`);
+          showToast(`Gmail 中目前沒有 ${prefix} 標籤信件串（共 0 串）`);
           return;
         }
 
         const fetchedTasks = [];
-        const seenThreadIds = new Set();
-        for (const msg of messages) {
-          const detail = await gmailApiGet(`messages/${msg.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, token);
-          const threadId = detail.threadId || msg.id;
-          if (seenThreadIds.has(threadId)) continue;
-          seenThreadIds.add(threadId);
+        const failedThreadIds = [];
+        let firstErrMsg = "";
+        let newReplyCount = 0;
 
-          let latestDetail = detail;
-          try {
-            const threadObj = await gmailApiGet(`threads/${encodeURIComponent(threadId)}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, token);
-            const tMsgs = threadObj.messages || [];
-            if (tMsgs.length > 0) {
-              latestDetail = tMsgs[tMsgs.length - 1];
+        // 每批 5 串並發讀取，避免觸發 Gmail API 限流（429）
+        const batchSize = 5;
+        for (let i = 0; i < threadIds.length; i += batchSize) {
+          const batch = threadIds.slice(i, i + batchSize);
+          const results = await Promise.all(batch.map(async (tid) => {
+            try {
+              const threadObj = await gmailApiGet(
+                `threads/${encodeURIComponent(tid)}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`,
+                token
+              );
+              return { tid, threadObj, err: null };
+            } catch (err) {
+              return { tid, threadObj: null, err };
             }
-          } catch (tErr) {
-            console.warn("讀取信件串最新訊息失敗，改用單封信件:", threadId, tErr);
+          }));
+
+          for (const { tid, threadObj, err } of results) {
+            const existing = state.tasks.find((t) => t.threadId === tid && t.source === "gmail")
+              || state.tasks.find((t) => t.threadId === tid);
+
+            if (err || !threadObj) {
+              console.warn("讀取信件串失敗:", tid, err);
+              failedThreadIds.push(tid);
+              if (!firstErrMsg && err) firstErrMsg = err.message || String(err);
+              if (existing) fetchedTasks.push(existing);
+              continue;
+            }
+
+            const { latest: latestDetail, matchedSub } = getLatestValidThreadMessage(
+              threadObj.messages || [], labelMap, prefix
+            );
+            if (!latestDetail) {
+              if (existing) fetchedTasks.push(existing);
+              continue;
+            }
+
+            const headers = (latestDetail.payload && latestDetail.payload.headers) || [];
+            const subject = decodeHeader(headers, "Subject") || (existing ? existing.subject : "(無主旨)");
+            const from = decodeHeader(headers, "From") || (existing ? existing.counterpart : "");
+            const snippetText = latestDetail.snippet || "";
+            const internalDateMs = getMessageInternalMs(latestDetail) || Date.now();
+            const msgIso = new Date(internalDateMs).toISOString();
+
+            const category = stripFollowUpPrefix(matchedSub) || (existing ? existing.category : "跨單位-業務");
+            if (!state.categories.includes(category)) {
+              state.categories.push(category);
+            }
+
+            const fromDom = extractEmailDomain(from);
+            const sameDomManual = fromDom
+              ? state.tasks.find((t) => t && t.manualClientOverride && t.clientName && extractEmailDomain(t.counterpart || "") === fromDom)
+              : null;
+            const clientName = (existing && existing.manualClientOverride && existing.clientName)
+              ? existing.clientName
+              : (sameDomManual ? sameDomManual.clientName : parseClientFromSender(from, `${subject} ${snippetText}`));
+
+            const prevMsgDateMs = existing
+              ? Number(existing.gmailMessageDateMs || (existing.lastActionAt ? new Date(existing.lastActionAt).getTime() : 0))
+              : 0;
+            const isDifferentMsgId = Boolean(existing && existing.gmailMessageId && latestDetail.id !== existing.gmailMessageId);
+            const isNewerMsg = Boolean(existing && internalDateMs > prevMsgDateMs + 1000);
+            const isFromCounterpart = !isSelfSender(from);
+            const logs = existing && Array.isArray(existing.logs) ? [...existing.logs] : [];
+            const notAlreadyLogged = !logs.some((l) => l.gmailMsgId === latestDetail.id);
+            const gotNewerReply = Boolean(existing && isFromCounterpart && (isNewerMsg || (isDifferentMsgId && notAlreadyLogged)));
+
+            if (gotNewerReply) {
+              newReplyCount += 1;
+              logs.unshift({
+                id: "l-" + Date.now() + "-" + latestDetail.id,
+                gmailMsgId: latestDetail.id,
+                type: "有回信",
+                time: msgIso,
+                summary: `收到對方最新信件（${from}）：${snippetText.slice(0, 80)}`
+              });
+            } else if (!logs.length) {
+              logs.push({
+                id: "l-" + latestDetail.id,
+                gmailMsgId: latestDetail.id,
+                type: "Gmail 同步",
+                time: msgIso,
+                summary: `自 Gmail 標籤「${matchedSub || prefix}」同步最新往來信件`
+              });
+            }
+
+            const nextStatus = existing && existing.status === "DONE"
+              ? "DONE"
+              : (gotNewerReply ? "PENDING" : (existing ? existing.status : "PENDING"));
+
+            fetchedTasks.push({
+              id: existing ? existing.id : `gm-${latestDetail.id}`,
+              source: "gmail",
+              gmailMessageId: latestDetail.id,
+              gmailMessageDateMs: internalDateMs,
+              icon: existing ? (existing.icon || "📌") : "📌",
+              threadId: tid,
+              gmailUrl: `https://mail.google.com/mail/u/0/#all/${tid}`,
+              subject,
+              clientName,
+              manualClientOverride: Boolean((existing && existing.manualClientOverride) || sameDomManual),
+              counterpart: from,
+              category,
+              stage: existing ? existing.stage : "待回覆／待簽核",
+              notifyMode: existing ? existing.notifyMode : "no-reply",
+              status: nextStatus,
+              hasNewReply: gotNewerReply ? true : (existing ? existing.hasNewReply : false),
+              nextStep: existing ? existing.nextStep : "檢視信件並回覆或跟進下一步",
+              blocker: existing ? existing.blocker : "",
+              note: existing ? existing.note : "",
+              snippet: snippetText,
+              lastActionAt: msgIso,
+              followUpAt: existing ? existing.followUpAt : daysFromNow(3),
+              clientLabel: existing ? existing.clientLabel : `客戶/${clientName}`,
+              logs
+            });
           }
-
-          const headers = (latestDetail.payload && latestDetail.payload.headers) || [];
-          const subject = decodeHeader(headers, "Subject") || "(無主旨)";
-          const from = decodeHeader(headers, "From") || "";
-          const snippetText = latestDetail.snippet || "";
-          if (isIgnoredSender(from, subject, snippetText)) {
-            continue;
-          }
-          const dateStr = decodeHeader(headers, "Date");
-          const internalDateMs = Number(latestDetail.internalDate || (dateStr ? Date.parse(dateStr) : Date.now()));
-          const msgIso = new Date(internalDateMs || Date.now()).toISOString();
-
-          const msgLabelNames = (detail.labelIds || []).map((id) => labelMap[id]).filter(Boolean);
-          const matchedSub = msgLabelNames.find((n) => n.toLowerCase().startsWith(`${prefix.toLowerCase()}/`));
-          const category = stripFollowUpPrefix(matchedSub) || "跨單位-業務";
-          if (!state.categories.includes(category)) {
-            state.categories.push(category);
-          }
-
-          const prevTask = state.tasks.find((t) => t.gmailMessageId === latestDetail.id || t.threadId === threadId);
-          const fromDom = extractEmailDomain(from);
-          const sameDomManual = fromDom
-            ? state.tasks.find((t) => t && t.manualClientOverride && t.clientName && extractEmailDomain(t.counterpart || "") === fromDom)
-            : null;
-          const clientName = (prevTask && prevTask.manualClientOverride && prevTask.clientName)
-            ? prevTask.clientName
-            : (sameDomManual ? sameDomManual.clientName : parseClientFromSender(from, `${subject} ${snippetText}`));
-          const existing = state.tasks.find((t) => t.gmailMessageId === latestDetail.id || t.threadId === threadId);
-          const gmailUrl = `https://mail.google.com/mail/u/0/#all/${threadId}`;
-
-          const prevMs = existing && existing.lastActionAt ? new Date(existing.lastActionAt).getTime() : 0;
-          const gotNewerReply = existing && internalDateMs > prevMs + 1000 && !isSelfSender(from);
-
-          fetchedTasks.push({
-            id: existing ? existing.id : `gm-${latestDetail.id}`,
-            source: "gmail",
-            gmailMessageId: latestDetail.id,
-            icon: existing ? (existing.icon || "📌") : "📌",
-            threadId,
-            gmailUrl,
-            subject,
-            clientName,
-            manualClientOverride: Boolean((prevTask && prevTask.manualClientOverride) || sameDomManual),
-            counterpart: from,
-            category,
-            stage: existing ? existing.stage : "待回覆／待簽核",
-            notifyMode: existing ? existing.notifyMode : "no-reply",
-            status: existing && existing.status === "DONE" ? "DONE" : (existing ? existing.status : "PENDING"),
-            hasNewReply: gotNewerReply ? true : (existing ? existing.hasNewReply : false),
-            nextStep: existing ? existing.nextStep : "檢視信件並回覆或跟進下一步",
-            blocker: existing ? existing.blocker : "",
-            note: existing ? existing.note : "",
-            snippet: snippetText,
-            lastActionAt: msgIso,
-            followUpAt: existing ? existing.followUpAt : daysFromNow(3),
-            clientLabel: existing ? existing.clientLabel : `客戶/${clientName}`,
-            logs: existing && existing.logs && existing.logs.length ? existing.logs : [{
-              id: "l-" + latestDetail.id,
-              type: "Gmail 同步",
-              time: new Date().toISOString(),
-              summary: `自 Gmail 標籤「${matchedSub || prefix}」同步最新往來信件`
-            }]
-          });
         }
 
-        const latestByThread = new Map();
-        for (const ft of fetchedTasks) {
-          const tKey = ft.threadId || ft.id;
-          const prev = latestByThread.get(tKey);
-          if (!prev || new Date(ft.lastActionAt).getTime() >= new Date(prev.lastActionAt).getTime()) {
-            latestByThread.set(tKey, ft);
-          }
-        }
-        const deduplicatedGmailTasks = Array.from(latestByThread.values()).sort(
+        const deduplicatedGmailTasks = fetchedTasks.sort(
           (a, b) => new Date(b.lastActionAt).getTime() - new Date(a.lastActionAt).getTime()
         );
-
         const manualSplitTasks = state.tasks.filter((t) => t.source === "manual-followup");
         const otherNonGmailTasks = state.tasks.filter((t) => t.source !== "gmail" && t.source !== "manual-followup");
         state.tasks = [...deduplicatedGmailTasks, ...manualSplitTasks, ...otherNonGmailTasks];
         applyCompanyConsolidationNow();
         saveState();
         renderAll();
-        showToast(`已同步 ${deduplicatedGmailTasks.length} 筆最新往來信件（同信串已合併留最新一封）`);
+
+        const failNote = failedThreadIds.length
+          ? `（⚠️ ${failedThreadIds.length} 串讀取失敗已保留舊資料：${firstErrMsg}）`
+          : "";
+        showToast(`已同步 ${deduplicatedGmailTasks.length} 串信件，偵測到 ${newReplyCount} 筆新回覆${failNote}`);
         if (state.settings && state.settings.driveAutoSync !== false && hasDriveAppDataScope()) {
           pushStateToGoogleDrive(false);
         }
@@ -8186,84 +8518,101 @@ Best regards,`;
 
     async function checkAllReplies() {
       const clientId = (state.settings && state.settings.clientId || "").trim();
-      const activeTasks = state.tasks.filter((t) => t.status !== "DONE");
+      const activeTasks = state.tasks.filter(
+        (t) => t.status !== "DONE" && t.threadId && !String(t.threadId).startsWith("th-") && t.source !== "festival-schedule"
+      );
 
       if (!clientId) {
-        const target = activeTasks.find((t) => !t.hasNewReply);
-        if (target) {
-          target.hasNewReply = true;
-          target.lastActionAt = new Date().toISOString();
-          target.logs = target.logs || [];
-          target.logs.unshift({
-            id: "l-" + Date.now(),
-            type: "有回信",
-            time: new Date().toISOString(),
-            summary: "檢查信件串時偵測到新回覆，已標記「已有新動態」"
-          });
-          saveState();
-          renderAll();
-          showToast(`偵測到新回覆：${target.subject}`);
-        } else {
-          showToast("已檢查所有進行中信件串");
-        }
+        showToast("請先於「⚙ Gmail API 與提醒設定」填入 Google OAuth Client ID");
+        return;
+      }
+
+      if (!activeTasks.length) {
+        showToast("目前沒有需要檢查新回覆的進行中 Gmail 信件串");
         return;
       }
 
       try {
-        showToast("正在向 Gmail 檢查信件串最新往來與回信...");
+        showToast(`正在檢查 ${activeTasks.length} 筆進行中信件串的最新回信...`);
         const token = await requestGmailAccessToken(clientId);
         let updatedCount = 0;
+        let failedCount = 0;
+        let firstErrMsg = "";
 
-        for (const task of activeTasks) {
-          if (!task.threadId) continue;
-          try {
-            const threadData = await gmailApiGet(`threads/${encodeURIComponent(task.threadId)}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, token);
-            const msgs = threadData.messages || [];
-            if (!msgs.length) continue;
+        const batchSize = 5;
+        for (let i = 0; i < activeTasks.length; i += batchSize) {
+          const batch = activeTasks.slice(i, i + batchSize);
+          const results = await Promise.all(batch.map(async (task) => {
+            try {
+              const threadData = await gmailApiGet(
+                `threads/${encodeURIComponent(task.threadId)}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`,
+                token
+              );
+              return { task, threadData, err: null };
+            } catch (err) {
+              return { task, threadData: null, err };
+            }
+          }));
 
-            const latestMsg = msgs[msgs.length - 1];
+          for (const { task, threadData, err } of results) {
+            if (err || !threadData) {
+              failedCount += 1;
+              if (!firstErrMsg && err) firstErrMsg = err.message || String(err);
+              console.warn("檢查單一信件串失敗:", task.threadId, err);
+              continue;
+            }
+
+            const { latest: latestMsg } = getLatestValidThreadMessage(threadData.messages || [], null, "");
+            if (!latestMsg) continue;
+
             const headers = (latestMsg.payload && latestMsg.payload.headers) || [];
             const latestFrom = decodeHeader(headers, "From") || "";
             const latestSubject = decodeHeader(headers, "Subject") || task.subject;
-            const latestDateStr = decodeHeader(headers, "Date");
-            const latestMs = Number(latestMsg.internalDate || (latestDateStr ? Date.parse(latestDateStr) : Date.now()));
-            const latestIso = new Date(latestMs || Date.now()).toISOString();
+            const latestMs = getMessageInternalMs(latestMsg) || Date.now();
+            const latestIso = new Date(latestMs).toISOString();
             const latestSnippet = latestMsg.snippet || task.snippet;
 
-            const prevMs = task.lastActionAt ? new Date(task.lastActionAt).getTime() : 0;
-            const isNewerMsg = latestMs > prevMs + 1000;
+            const prevMsgDateMs = Number(
+              task.gmailMessageDateMs || (task.lastActionAt ? new Date(task.lastActionAt).getTime() : 0)
+            );
+            const isDifferentMsgId = Boolean(task.gmailMessageId && latestMsg.id !== task.gmailMessageId);
+            const isNewerMsg = latestMs > prevMsgDateMs + 1000;
             const isFromCounterpart = !isSelfSender(latestFrom);
+            task.logs = Array.isArray(task.logs) ? task.logs : [];
+            const notAlreadyLogged = !task.logs.some((l) => l.gmailMsgId === latestMsg.id);
 
-            if (isNewerMsg || (isFromCounterpart && latestSnippet !== task.snippet)) {
+            if (isNewerMsg || (isDifferentMsgId && notAlreadyLogged)) {
               task.subject = latestSubject;
+              task.counterpart = latestFrom;
               task.snippet = latestSnippet;
+              task.gmailMessageId = latestMsg.id;
+              task.gmailMessageDateMs = latestMs;
               task.lastActionAt = latestIso;
               if (isFromCounterpart) {
                 task.hasNewReply = true;
+                if (task.status === "SNOOZED") task.status = "PENDING";
               }
-              task.logs = task.logs || [];
-              const alreadyLoggedSameMsg = task.logs.some((l) => l.gmailMsgId === latestMsg.id);
-              if (!alreadyLoggedSameMsg) {
+              if (notAlreadyLogged) {
                 task.logs.unshift({
                   id: "l-" + Date.now() + "-" + latestMsg.id,
                   gmailMsgId: latestMsg.id,
                   type: isFromCounterpart ? "有回信" : "信件更新",
                   time: latestIso,
                   summary: isFromCounterpart
-                    ? `收到對方最新信件（${latestFrom}）：${latestSnippet.slice(0, 60)}`
-                    : `同步最新往來信件（${latestFrom}）：${latestSnippet.slice(0, 60)}`
+                    ? `收到對方最新信件（${latestFrom}）：${latestSnippet.slice(0, 80)}`
+                    : `同步最新往來信件（${latestFrom}）：${latestSnippet.slice(0, 80)}`
                 });
               }
               updatedCount += 1;
             }
-          } catch (innerErr) {
-            console.warn("檢查單一信件串失敗:", task.threadId, innerErr);
           }
         }
 
         saveState();
         renderAll();
-        if (updatedCount > 0) {
+        if (failedCount > 0) {
+          showToast(`已更新 ${updatedCount} 筆，但有 ${failedCount} 筆檢查失敗：${firstErrMsg}`);
+        } else if (updatedCount > 0) {
           showToast(`已偵測並更新 ${updatedCount} 筆信件串的最新來信／往來`);
         } else {
           showToast(`已檢查 ${activeTasks.length} 筆進行中信件串，目前無新增來信`);
@@ -8443,23 +8792,677 @@ Best regards,`;
     }
 
 
-    if (!state.festivalPromptConfig) {
-      state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
+    function ensureFestivalPromptConfig() {
+      if (!state.festivalPromptConfig || typeof state.festivalPromptConfig !== "object") {
+        state.festivalPromptConfig = {};
+      }
+      const cfg = state.festivalPromptConfig;
+      if (!cfg.wakeTime) cfg.wakeTime = "10:00";
+      if (typeof cfg.autoWakeEnabled !== "boolean") cfg.autoWakeEnabled = true;
+      if (!cfg.lastAutoWakeDate) cfg.lastAutoWakeDate = "";
+      if (!cfg.dismissedByDate || typeof cfg.dismissedByDate !== "object") cfg.dismissedByDate = {};
+      if (!cfg.draftsByFestId || typeof cfg.draftsByFestId !== "object") cfg.draftsByFestId = {};
+      if (typeof cfg.holidayDatesNote !== "string") cfg.holidayDatesNote = "";
+      if (typeof cfg.signerName !== "string") cfg.signerName = "";
+      return cfg;
+    }
+
+    function getDefaultFestSignerName() {
+      const cfg = ensureFestivalPromptConfig();
+      if (cfg.signerName && cfg.signerName.trim()) return cfg.signerName.trim();
+      const raw = String((state.settings && state.settings.myEmailAddress) || "");
+      const tokens = raw.split(/[,，、\n]+/).map((s) => s.trim()).filter(Boolean);
+      const nonEmail = tokens.find((t) => !t.includes("@"));
+      return nonEmail || "Blair Li";
+    }
+
+    function getLocalTodayKey(nowObj) {
+      const d = nowObj || new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function getFestivalReminderWindow(item, yearNum) {
+      const yStr = String(yearNum);
+      const yearDateText = getDateForSelectedYear(item, yStr);
+      const span = parseFestivalDateSpan(yearDateText, Number(yearNum));
+      const festStart = new Date(span.start.getFullYear(), span.start.getMonth(), span.start.getDate(), 0, 0, 0, 0);
+      const festEnd = new Date(span.end.getFullYear(), span.end.getMonth(), span.end.getDate(), 23, 59, 59, 999);
+
+      let prepStart;
+      if (item.customBoardDates && item.customBoardDates[yStr]) {
+        const parts = String(item.customBoardDates[yStr]).split("-");
+        if (parts.length === 3) {
+          prepStart = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 0, 0, 0, 0);
+        }
+      }
+      if (!prepStart) {
+        if (typeof item.customBoardOffsetDays === "number") {
+          prepStart = new Date(festStart.getFullYear(), festStart.getMonth(), festStart.getDate() + item.customBoardOffsetDays, 0, 0, 0, 0);
+        } else {
+          const prepDays = parsePrepWeeksToDays(item.prep);
+          prepStart = new Date(festStart.getFullYear(), festStart.getMonth(), festStart.getDate() - prepDays, 0, 0, 0, 0);
+        }
+      }
+      return { yearStr: yStr, yearDateText, festStart, festEnd, prepStart };
+    }
+
+    function getActiveOrPrepFestivals(nowObj) {
+      const now = nowObj || new Date();
+      const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+      const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const checkYears = [now.getFullYear(), now.getFullYear() + 1]; // 同時檢查今年與跨年籌備（如 12 月下旬提醒 1/1 元旦）
+      const results = [];
+      const seenKeys = new Set();
+
+      for (const yr of checkYears) {
+        for (const item of items) {
+          if (!item || !item.id) continue;
+          const win = getFestivalReminderWindow(item, yr);
+          const key = `${item.id}::${win.yearStr}`;
+          if (seenKeys.has(key)) continue;
+
+          if (todayEnd.getTime() >= win.prepStart.getTime() && todayMid.getTime() <= win.festEnd.getTime()) {
+            seenKeys.add(key);
+            const isOngoing = todayMid.getTime() >= win.festStart.getTime() && todayMid.getTime() <= win.festEnd.getTime();
+            const daysUntilStart = Math.round((win.festStart.getTime() - todayMid.getTime()) / (24 * 3600 * 1000));
+            const daysLeft = Math.round((new Date(win.festEnd.getFullYear(), win.festEnd.getMonth(), win.festEnd.getDate()).getTime() - todayMid.getTime()) / (24 * 3600 * 1000));
+            results.push({
+              item,
+              yearStr: win.yearStr,
+              yearDateText: win.yearDateText,
+              prepStartIso: formatIsoDateInput(win.prepStart),
+              isOngoing,
+              daysUntilStart,
+              daysLeft,
+              statusBadge: isOngoing
+                ? (daysLeft > 0 ? `節慶進行中（剩 ${daysLeft + 1} 天）` : "節慶當天！")
+                : (daysUntilStart === 1 ? "明天就是節慶！" : `籌備中（距節日 ${daysUntilStart} 天）`)
+            });
+          }
+        }
+      }
+
+      results.sort((a, b) => {
+        if (a.isOngoing !== b.isOngoing) return a.isOngoing ? -1 : 1;
+        if (a.daysUntilStart !== b.daysUntilStart) return a.daysUntilStart - b.daysUntilStart;
+        return String(a.item.name || "").localeCompare(String(b.item.name || ""));
+      });
+      return results;
+    }
+
+    function getFestivalDraftObj(festId) {
+      const cfg = ensureFestivalPromptConfig();
+      if (!cfg.draftsByFestId[festId] || typeof cfg.draftsByFestId[festId] !== "object") {
+        cfg.draftsByFestId[festId] = {};
+      }
+      const d = cfg.draftsByFestId[festId];
+      if (!d.selectedVersions || typeof d.selectedVersions !== "object") {
+        d.selectedVersions = { post: "A", email: "A", visual: "A" };
+      }
+      if (!d.completedWork || typeof d.completedWork !== "object") {
+        d.completedWork = {};
+      }
+      if (!d.customContent || typeof d.customContent !== "object") {
+        d.customContent = {};
+      }
+      return d;
+    }
+
+    function getFestivalContentMeta(item, yearStr) {
+      const name = String(item.name || "");
+      const nameEn = String(item.nameEn || item.name || "");
+      const region = String(item.region || "全球性 (Global)");
+      const yr = String(yearStr || new Date().getFullYear());
+      const nextYr = String((parseInt(yr, 10) || 2026) + 1);
+
+      const meta = {
+        solemn: false,
+        solemnWarn: "",
+        greeting: nameEn ? `Warm wishes for ${nameEn}` : `Warm wishes for ${name}`,
+        localGreeting: "",
+        themeWords: nameEn || name,
+        scheduleTip: "confirm any upcoming schedules or order lead times ahead of the holiday",
+        paletteA: "深海軍藍 × 霧金 × 純白留白",
+        paletteB: "暖奶油米 × 莫蘭迪玫瑰／鼠尾草綠 × 暖燈色",
+        paletteC: "明亮對比雙色 × 幾何色塊 × 粗體英文大標",
+        hashtags: `#${nameEn.replace(/[^A-Za-z0-9]/g, "") || "Holiday"} #B2B #GlobalPartnership #SupplyChain`,
+        visualMotif: "簡約節慶線條、全球合作意象與乾淨商務排版"
+      };
+
+      // 莊重紀念日防呆（絕不使用 Happy 或促銷）
+      if (name.includes("陣亡將士紀念日") || /Memorial Day/i.test(nameEn)) {
+        meta.solemn = true;
+        meta.solemnWarn = "⚠️ 莊重紀念日提醒（美國 Memorial Day）：請勿使用「Happy Memorial Day」或進行商業促銷，建議以「Honor & Remember」莊重致意並提醒辦公休假。";
+        meta.greeting = "Honoring and Remembering on Memorial Day";
+        meta.scheduleTip = "note our US team/partner holiday closure and coordinate Monday inquiries ahead of time";
+        meta.paletteA = "深炭藍 × 柔霧銀 × 素雅留白";
+        meta.paletteB = "典雅米白 × 低飽和靛藍 × 細線框";
+        meta.paletteC = "沉穩灰藍 × 乾淨襯線體大標";
+        meta.hashtags = "#MemorialDay #HonorAndRemember #Gratitude";
+        meta.visualMotif = "低飽和國旗緞帶剪影或素雅星芒線條，無促銷元素";
+        return meta;
+      }
+      if (name.includes("澳紐軍團日") || /ANZAC/i.test(nameEn)) {
+        meta.solemn = true;
+        meta.solemnWarn = "⚠️ 莊重紀念日提醒（澳紐軍團日 ANZAC Day）：請以「Lest We Forget」莊重致意，切勿搭配商業促銷或使用「Happy」。";
+        meta.greeting = "Lest We Forget — ANZAC Day";
+        meta.scheduleTip = "note the ANZAC Day public holiday in Australia & New Zealand so inquiries can be aligned in advance";
+        meta.paletteA = "深墨綠／炭灰 × 暗紅虞美人點綴 × 素雅留白";
+        meta.paletteB = "溫潤米灰 × 柔紅虞美人插畫 × 細緻留白";
+        meta.paletteC = "晨曦金灰 × 剪影構圖 × 簡潔文字";
+        meta.hashtags = "#ANZACDay #LestWeForget #Respect";
+        meta.visualMotif = "素雅虞美人花（Poppy）剪影與寧靜晨光，避免任何促銷字樣";
+        return meta;
+      }
+      if (name.includes("光復節") || /Gwangbokjeol/i.test(nameEn)) {
+        meta.solemn = true;
+        meta.solemnWarn = "⚠️ 莊重紀念日提醒（韓國光復節）：請保持莊重尊重語氣，避免商業促銷。";
+        meta.greeting = "Respectfully observing Liberation Day (광복절)";
+        meta.scheduleTip = "note the national holiday in South Korea on August 15";
+        meta.paletteA = "純白 × 太極藍紅細線 × 極簡構圖";
+        meta.paletteB = "柔和米白 × 簡約山水線條";
+        meta.paletteC = "沉穩深藍 × 俐落中英韓排版";
+        meta.hashtags = "#LiberationDay #SouthKorea #Respect";
+        meta.visualMotif = "簡潔莊重的韓國意象與大面積留白，無促銷元素";
+        return meta;
+      }
+
+      // 依地區與節慶名稱精準填入賀詞、語系、視覺與注意事項
+      if (name.includes("德國聖誕") || /Weihnachten/i.test(nameEn)) {
+        meta.greeting = "Frohe Weihnachten und einen guten Rutsch ins neue Jahr!";
+        meta.localGreeting = "Frohe Weihnachten!";
+        meta.scheduleTip = "confirm any December shipments before the German mid-December to early-January holiday break";
+        meta.paletteA = "森林墨綠 × 霧金 × 純白留白";
+        meta.paletteB = "暖紅肉桂 × 奶油米 × 聖誕市集燈光";
+        meta.paletteC = "深松綠 × 亮金幾何星芒 × 簡潔字卡";
+        meta.hashtags = "#FroheWeihnachten #MerryChristmas #Germany #B2BPartnership";
+        meta.visualMotif = "精緻聖誕市集暖燈、松枝與極簡金屬光澤線條";
+      } else if (name.includes("澳洲聖誕")) {
+        meta.greeting = "Merry Christmas & Happy Boxing Day!";
+        meta.localGreeting = "Enjoy the sunny summer Christmas down under!";
+        meta.scheduleTip = "confirm year-end orders and Boxing Day shipping schedules ahead of the Australian summer break";
+        meta.paletteA = "海洋藍 × 暖沙金 × 純白";
+        meta.paletteB = "明亮珊瑚暖色 × 奶油白 × 陽光松枝";
+        meta.paletteC = "清爽藍白 × 幽默仲夏聖誕插畫";
+        meta.hashtags = "#MerryChristmas #BoxingDay #Australia #SummerChristmas";
+        meta.visualMotif = "陽光海邊與聖誕元素結合的清爽插畫風格";
+      } else if (name.includes("聖誕節")) {
+        meta.greeting = `Merry Christmas and Happy New Year ${nextYr}!`;
+        meta.localGreeting = "Season's Greetings!";
+        meta.scheduleTip = "review our year-end holiday schedule and let us know if you have any urgent shipments, quotes, or delivery confirmations before the break";
+        meta.paletteA = "深藍／霧金或玫瑰灰 × 大面積留白";
+        meta.paletteB = "暖奶油底色 × 溫馨燈光／禮物插畫";
+        meta.paletteC = "高對比 1:1 節慶資訊圖卡 × 亮眼大字";
+        meta.hashtags = `#MerryChristmas #SeasonGreetings #BusinessPartnership #HappyNewYear${nextYr}`;
+        meta.visualMotif = "細線條松枝、星芒、溫暖燈光或團隊合照";
+      } else if (name.includes("日本新年") || /Shogatsu/i.test(nameEn)) {
+        meta.greeting = `Happy New Year ${yr}! — 本年もよろしくお願いいたします`;
+        meta.localGreeting = "あけましておめでとうございます。本年もよろしくお願いいたします。";
+        meta.scheduleTip = "confirm our post-holiday start date (Jan 4) and Q1 delivery schedule";
+        meta.paletteA = "典雅朱紅 × 和紙白 × 霧金";
+        meta.paletteB = "溫潤米白 × 松竹梅／富士山淡彩插畫";
+        meta.paletteC = "極簡日系排版 × 俐落金色賀歲字樣";
+        meta.hashtags = `#Shogatsu #JapanBusiness #HappyNewYear${yr} #Partnership`;
+        meta.visualMotif = "典雅日系年賀狀風格（和紙質感、松竹梅或日出富士山）";
+      } else if (name.includes("日本新年度") || /Sakura/i.test(nameEn)) {
+        meta.greeting = "Best wishes for the new fiscal year in Japan!";
+        meta.localGreeting = "新年度もよろしくお願いいたします。";
+        meta.scheduleTip = "check if there are any new contacts or organizational updates for the new fiscal year";
+        meta.paletteA = "柔霧櫻花粉 × 深灰藍 × 留白";
+        meta.paletteB = "暖白 × 淡粉櫻花水彩插畫";
+        meta.paletteC = "清爽商務風 × 春日櫻花邊框";
+        meta.hashtags = "#Japan #NewFiscalYear #Sakura #B2BPartnership";
+        meta.visualMotif = "優雅櫻花瓣與商務簡約構圖，象徵新年度新氣象";
+      } else if (name.includes("日本黃金週") || /Golden Week/i.test(nameEn)) {
+        meta.greeting = "Wishing you a relaxing Golden Week!";
+        meta.localGreeting = "素敵なゴールデンウィークをお過ごしください。";
+        meta.scheduleTip = "confirm shipments, vessel schedules, and urgent requests before and after Golden Week (Apr 29–May 5)";
+        meta.paletteA = "清爽青綠 × 暖白 × 細線條";
+        meta.paletteB = "春日嫩綠 × 柔和陽光插畫";
+        meta.paletteC = "資訊公告型清晰日期時間軸圖卡";
+        meta.hashtags = "#GoldenWeek #Japan #Logistics #SupplyChain";
+        meta.visualMotif = "清晰標示出貨/休假排程的春日簡約圖卡";
+      } else if (name.includes("盂蘭盆") || /Obon/i.test(nameEn)) {
+        meta.greeting = "Warm summer greetings for Obon (暑中見舞い)";
+        meta.localGreeting = "暑中お見舞い申し上げます。";
+        meta.scheduleTip = "confirm your office operating dates during mid-August Obon week";
+        meta.paletteA = "沁涼靛藍 × 和紙白 × 淡銀";
+        meta.paletteB = "夏日風鈴／向日葵淡彩和風";
+        meta.paletteC = "清新藍白問候字卡";
+        meta.hashtags = "#Obon #SummerGreetings #Japan #Partnership";
+        meta.visualMotif = "清涼夏日意象（風鈴、波紋或青空）";
+      } else if (name.includes("韓國春節") || /Seollal/i.test(nameEn)) {
+        meta.greeting = "Happy Seollal! — 새해 복 많이 받으세요";
+        meta.localGreeting = "새해 복 많이 받으세요!";
+        meta.scheduleTip = "confirm pre-holiday shipments and post-Seollal order plans";
+        meta.paletteA = "溫潤米白 × 韓服淡青與暖金";
+        meta.paletteB = "柔和粉彩 × 韓國傳統幾何窗花";
+        meta.paletteC = "俐落現代風中英韓三語賀卡";
+        meta.hashtags = "#Seollal #LunarNewYear #SouthKorea #Partnership";
+        meta.visualMotif = "韓式典雅紋樣與柔和留白賀卡";
+      } else if (name.includes("韓國中秋") || /Chuseok/i.test(nameEn)) {
+        meta.greeting = "Happy Chuseok! — 풍성한 한가위 되세요";
+        meta.localGreeting = "풍성한 한가위 되세요!";
+        meta.scheduleTip = "confirm deliveries and schedules around the Chuseok holiday";
+        meta.paletteA = "深藍夜空 × 暖金滿月 × 留白";
+        meta.paletteB = "秋日暖橘 × 柔和月亮插畫";
+        meta.paletteC = "優雅簡約秋夕祝賀圖卡";
+        meta.hashtags = "#Chuseok #MidAutumn #SouthKorea #Gratitude";
+        meta.visualMotif = "滿月、秋葉與韓風圓潤線條設計";
+      } else if (name.includes("農曆新年")) {
+        meta.greeting = `Happy Lunar New Year ${yr}! 新年快樂、馬到成功／萬事如意`;
+        meta.localGreeting = "恭賀新禧，萬事如意！";
+        meta.scheduleTip = "confirm production and shipment cutoff dates ahead of the Lunar New Year break";
+        meta.paletteA = "典雅深紅／勃根地 × 霧金 × 暖白";
+        meta.paletteB = "暖紅燙金 × 生肖剪紙／現代插畫";
+        meta.paletteC = "團隊拜年合照＋活潑金色框";
+        meta.hashtags = `#LunarNewYear #ChineseNewYear #Year${yr} #Partnership`;
+        meta.visualMotif = "現代感生肖／祥雲／燈籠燙金意象";
+      } else if (name.includes("中秋節")) {
+        meta.greeting = "Happy Mid-Autumn Festival!";
+        meta.localGreeting = "中秋佳節愉快，闔家安康！";
+        meta.scheduleTip = "align shipping schedules ahead of the Mid-Autumn holiday";
+        meta.paletteA = "藏青夜幕 × 柔和金月 × 極簡白字";
+        meta.paletteB = "暖琥珀金 × 月餅茶具溫馨插畫";
+        meta.paletteC = "清爽滿月幾何視覺＋企業祝福短句";
+        meta.hashtags = "#MidAutumnFestival #MoonFestival #TeamCulture #Partnership";
+        meta.visualMotif = "現代感滿月與團隊溫暖祝福";
+      } else if (name.includes("排燈節") || /Diwali/i.test(nameEn)) {
+        meta.greeting = "Happy Diwali & Prosperous New Year!";
+        meta.localGreeting = "Happy Diwali!";
+        meta.scheduleTip = "coordinate any orders or meetings ahead of the Diwali festive period";
+        meta.paletteA = "皇家深紫 × 璨金 × 暖光";
+        meta.paletteB = "溫暖番紅花橘 × 蓮花／油燈（Diya）插畫";
+        meta.paletteC = "明亮金橘幾何曼陀羅賀卡";
+        meta.hashtags = "#HappyDiwali #FestivalOfLights #India #Partnership";
+        meta.visualMotif = "優雅的油燈（Diya）微光與簡潔曼陀羅花紋";
+      } else if (name.includes("灑紅節") || /Holi/i.test(nameEn)) {
+        meta.greeting = "Happy Holi!";
+        meta.localGreeting = "May your year be filled with joy and color!";
+        meta.scheduleTip = "wish your Indian partners a joyful Holi and confirm any follow-ups after the holiday";
+        meta.paletteA = "純白底 × 柔和水彩彩粉邊框";
+        meta.paletteB = "繽紛暖粉／明黃／湖水藍水彩潑墨";
+        meta.paletteC = "高飽和色彩爆點＋極簡白字祝福";
+        meta.hashtags = "#HappyHoli #FestivalOfColors #India #Joy";
+        meta.visualMotif = "乾淨白底搭配優雅彩粉潑灑元素";
+      } else if (name.includes("印度共和國") || name.includes("印度獨立")) {
+        meta.greeting = name.includes("共和國") ? "Happy Republic Day!" : "Happy Independence Day!";
+        meta.localGreeting = "Warm wishes to all our partners in India!";
+        meta.scheduleTip = "note the national holiday in India and adjust meeting/dispatch timing";
+        meta.paletteA = "純白底 × 低飽和橙／白／綠三色細帶";
+        meta.paletteB = "暖白 × 簡潔幾何三色絲帶";
+        meta.paletteC = "俐落現代風祝賀圖卡";
+        meta.hashtags = `#${name.includes("共和國") ? "RepublicDay" : "IndependenceDay"} #India #Partnership`;
+        meta.visualMotif = "尊重且優雅的三色絲帶線條與企業問候";
+      } else if (name.includes("巴西嘉年華") || /Carnaval/i.test(nameEn)) {
+        meta.greeting = "Bom Carnaval!";
+        meta.localGreeting = "Aproveite o Carnaval!";
+        meta.scheduleTip = "confirm deliveries and urgent requests well before Carnaval, as offices pause from Friday through Ash Wednesday noon";
+        meta.paletteA = "森林綠 × 暖金 × 乾淨留白";
+        meta.paletteB = "明亮熱帶綠黃藍柔和幾何色塊";
+        meta.paletteC = "活力彩帶插畫＋簡短葡英雙語賀詞";
+        meta.hashtags = "#BomCarnaval #Carnaval #Brazil #B2B";
+        meta.visualMotif = "優雅彩帶幾何與明確休假/交期提示";
+      } else if (name.includes("巴西六月節")) {
+        meta.greeting = "Feliz Festa Junina!";
+        meta.scheduleTip = "send a thoughtful cultural greeting to your Brazilian partners";
+        meta.paletteA = "暖橘 × 深藍 × 留白";
+        meta.paletteB = "溫馨小旗串（Bandeirinhas）手繪插畫";
+        meta.paletteC = "活潑節慶旗幟邊框＋葡語大標";
+        meta.hashtags = "#FestaJunina #Brazil #Partnership";
+        meta.visualMotif = "溫暖可愛的小旗串與營火點綴";
+      } else if (name.includes("巴西獨立")) {
+        meta.greeting = "Feliz Dia da Independência!";
+        meta.scheduleTip = "note the national holiday in Brazil on September 7";
+        meta.paletteA = "沉穩森綠 × 霧金 × 白底";
+        meta.paletteB = "柔和綠黃線條＋典雅字卡";
+        meta.paletteC = "現代簡約雙語國慶圖卡";
+        meta.hashtags = "#DiaDaIndependencia #Brazil #Partnership";
+        meta.visualMotif = "優雅綠黃弧線與正式祝福";
+      } else if (name.includes("八月節") || /Ferragosto/i.test(nameEn)) {
+        meta.greeting = "Buon Ferragosto!";
+        meta.localGreeting = "Buone vacanze estive!";
+        meta.scheduleTip = "finalize August orders and shipments before the end of July ahead of Italy's Ferragosto summer break";
+        meta.paletteA = "地中海藍 × 暖白 × 細金";
+        meta.paletteB = "義式陽光海岸淡彩插畫";
+        meta.paletteC = "夏日清爽公告卡＋交期提醒";
+        meta.hashtags = "#BuonFerragosto #Italy #SummerHoliday #SupplyChain";
+        meta.visualMotif = "義式優雅藍白海岸線與夏日休假提示";
+      } else if (name.includes("義大利共和國")) {
+        meta.greeting = "Buona Festa della Repubblica!";
+        meta.scheduleTip = "note Italy's national holiday on June 2";
+        meta.paletteA = "純白底 × 柔綠與暖紅細線";
+        meta.paletteB = "優雅義式三色幾何絲帶";
+        meta.paletteC = "簡潔正式賀卡";
+        meta.hashtags = "#FestaDellaRepubblica #Italy #Partnership";
+        meta.visualMotif = "極簡三色細線與現代襯線字體";
+      } else if (name.includes("聖喬治")) {
+        meta.greeting = "Feliç Sant Jordi! / ¡Feliz Día del Libro!";
+        meta.scheduleTip = "share a warm note or a favorite book recommendation with Spanish clients";
+        meta.paletteA = "酒紅玫瑰 × 象牙白 × 炭灰";
+        meta.paletteB = "溫暖書本與玫瑰手繪插畫";
+        meta.paletteC = "清爽書摘金句圖卡";
+        meta.hashtags = "#SantJordi #DiaDelLibro #Spain #Culture";
+        meta.visualMotif = "精巧玫瑰與書頁線條插畫";
+      } else if (name.includes("西班牙國慶")) {
+        meta.greeting = "¡Feliz Fiesta Nacional de España!";
+        meta.scheduleTip = "note the Spanish national holiday on October 12";
+        meta.paletteA = "暖紅 × 柔和金黃 × 留白";
+        meta.paletteB = "典雅紅黃幾何色塊";
+        meta.paletteC = "俐落雙語問候字卡";
+        meta.hashtags = "#FiestaNacional #Spain #Partnership";
+        meta.visualMotif = "乾淨暖紅金黃線條與企業問候";
+      } else if (name.includes("慕尼黑啤酒節") || /Oktoberfest/i.test(nameEn)) {
+        meta.greeting = "Cheers to Oktoberfest! — O'zapft is!";
+        meta.scheduleTip = "use this lighthearted seasonal moment to reconnect with German partners";
+        meta.paletteA = "巴伐利亞藍白菱格 × 深灰";
+        meta.paletteB = "暖木質棕 × 淡藍白格紋插畫";
+        meta.paletteC = "輕鬆有趣的雙語破冰圖卡";
+        meta.hashtags = "#Oktoberfest #Germany #B2B";
+        meta.visualMotif = "優雅低飽和巴伐利亞菱格紋與秋日問候";
+      } else if (name.includes("德國統一")) {
+        meta.greeting = "Best wishes on German Unity Day!";
+        meta.localGreeting = "Schönen Tag der Deutschen Einheit!";
+        meta.scheduleTip = "note German office closures around October 3";
+        meta.paletteA = "白底 × 炭黑／紅／金細緻線條";
+        meta.paletteB = "典雅簡約德系幾何排版";
+        meta.paletteC = "俐落現代風正式賀卡";
+        meta.hashtags = "#TagDerDeutschenEinheit #Germany #Partnership";
+        meta.visualMotif = "極簡線條與穩重德語問候";
+      } else if (name.includes("加拿大國慶")) {
+        meta.greeting = "Happy Canada Day! / Bonne fête du Canada!";
+        meta.scheduleTip = "note the July 1 Canada Day holiday when planning meetings or shipments";
+        meta.paletteA = "楓紅 × 純白 × 暖灰";
+        meta.paletteB = "柔和楓葉水彩＋雙語排版";
+        meta.paletteC = "清爽英法雙語祝賀卡";
+        meta.hashtags = "#CanadaDay #BonneFeteDuCanada #Canada #Partnership";
+        meta.visualMotif = "極簡楓葉圖騰與英法雙語問候";
+      } else if (name.includes("加拿大感恩節")) {
+        meta.greeting = "Happy Canadian Thanksgiving!";
+        meta.scheduleTip = "thank your Canadian partners ahead of the second Monday of October";
+        meta.paletteA = "暖楓橘 × 深炭藍 × 留白";
+        meta.paletteB = "秋日楓葉與暖陽插畫";
+        meta.paletteC = "真誠簡潔感謝圖卡";
+        meta.hashtags = "#CanadianThanksgiving #Gratitude #Canada";
+        meta.visualMotif = "秋日楓葉、暖橘色系與感謝主題";
+      } else if (name.includes("美國獨立") || /4th of July/i.test(nameEn)) {
+        meta.greeting = "Happy 4th of July!";
+        meta.scheduleTip = "confirm holiday contact windows before July 4";
+        meta.paletteA = "海軍藍 × 暖白 × 細紅星點";
+        meta.paletteB = "簡潔夏日煙火線條插畫";
+        meta.paletteC = "明亮美式商務祝賀圖卡";
+        meta.hashtags = "#4thOfJuly #IndependenceDay #USA #Partnership";
+        meta.visualMotif = "清爽海軍藍與細緻煙火星芒";
+      } else if (name.includes("美國感恩節")) {
+        meta.greeting = "Wishing you a Happy Thanksgiving!";
+        meta.scheduleTip = "send a pure thank-you note on Tuesday/Wednesday of Thanksgiving week (no sales pitch)";
+        meta.paletteA = "暖焦糖棕 × 象牙米 × 鼠尾草綠";
+        meta.paletteB = "秋日麥穗與手寫風感謝字卡";
+        meta.paletteC = "簡短有力 THANK YOU 資訊圖卡";
+        meta.hashtags = "#Thanksgiving #Gratitude #ThankYou #Partnership";
+        meta.visualMotif = "溫暖秋日葉片與手寫質感「Thank You」";
+      } else if (name.includes("元旦") || /New Year/i.test(nameEn)) {
+        meta.greeting = `Happy New Year ${yr}!`;
+        meta.scheduleTip = `kick off Q1 plans and align priorities for ${yr}`;
+        meta.paletteA = "午夜藍 × 香檳金 × 純白留白";
+        meta.paletteB = "暖白 × 柔和煙火與年度里程碑";
+        meta.paletteC = `年度數字回顧＋「Hello ${yr}!」大字`;
+        meta.hashtags = `#HappyNewYear${yr} #NewYear #Partnership #Growth`;
+        meta.visualMotif = "年度里程碑時間軸與嶄新金色光芒";
+      } else if (name.includes("婦女節") || /Women/i.test(nameEn)) {
+        meta.greeting = "Happy International Women's Day!";
+        meta.scheduleTip = "highlight inspiring women leaders and colleagues in your team";
+        meta.paletteA = "優雅暮紫 × 柔白 × 霧金";
+        meta.paletteB = "溫柔莫蘭迪紫粉 × 團隊人物故事卡";
+        meta.paletteC = "有力引述金句圖卡（Quote Card）";
+        meta.hashtags = "#IWD #InternationalWomensDay #WomenInLeadership #TeamCulture";
+        meta.visualMotif = "團隊女性專訪肖像框＋清晰金句排版";
+      } else if (name.includes("地球日") || name.includes("環境日")) {
+        meta.greeting = name.includes("地球日") ? "Happy Earth Day!" : "World Environment Day";
+        meta.scheduleTip = "share one concrete sustainability or efficiency action from your operations";
+        meta.paletteA = "森林綠 × 柔和青 × 白底留白";
+        meta.paletteB = "自然葉脈淡彩 × ESG 數據重點卡";
+        meta.paletteC = "清晰 3 點減碳/環保行動資訊圖";
+        meta.hashtags = name.includes("地球日") ? "#EarthDay #Sustainability #ESG #GreenManufacturing" : "#WorldEnvironmentDay #Sustainability #ESG";
+        meta.visualMotif = "綠色葉片線條結合簡潔 ESG 成果數據";
+      } else if (name.includes("黑色星期五")) {
+        meta.greeting = "Peak Season Readiness — Black Friday & Cyber Monday";
+        meta.scheduleTip = "share supply chain insights or check peak-season replenishment timelines";
+        meta.paletteA = "炭黑／深灰 × 暖金 × 極簡白字";
+        meta.paletteB = "俐落現代風數據圖表卡片";
+        meta.paletteC = "高對比峰值趨勢圖卡＋互動提問";
+        meta.hashtags = "#BlackFriday #CyberMonday #SupplyChain #Logistics";
+        meta.visualMotif = "簡潔折線數據意象與旺季供應鏈穩定承諾";
+      } else if (name.includes("復活節") || /Easter/i.test(nameEn)) {
+        meta.greeting = name.includes("德國") || /Ostern/i.test(nameEn) ? "Frohe Ostern!" : "Happy Easter!";
+        meta.scheduleTip = "confirm delivery schedules ahead of the Easter long weekend";
+        meta.paletteA = "柔霧鼠尾草綠 × 奶油白 × 細金";
+        meta.paletteB = "粉彩春季花朵與柔和幾何蛋形";
+        meta.paletteC = "清爽春季問候圖卡";
+        meta.hashtags = "#HappyEaster #Spring #Partnership";
+        meta.visualMotif = "春季新生意象與柔和留白構圖";
+      } else if (name.includes("開齋節") || /Eid/i.test(nameEn)) {
+        meta.greeting = "Eid Mubarak!";
+        meta.scheduleTip = "send a respectful cultural greeting to partners celebrating Eid al-Fitr";
+        meta.paletteA = "翡翠墨綠 × 霧金 × 象牙白";
+        meta.paletteB = "新月與幾何星紋優雅插畫";
+        meta.paletteC = "簡約俐落金色新月賀卡";
+        meta.hashtags = "#EidMubarak #EidAlFitr #Inclusion #Partnership";
+        meta.visualMotif = "典雅新月燈籠與低調幾何紋樣";
+      }
+
+      return meta;
+    }
+
+    function buildDefaultFestivalWorkContents(item, yearStr, yearDateText) {
+      const meta = getFestivalContentMeta(item, yearStr);
+      const signer = getDefaultFestSignerName();
+      const cfg = ensureFestivalPromptConfig();
+      const holDates = (cfg.holidayDatesNote || "").trim() || "[填入休假日期，例如 12/25–01/03]";
+      const name = String(item.name || "節慶");
+      const nameEn = String(item.nameEn || item.name || "Holiday");
+      const region = String(item.region || "全球性 (Global)");
+      const focus = String(item.focus || "").trim();
+      const nextYr = String((parseInt(yearStr, 10) || 2026) + 1);
+      const isGlobalOrEn = /global|usa|canada|australia|india|全球|美國|加拿大|澳洲|印度/i.test(region);
+
+      if (meta.solemn) {
+        return {
+          meta,
+          post: {
+            A: `${meta.greeting}\n\nToday we pause to honor and remember with gratitude and respect. Please note that our partners in ${region} may have adjusted office hours on ${yearDateText}.\n\n${focus ? `Note: ${focus}\n\n` : ""}${meta.hashtags}`,
+            B: `Remembering with quiet gratitude on ${nameEn} (${yearDateText}). We value every relationship built on respect and peace.\n\n${meta.hashtags}`,
+            C: `${meta.greeting}.\n\nTaking a moment of respect and remembrance today (${yearDateText}). Office notice: responses from ${region} may resume the next business day.\n\n${meta.hashtags}`
+          },
+          email: {
+            A: {
+              subject: `Holiday Schedule Notice — ${nameEn} (${yearDateText})`,
+              body: `Dear [Client Name],\n\nAhead of ${nameEn} (${yearDateText}), we wish to acknowledge the day with respect and ${meta.scheduleTip}.\n\nIf there are any urgent shipments or confirmations needed prior to the holiday, please let us know.\n\nBest regards,\n${signer}`
+            },
+            B: {
+              subject: `Warm Regards Ahead of ${nameEn}`,
+              body: `Dear [Client Name],\n\nSending our respectful regards as ${region} observes ${nameEn} (${yearDateText}). Thank you for your continued trust and partnership.\n\nWarm regards,\n${signer}`
+            },
+            C: {
+              subject: `Quick Schedule Check Before ${nameEn}`,
+              body: `Hi [Client Name],\n\nJust a brief note to ${meta.scheduleTip}. Please let us know if you need anything from our side before the break.\n\nBest,\n${signer}`
+            }
+          },
+          visual: {
+            A: `【風格 A：莊重極簡風】\n• 配色：${meta.paletteA}\n• 構圖：大面積素雅留白，中央置中標題「${meta.greeting}」，底部低調放公司 Logo。\n• 避免元素：❌ 勿用彩帶、氣球、折扣字眼或「Happy」。\n• 生圖指令：Minimalist respectful remembrance card for ${nameEn}, palette (${meta.paletteA}), generous whitespace, clean serif typography, no promotional elements, high-end corporate aesthetic.`,
+            B: `【風格 B：典雅細線插畫風】\n• 配色：${meta.paletteB}\n• 構圖：${meta.visualMotif}，搭配簡短致敬副標與日期（${yearDateText}）。\n• 避免元素：❌ 勿用促銷標語或過度鮮豔配色。\n• 生圖指令：Tasteful understated illustration card for ${nameEn}, ${meta.visualMotif}, calm muted tones (${meta.paletteB}), serene layout.`,
+            C: `【風格 C：清爽公告字卡風】\n• 配色：${meta.paletteC}\n• 構圖：左上小標「${yearDateText} Office Notice」，主標「${meta.greeting}」，清楚告知服務時間。\n• 生圖指令：Clean 4:5 corporate holiday notice graphic for ${nameEn}, palette (${meta.paletteC}), balanced typography, respectful tone.`
+          }
+        };
+      }
+
+      const localLine = meta.localGreeting ? `${meta.localGreeting}\n` : "";
+      const b2bTipLine = focus ? `\n（執行重點備忘：${focus}）` : "";
+
+      return {
+        meta,
+        post: {
+          A: `${meta.greeting}\n${localLine}\nAs ${nameEn} (${yearDateText}) arrives, we would like to express our sincere appreciation to all our clients and partners in ${region} for your continued trust and collaboration throughout the year.\n\nPlease note our holiday coordination timeline so we can support your upcoming schedules smoothly. Wishing you continued success and a wonderful season ahead.\n\n${meta.hashtags}`,
+          B: `${meta.greeting}\n${localLine}\nBehind every shipment, inquiry, and project are dedicated people working side by side. Thank you to our wonderful team and partners for making this journey meaningful!\n\nThis ${nameEn}, we hope you enjoy warm moments with family and friends, rest well, and return refreshed.\n\n${meta.hashtags}`,
+          C: `${nameEn} is almost here! ✨\n${meta.localGreeting ? meta.localGreeting + "\n" : ""}\nHuge thank-you to all our partners across ${region} for growing with us in ${yearStr}. Wishing you joyful moments and strong momentum heading into ${name.includes("聖誕") || name.includes("感恩") ? nextYr : "the next chapter"}!\n\nWhat's one highlight you're proud of this season? Share below!\n${meta.hashtags}`
+        },
+        email: {
+          A: {
+            subject: `${meta.greeting} — Holiday Schedule Notice (${yearDateText})`,
+            body: `Dear [Client Name],\n\n${meta.greeting}\n${localLine}\nThank you sincerely for your trust and partnership with our team throughout ${yearStr}.\n\nAhead of ${nameEn} (${yearDateText}), we would like to ${meta.scheduleTip}. Our holiday schedule / service note: ${holDates}. Should you have any urgent shipments, quotations, or delivery confirmations needed before the break, please let us know.\n\nBest regards,\n${signer}`
+          },
+          B: {
+            subject: `Warm Wishes for ${nameEn} from Our Team`,
+            body: `Dear [Client Name],\n\n${meta.greeting}\n${localLine}\nJust a brief note to say thank you — working with you and your team has truly been a pleasure.\n\nWe hope this ${nameEn} brings you joy, rest, and warm moments with your loved ones. Wishing you health and happiness always!\n\nWarm wishes,\n${signer}`
+          },
+          C: {
+            subject: `${nameEn} Wishes & Quick Catch-Up`,
+            body: `Hi [Client Name],\n\n${meta.greeting}\n${meta.localGreeting ? meta.localGreeting + "\n" : ""}\nThank you for all your support! Whenever you are back after the ${nameEn} break, I'd be happy to catch up briefly on your upcoming plans and how we can best support your team.\n\nBest,\n${signer}`
+          }
+        },
+        visual: {
+          A: `【版本 A：極簡商務質感風】\n• 配色：${meta.paletteA}\n• 構圖：大面積留白＋細線條 ${meta.visualMotif}；主標「${meta.greeting}」；右下放公司 Logo 與日期（${yearDateText}）。\n• 適用：LinkedIn 品牌專文、正式客戶 EDM 頁首圖。\n• Gemini 生圖指令：Minimalist luxury B2B greeting card for ${nameEn} (${region}), palette (${meta.paletteA}), ${meta.visualMotif}, generous whitespace, clean modern typography reading "${meta.greeting}", flat editorial style, no clutter.${b2bTipLine}`,
+          B: `【版本 B：溫暖在地氛圍風】\n• 配色：${meta.paletteB}\n• 構圖：暖調插畫或團隊氛圍照，搭配柔和標題與在地問候${meta.localGreeting ? `「${meta.localGreeting}」` : ""}，呈現品牌溫度與人情味。\n• 適用：1對1客戶賀卡、溫暖感謝信附圖。\n• Gemini 生圖指令：Warm heartfelt illustration greeting card for ${nameEn} (${region}), palette (${meta.paletteB}), cozy soft lighting, ${meta.visualMotif}, authentic warm atmosphere, clean border for logo placement.${b2bTipLine}`,
+          C: `【版本 C：活潑吸睛社群風】\n• 配色：${meta.paletteC}\n• 構圖：1:1 或 4:5 資訊圖卡，醒目英文大標＋2～3 個簡短合作亮點／祝福，底部放一句互動小問句。\n• 適用：LinkedIn／社群高互動短貼文。\n• Gemini 生圖指令：Eye-catching modern social media graphic (1:1 aspect ratio) for ${nameEn}, palette (${meta.paletteC}), bold geometric accents, clean ${meta.visualMotif}, energetic yet professional B2B vibe, high contrast readable text area.${b2bTipLine}`
+        }
+      };
+    }
+
+    let activeFestPromptId = "";
+    let activeFestPromptYear = "";
+    let activeFestWorkTab = "post"; // post | email | visual
+    let activeFestPromptVersion = "business";
+
+    function renderActiveFestivalRemindersBanner() {
+      const bannerEl = document.getElementById("festActiveRemindersBanner");
+      const tbBtn = document.getElementById("festActiveAlertsToolbarBtn");
+      const activeList = getActiveOrPrepFestivals(new Date());
+      if (tbBtn) {
+        tbBtn.textContent = `🔔 進行中提醒 (${activeList.length})`;
+      }
+      if (!bannerEl) return;
+
+      if (!activeList.length) {
+        bannerEl.innerHTML = "";
+        return;
+      }
+
+      const cfg = ensureFestivalPromptConfig();
+      const pillsHtml = activeList.map((entry) => {
+        const icon = getFestivalFlagOrGlobeIcon(entry.item.region);
+        const draft = getFestivalDraftObj(entry.item.id);
+        const doneMap = (draft.completedWork && draft.completedWork[entry.yearStr]) || {};
+        const doneCnt = ["post", "email", "visual"].filter((k) => Boolean(doneMap[k])).length;
+        return `
+          <button
+            type="button"
+            class="fest-active-pill-btn ${entry.isOngoing ? "ongoing" : ""}"
+            onclick="openFestivalPromptModal('${escapeJs(entry.item.id)}', '${escapeJs(entry.yearStr)}')"
+          >
+            ${icon}
+            <span>${escapeHtml(entry.item.name)}（${escapeHtml(entry.yearDateText)}）</span>
+            <span class="tag-pill" style="padding:1px 7px; font-size:11px;">${escapeHtml(entry.statusBadge)}</span>
+            <span style="font-size:11px; color:var(--accent-success);">${doneCnt}/3 完成</span>
+          </button>
+        `;
+      }).join("");
+
+      bannerEl.innerHTML = `
+        <div class="fest-active-banner">
+          <div class="fest-active-banner-head">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <strong style="font-size:14px;">🔔 目前進行中／籌備中節慶提醒（共 ${activeList.length} 項）</strong>
+              <span style="font-size:12px; color:var(--text-secondary);">每日 <strong>${escapeHtml(cfg.wakeTime || "10:00")}</strong> 自動提醒｜點擊下方節慶直接取得「PO文／寫信／圖卡」各 3 種版本</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" onclick="openTodayActiveFestivalRemindersModal()">✨ 立即開啟 3 版本內容</button>
+          </div>
+          <div class="fest-active-banner-list">${pillsHtml}</div>
+        </div>
+      `;
+    }
+
+    function openTodayActiveFestivalRemindersModal() {
+      const activeList = getActiveOrPrepFestivals(new Date());
+      if (activeList.length > 0) {
+        openFestivalPromptModal(activeList[0].item.id, activeList[0].yearStr);
+        return;
+      }
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      if (items.length > 0) {
+        const curYr = String(state.festivalScheduleYear || new Date().getFullYear());
+        openFestivalPromptModal(items[0].id, curYr);
+        showToast("目前無進行中／籌備中節慶，已為你開啟清單中的節慶範本預覽");
+      } else {
+        showToast("目前沒有節慶排程資料");
+      }
     }
 
     function saveFestPromptScheduleConfig() {
-      if (!state.festivalPromptConfig) {
-        state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
-      }
+      const cfg = ensureFestivalPromptConfig();
       const tEl = document.getElementById("festPromptTimeInput");
       if (tEl && tEl.value) {
-        state.festivalPromptConfig.wakeTime = tEl.value;
+        cfg.wakeTime = tEl.value;
       }
       saveState();
+      renderActiveFestivalRemindersBanner();
       rebuildFestivalGeminiPrompt();
     }
 
-    let activeFestPromptVersion = "business";
+    function toggleFestAutoWakeEnabled(enabled) {
+      const cfg = ensureFestivalPromptConfig();
+      cfg.autoWakeEnabled = Boolean(enabled);
+      saveState();
+      showToast(cfg.autoWakeEnabled ? "已開啟節慶籌備期自動提醒" : "已暫停自動彈窗提醒（仍可手動點擊開啟）");
+    }
+
+    function onFestSignerOrHolidayChange() {
+      const cfg = ensureFestivalPromptConfig();
+      const sEl = document.getElementById("festPromptSignerInput");
+      const hEl = document.getElementById("festPromptHolidayDatesInput");
+      if (sEl) cfg.signerName = sEl.value;
+      if (hEl) cfg.holidayDatesNote = hEl.value;
+      saveState();
+      renderFestivalWorkVersions();
+    }
+
+    function toggleDismissFestivalToday() {
+      if (!activeFestPromptId) return;
+      const cfg = ensureFestivalPromptConfig();
+      const todayKey = getLocalTodayKey(new Date());
+      if (!Array.isArray(cfg.dismissedByDate[todayKey])) cfg.dismissedByDate[todayKey] = [];
+      const arr = cfg.dismissedByDate[todayKey];
+      const idx = arr.indexOf(activeFestPromptId);
+      if (idx === -1) {
+        arr.push(activeFestPromptId);
+        showToast("已設定：今日不再自動彈出此節慶提醒");
+      } else {
+        arr.splice(idx, 1);
+        showToast("已恢復此節慶的今日自動提醒");
+      }
+      saveState();
+      updateDismissButtonLabel();
+    }
+
+    function updateDismissButtonLabel() {
+      const btn = document.getElementById("festDismissTodayBtn");
+      if (!btn || !activeFestPromptId) return;
+      const cfg = ensureFestivalPromptConfig();
+      const todayKey = getLocalTodayKey(new Date());
+      const arr = Array.isArray(cfg.dismissedByDate[todayKey]) ? cfg.dismissedByDate[todayKey] : [];
+      const isDismissed = arr.includes(activeFestPromptId);
+      btn.textContent = isDismissed ? "↺ 恢復今日自動提醒" : "今日不再自動彈出此節慶";
+      btn.classList.toggle("btn-soft", isDismissed);
+    }
+
+    function selectFestivalWorkTab(tabKey) {
+      activeFestWorkTab = tabKey || "post";
+      document.getElementById("festWorkTabPostBtn")?.classList.toggle("active", activeFestWorkTab === "post");
+      document.getElementById("festWorkTabEmailBtn")?.classList.toggle("active", activeFestWorkTab === "email");
+      document.getElementById("festWorkTabVisualBtn")?.classList.toggle("active", activeFestWorkTab === "visual");
+      renderFestivalWorkVersions();
+    }
 
     function selectFestivalPromptVersion(verKey) {
       activeFestPromptVersion = verKey || "business";
@@ -8474,32 +9477,309 @@ Best regards,`;
       const item = items.find((x) => x.id === festId) || items[0];
       if (!item) return;
 
-      const yr = String(yearStr || state.festivalScheduleYear || "2027");
+      const cfg = ensureFestivalPromptConfig();
+      const yr = String(yearStr || state.festivalScheduleYear || new Date().getFullYear());
+      activeFestPromptId = item.id;
+      activeFestPromptYear = yr;
+
       const festDate = getDateForSelectedYear(item, yr);
-      if (!state.festivalPromptConfig) {
-        state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
-      }
-      if (!state.festivalPromptConfig.draftsByFestId) {
-        state.festivalPromptConfig.draftsByFestId = {};
-      }
-      const savedDraft = state.festivalPromptConfig.draftsByFestId[item.id] || {};
+      const savedDraft = getFestivalDraftObj(item.id);
+      const meta = getFestivalContentMeta(item, yr);
 
       document.getElementById("festPromptItemIdHidden").value = item.id;
-      document.getElementById("festPromptModalTitle").textContent = `🎊 ${item.name}（${yr} 年）— Prompt 叫醒與多版本生成`;
-      document.getElementById("festPromptModalSub").textContent =
-        `節慶日期：${festDate}｜國家範圍：${item.region || "全球"}｜建議提醒：${item.prep || "提前 2 週"}`;
+      document.getElementById("festPromptYearHidden").value = yr;
 
-      document.getElementById("festPromptTimeInput").value = state.festivalPromptConfig.wakeTime || "10:00";
+      const icon = getFestivalFlagOrGlobeIcon(item.region);
+      document.getElementById("festPromptModalTitle").innerHTML = `${icon} <span>${escapeHtml(item.name)}（${escapeHtml(yr)} 年）— 提醒與 3 版本內容</span>`;
+      document.getElementById("festPromptModalSub").textContent =
+        `節慶日期：${festDate}｜國家範圍：${item.region || "全球"}｜建議準備：${item.prep || "提前 2 週"}｜主要通路：${item.channel || "--"}`;
+
+      // 上方多節慶快速切換列（所有進行中／籌備中節慶）
+      const activeList = getActiveOrPrepFestivals(new Date());
+      const stripEl = document.getElementById("festActiveSwitcherStrip");
+      if (stripEl) {
+        if (activeList.length > 0) {
+          const listToShow = [...activeList];
+          if (!listToShow.some((e) => e.item.id === item.id && e.yearStr === yr)) {
+            listToShow.unshift({ item, yearStr: yr, statusBadge: "目前檢視" });
+          }
+          stripEl.style.display = "flex";
+          stripEl.innerHTML = listToShow.map((e) => {
+            const isAct = (e.item.id === item.id && e.yearStr === yr);
+            return `<button type="button" class="fest-switch-chip ${isAct ? "active" : ""}" onclick="openFestivalPromptModal('${escapeJs(e.item.id)}', '${escapeJs(e.yearStr)}')">${escapeHtml(e.item.name)} (${escapeHtml(e.statusBadge)})</button>`;
+          }).join("");
+        } else {
+          stripEl.style.display = "none";
+        }
+      }
+
+      const solemnEl = document.getElementById("festSolemnWarningBox");
+      if (solemnEl) {
+        if (meta.solemn && meta.solemnWarn) {
+          solemnEl.style.display = "block";
+          solemnEl.textContent = meta.solemnWarn;
+        } else {
+          solemnEl.style.display = "none";
+        }
+      }
+
+      const statusEl = document.getElementById("festPromptStatusText");
+      if (statusEl) {
+        const hit = activeList.find((e) => e.item.id === item.id && e.yearStr === yr);
+        statusEl.textContent = hit ? `目前狀態：${hit.statusBadge}` : `目前非籌備提醒期（預覽模式）`;
+      }
+
+      document.getElementById("festPromptTimeInput").value = cfg.wakeTime || "10:00";
+      document.getElementById("festAutoWakeEnabledCheckbox").checked = cfg.autoWakeEnabled !== false;
+      document.getElementById("festPromptSignerInput").value = getDefaultFestSignerName();
+      document.getElementById("festPromptHolidayDatesInput").value = cfg.holidayDatesNote || "";
+      updateDismissButtonLabel();
+
+      // 進階 Gemini Prompt 欄位
       document.getElementById("festPromptTargetAudienceInput").value = savedDraft.audience || "現有客戶與潛在客戶";
       document.getElementById("festPromptRegionInput").value = savedDraft.region || (item.region || "全球");
       document.getElementById("festPromptPurposeInput").value = savedDraft.purpose || "表達節慶關懷、維繫合作並提醒檔期／交期";
       document.getElementById("festPromptNeedCardInput").value = savedDraft.needCard || "節慶賀卡、LinkedIn 貼文圖卡與 EDM";
-      document.getElementById("festPromptStyleInput").value = savedDraft.style || "溫暖質感、乾淨留白且符合在地文化";
-      document.getElementById("festPromptToneInput").value = savedDraft.tone || "誠懇專業、親切自然、不硬式推銷";
+      document.getElementById("festPromptStyleInput").value = savedDraft.style || meta.paletteA;
+      document.getElementById("festPromptToneInput").value = savedDraft.tone || (meta.solemn ? "莊重尊重、簡潔、不推銷" : "誠懇專業、親切自然、不硬式推銷");
       document.getElementById("festPromptIdeaInput").value = savedDraft.idea || item.focus || "";
 
+      selectFestivalWorkTab(activeFestWorkTab || "post");
       selectFestivalPromptVersion(activeFestPromptVersion || "business");
       openModal("festivalPromptModal");
+    }
+
+    function getVersionContentForWork(item, yr, yearDateText, workKey, verKey) {
+      const draft = getFestivalDraftObj(item.id);
+      const defaults = buildDefaultFestivalWorkContents(item, yr, yearDateText);
+      const customWork = draft.customContent && draft.customContent[workKey];
+      if (customWork && customWork[verKey] !== undefined) {
+        return { val: customWork[verKey], isCustom: true };
+      }
+      return { val: defaults[workKey][verKey], isCustom: false };
+    }
+
+    function renderFestivalWorkVersions() {
+      const container = document.getElementById("festVersionsGridContainer");
+      if (!container || !activeFestPromptId) return;
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const item = items.find((x) => x.id === activeFestPromptId);
+      if (!item) return;
+
+      const yr = String(activeFestPromptYear || state.festivalScheduleYear || new Date().getFullYear());
+      const yearDateText = getDateForSelectedYear(item, yr);
+      const draft = getFestivalDraftObj(item.id);
+      const doneYearMap = (draft.completedWork && draft.completedWork[yr]) || {};
+      const chosenVer = (draft.selectedVersions && draft.selectedVersions[activeFestWorkTab]) || "A";
+
+      // 更新 3 個工作分頁的「已完成」徽章
+      ["post", "email", "visual"].forEach((wk) => {
+        const cap = wk.charAt(0).toUpperCase() + wk.slice(1);
+        const b = document.getElementById(`festWorkDoneBadge${cap}`);
+        if (b) b.style.display = doneYearMap[wk] ? "inline-flex" : "none";
+      });
+
+      const doneBtn = document.getElementById("festMarkWorkDoneBtn");
+      if (doneBtn) {
+        const isDone = Boolean(doneYearMap[activeFestWorkTab]);
+        doneBtn.textContent = isDone ? "✓ 已完成（點此取消）" : "✓ 標記此工作已完成";
+        doneBtn.classList.toggle("btn-success", !isDone);
+        doneBtn.classList.toggle("btn-soft", isDone);
+      }
+
+      const workMetaInfo = {
+        post: {
+          desc: "📱 社群 PO 文（LinkedIn／Facebook 等）— 可直接編輯、複製貼上發布",
+          specs: [
+            { k: "A", title: "版本 A：誠懇商務穩重版", sub: "正式得體，適合 B2B 品牌主帳發布" },
+            { k: "B", title: "版本 B：溫暖親切關懷版", sub: "強調感謝與人情溫度，提升好感度" },
+            { k: "C", title: "版本 C：精簡互動吸睛版", sub: "重點俐落＋互動問句，提高留言觸及" }
+          ]
+        },
+        email: {
+          desc: "✉️ 寫信給客戶（1 對 1 問候 / EDM）— 含主旨與內文，可一鍵帶入 Gmail 寫信視窗",
+          specs: [
+            { k: "A", title: "版本 A：正式商務／交期對齊版", sub: "附休假公告與交期確認提醒" },
+            { k: "B", title: "版本 B：溫暖感謝／純維繫版", sub: "純粹致謝關懷，不推銷無壓力" },
+            { k: "C", title: "版本 C：精簡 1 對 1 跟進版", sub: "簡短祝福並順勢約定年後交流" }
+          ]
+        },
+        visual: {
+          desc: "🎨 視覺圖卡／素材建議 — 含配色、構圖標語與可直接複製給 Gemini 的生圖指令",
+          specs: [
+            { k: "A", title: "版本 A：極簡商務質感風", sub: "留白大器，適合正式賀卡與 EDM" },
+            { k: "B", title: "版本 B：溫暖在地氛圍風", sub: "融入在地節慶元素，親切有感" },
+            { k: "C", title: "版本 C：活潑吸睛社群風", sub: "高對比資訊圖卡，適合社群滑動" }
+          ]
+        }
+      };
+
+      const curInfo = workMetaInfo[activeFestWorkTab] || workMetaInfo.post;
+      const metaDescEl = document.getElementById("festWorkMetaDesc");
+      if (metaDescEl) metaDescEl.textContent = curInfo.desc;
+
+      container.innerHTML = curInfo.specs.map((sp) => {
+        const isChosen = sp.k === chosenVer;
+        const { val, isCustom } = getVersionContentForWork(item, yr, yearDateText, activeFestWorkTab, sp.k);
+
+        let editorHtml = "";
+        if (activeFestWorkTab === "email") {
+          const subj = (val && typeof val === "object") ? (val.subject || "") : "";
+          const body = (val && typeof val === "object") ? (val.body || "") : String(val || "");
+          editorHtml = `
+            <div style="display:flex; flex-direction:column; gap:3px;">
+              <label style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">主旨</label>
+              <input type="text" class="text-input" style="font-size:12px; padding:6px 8px;" value="${escapeHtml(subj)}" oninput="updateFestCustomEmailField('${sp.k}', 'subject', this.value)" />
+            </div>
+            <div style="display:flex; flex-direction:column; gap:3px; flex:1;">
+              <label style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">內文</label>
+              <textarea rows="10" class="fest-version-textarea" oninput="updateFestCustomEmailField('${sp.k}', 'body', this.value)">${escapeHtml(body)}</textarea>
+            </div>
+          `;
+        } else {
+          editorHtml = `
+            <textarea rows="11" class="fest-version-textarea" style="flex:1;" oninput="updateFestCustomTextField('${activeFestWorkTab}', '${sp.k}', this.value)">${escapeHtml(String(val || ""))}</textarea>
+          `;
+        }
+
+        const gmailBtn = activeFestWorkTab === "email"
+          ? `<button type="button" class="btn btn-sm btn-primary" onclick="openFestivalEmailInGmail('${sp.k}')">✉ 開啟 Gmail</button>`
+          : "";
+
+        return `
+          <div class="fest-version-card ${isChosen ? "chosen" : ""}">
+            <div class="fest-version-card-head">
+              <div>
+                <div class="fest-version-title">${escapeHtml(sp.title)} ${isCustom ? '<span style="font-size:10.5px; color:var(--accent-primary);">（已微調）</span>' : ""}</div>
+                <div class="fest-version-desc">${escapeHtml(sp.sub)}</div>
+              </div>
+              <button type="button" class="btn btn-sm ${isChosen ? "btn-primary" : ""}" style="padding:4px 9px; font-size:11.5px;" onclick="chooseFestivalWorkVersion('${activeFestWorkTab}', '${sp.k}')">
+                ${isChosen ? "✓ 已選用" : "選用此版"}
+              </button>
+            </div>
+            ${editorHtml}
+            <div class="action-group" style="justify-content:space-between;">
+              <button type="button" class="btn btn-sm btn-soft" onclick="copyFestivalWorkVersion('${activeFestWorkTab}', '${sp.k}')">📋 複製</button>
+              ${gmailBtn}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function chooseFestivalWorkVersion(workKey, verKey) {
+      if (!activeFestPromptId) return;
+      const draft = getFestivalDraftObj(activeFestPromptId);
+      draft.selectedVersions[workKey] = verKey;
+      saveState();
+      renderFestivalWorkVersions();
+      showToast(`已選用「版本 ${verKey}」`);
+    }
+
+    function updateFestCustomTextField(workKey, verKey, newText) {
+      if (!activeFestPromptId) return;
+      const draft = getFestivalDraftObj(activeFestPromptId);
+      if (!draft.customContent[workKey]) draft.customContent[workKey] = {};
+      draft.customContent[workKey][verKey] = newText;
+      saveState();
+    }
+
+    function updateFestCustomEmailField(verKey, field, newVal) {
+      if (!activeFestPromptId) return;
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const item = items.find((x) => x.id === activeFestPromptId);
+      if (!item) return;
+      const yr = String(activeFestPromptYear || state.festivalScheduleYear || new Date().getFullYear());
+      const yearDateText = getDateForSelectedYear(item, yr);
+      const draft = getFestivalDraftObj(activeFestPromptId);
+      if (!draft.customContent.email) draft.customContent.email = {};
+      if (!draft.customContent.email[verKey] || typeof draft.customContent.email[verKey] !== "object") {
+        const def = buildDefaultFestivalWorkContents(item, yr, yearDateText).email[verKey];
+        draft.customContent.email[verKey] = { subject: def.subject, body: def.body };
+      }
+      draft.customContent.email[verKey][field] = newVal;
+      saveState();
+    }
+
+    function resetCurrentWorkTemplates() {
+      if (!activeFestPromptId) return;
+      const draft = getFestivalDraftObj(activeFestPromptId);
+      if (draft.customContent && draft.customContent[activeFestWorkTab]) {
+        delete draft.customContent[activeFestWorkTab];
+      }
+      saveState();
+      renderFestivalWorkVersions();
+      showToast("已恢復此工作的預設 3 版本範本");
+    }
+
+    function copyFestivalWorkVersion(workKey, verKey) {
+      if (!activeFestPromptId) return;
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const item = items.find((x) => x.id === activeFestPromptId);
+      if (!item) return;
+      const yr = String(activeFestPromptYear || state.festivalScheduleYear || new Date().getFullYear());
+      const yearDateText = getDateForSelectedYear(item, yr);
+      const { val } = getVersionContentForWork(item, yr, yearDateText, workKey, verKey);
+      const textToCopy = workKey === "email"
+        ? `Subject: ${val.subject || ""}\n\n${val.body || ""}`
+        : String(val || "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).catch(() => {});
+      }
+      showToast(`已複製「版本 ${verKey}」內容至剪貼簿`);
+    }
+
+    function openFestivalEmailInGmail(verKey) {
+      if (!activeFestPromptId) return;
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const item = items.find((x) => x.id === activeFestPromptId);
+      if (!item) return;
+      const yr = String(activeFestPromptYear || state.festivalScheduleYear || new Date().getFullYear());
+      const yearDateText = getDateForSelectedYear(item, yr);
+      const { val } = getVersionContentForWork(item, yr, yearDateText, "email", verKey);
+      const subj = (val && val.subject) || "";
+      const body = (val && val.body) || "";
+      const url = `https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+      showToast("已開啟 Gmail 寫信視窗並預填主旨與內文（請確認收件人後送出）");
+    }
+
+    function toggleCurrentFestWorkCompleted() {
+      if (!activeFestPromptId) return;
+      const yr = String(activeFestPromptYear || state.festivalScheduleYear || new Date().getFullYear());
+      const draft = getFestivalDraftObj(activeFestPromptId);
+      if (!draft.completedWork[yr]) draft.completedWork[yr] = {};
+      const nextState = !Boolean(draft.completedWork[yr][activeFestWorkTab]);
+      draft.completedWork[yr][activeFestWorkTab] = nextState;
+      saveState();
+      renderFestivalWorkVersions();
+      renderActiveFestivalRemindersBanner();
+      const labelMap = { post: "社群 PO 文", email: "寫信給客戶", visual: "視覺圖卡建議" };
+      showToast(nextState ? `✓ 已標記「${labelMap[activeFestWorkTab]}」完成` : `已取消「${labelMap[activeFestWorkTab]}」完成狀態`);
+    }
+
+    function addCurrentFestWorkToTodo() {
+      if (!activeFestPromptId) return;
+      const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
+      const item = items.find((x) => x.id === activeFestPromptId);
+      if (!item) return;
+      const yr = String(activeFestPromptYear || state.festivalScheduleYear || new Date().getFullYear());
+      const yearDateText = getDateForSelectedYear(item, yr);
+      const draft = getFestivalDraftObj(activeFestPromptId);
+      const ver = (draft.selectedVersions && draft.selectedVersions[activeFestWorkTab]) || "A";
+      const labelMap = { post: "發布社群 PO 文", email: "寄出客戶節慶問候信", visual: "製作節慶視覺圖卡" };
+      const title = `[${item.name} ${yearDateText}] ${labelMap[activeFestWorkTab] || "節慶工作"}（版本 ${ver}）`;
+      if (!Array.isArray(state.todos)) state.todos = [];
+      state.todos.unshift({
+        id: "td-" + Date.now(),
+        title,
+        priority: item.priority === "高" ? "urgent" : "normal",
+        done: false,
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      renderTodos();
+      showToast(`已加入 To-do List：${title}`);
     }
 
     function rebuildFestivalGeminiPrompt() {
@@ -8508,7 +9788,7 @@ Best regards,`;
       const item = items.find((x) => x.id === idVal) || items[0];
       if (!item) return;
 
-      const yr = String(state.festivalScheduleYear || "2027");
+      const yr = String(activeFestPromptYear || state.festivalScheduleYear || new Date().getFullYear());
       const festDate = getDateForSelectedYear(item, yr);
       const audience = (document.getElementById("festPromptTargetAudienceInput")?.value || "").trim() || "現有客戶與潛在客戶";
       const region = (document.getElementById("festPromptRegionInput")?.value || "").trim() || (item.region || "全球");
@@ -8556,23 +9836,16 @@ Best regards,`;
     function saveFestPromptDraftOnly() {
       const idVal = document.getElementById("festPromptItemIdHidden")?.value;
       if (!idVal) return;
-      if (!state.festivalPromptConfig) {
-        state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
-      }
-      if (!state.festivalPromptConfig.draftsByFestId) {
-        state.festivalPromptConfig.draftsByFestId = {};
-      }
-      state.festivalPromptConfig.draftsByFestId[idVal] = {
-        audience: (document.getElementById("festPromptTargetAudienceInput")?.value || "").trim(),
-        region: (document.getElementById("festPromptRegionInput")?.value || "").trim(),
-        purpose: (document.getElementById("festPromptPurposeInput")?.value || "").trim(),
-        needCard: (document.getElementById("festPromptNeedCardInput")?.value || "").trim(),
-        style: (document.getElementById("festPromptStyleInput")?.value || "").trim(),
-        tone: (document.getElementById("festPromptToneInput")?.value || "").trim(),
-        idea: (document.getElementById("festPromptIdeaInput")?.value || "").trim()
-      };
+      const d = getFestivalDraftObj(idVal);
+      d.audience = (document.getElementById("festPromptTargetAudienceInput")?.value || "").trim();
+      d.region = (document.getElementById("festPromptRegionInput")?.value || "").trim();
+      d.purpose = (document.getElementById("festPromptPurposeInput")?.value || "").trim();
+      d.needCard = (document.getElementById("festPromptNeedCardInput")?.value || "").trim();
+      d.style = (document.getElementById("festPromptStyleInput")?.value || "").trim();
+      d.tone = (document.getElementById("festPromptToneInput")?.value || "").trim();
+      d.idea = (document.getElementById("festPromptIdeaInput")?.value || "").trim();
       saveState();
-      showToast("已儲存今年節慶的條件與想法");
+      showToast("已儲存今年節慶的客製條件與想法");
     }
 
     function copyFestivalPromptText() {
@@ -8582,7 +9855,7 @@ Best regards,`;
       if (txt && navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).catch(() => {});
       }
-      showToast("已複製目前版本的 Prompt，送出即可由 AI 生成");
+      showToast("已複製進階 Gemini Prompt");
     }
 
     function sendFestivalPromptToChatAndGenerate() {
@@ -8598,44 +9871,53 @@ Best regards,`;
       const audience = (document.getElementById("festPromptTargetAudienceInput")?.value || "").trim();
       const style = (document.getElementById("festPromptStyleInput")?.value || "").trim();
 
-      closeModal("festivalPromptModal");
-      if (typeof addStickyNote === "function") {
+      if (typeof addStickyNote === "function" && item) {
         const sInp = document.getElementById("stickyInput");
-        if (sInp && item) {
-          sInp.value = `[${item.name} 多版本 Prompt] 對象：${audience}｜風格：${style}`;
+        if (sInp) {
+          sInp.value = `[${item.name} Prompt] 對象：${audience}｜風格：${style}`;
           addStickyNote();
         }
       }
-      showToast("已複製多版本 Prompt 至剪貼簿並貼上記錄便條，送出即可執行");
+      showToast("已複製進階 Prompt 至剪貼簿並貼上便利貼");
     }
 
     function checkDailyFestivalWakeUp() {
-      if (!state.festivalPromptConfig) {
-        state.festivalPromptConfig = { wakeTime: "10:00", lastAutoWakeDate: "", draftsByFestId: {} };
-      }
-      const wakeTime = state.festivalPromptConfig.wakeTime || "10:00";
+      const cfg = ensureFestivalPromptConfig();
+      if (!cfg.autoWakeEnabled) return;
+      const wakeTime = cfg.wakeTime || "10:00";
       const [wHour, wMin] = wakeTime.split(":").map((n) => parseInt(n, 10));
       if (isNaN(wHour) || isNaN(wMin)) return;
 
       const now = new Date();
-      const pad = (n) => String(n).padStart(2, "0");
-      const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-      if (state.festivalPromptConfig.lastAutoWakeDate === todayStr) return;
+      const todayKey = getLocalTodayKey(now);
+      if (cfg.lastAutoWakeDate === todayKey) return;
 
       if (now.getHours() > wHour || (now.getHours() === wHour && now.getMinutes() >= wMin)) {
-        const yrStr = String(now.getFullYear());
-        const mStr = pad(now.getMonth() + 1);
-        const dStr = pad(now.getDate());
-        const targetSlash = `${yrStr}/${mStr}/${dStr}`;
-        const items = Array.isArray(state.festivalScheduleItems) ? state.festivalScheduleItems : [];
-        const matched = items.find((it) => {
-          const dVal = getDateForSelectedYear(it, yrStr);
-          return String(dVal || "").includes(targetSlash);
-        });
-        if (matched) {
-          state.festivalPromptConfig.lastAutoWakeDate = todayStr;
-          saveState();
-          openFestivalPromptModal(matched.id, yrStr);
+        const activeList = getActiveOrPrepFestivals(now);
+        const dismissedArr = Array.isArray(cfg.dismissedByDate[todayKey]) ? cfg.dismissedByDate[todayKey] : [];
+        const pendingAlertList = activeList.filter((e) => !dismissedArr.includes(e.item.id));
+        if (pendingAlertList.length > 0) {
+          cfg.lastAutoWakeDate = todayKey;
+          saveState({ skipTimestamp: true });
+
+          const first = pendingAlertList[0];
+          openFestivalPromptModal(first.item.id, first.yearStr);
+
+          if (state.settings && state.settings.browserNotify !== false && "Notification" in window && Notification.permission === "granted") {
+            try {
+              const title = pendingAlertList.length > 1
+                ? `🎊 今日有 ${pendingAlertList.length} 個節慶進入提醒期`
+                : `🎊 節慶提醒：${first.item.name}（${first.statusBadge}）`;
+              const body = `已備妥 PO 文、寫信給客戶、視覺圖卡建議各 3 種版本，點擊即可挑選使用。`;
+              const n = new Notification(title, { body });
+              n.onclick = function(ev) {
+                ev.preventDefault();
+                window.focus();
+                openFestivalPromptModal(first.item.id, first.yearStr);
+                n.close();
+              };
+            } catch (e) {}
+          }
         }
       }
     }
@@ -9304,7 +10586,8 @@ Best regards,`;
         <div class="timeline-item"><strong>主要聯繫／曝光方式：</strong>${escapeHtml(item.channel || "--")}</div>
         <div class="timeline-item"><strong>核心執行重點：</strong>${escapeHtml(item.focus || "--")}</div>
         <div class="action-group" style="justify-content:flex-end; margin-top:6px;">
-          <button type="button" class="btn btn-sm btn-primary" onclick="closeModal('festivalDetailModal'); openEditFestivalModal('${escapeJs(item.id)}', '${escapeJs(yearDateText)}');">✎ 修改</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="closeModal('festivalDetailModal'); openFestivalPromptModal('${escapeJs(item.id)}', String(parseStartDateObjFromText('${escapeJs(yearDateText)}', state.festivalScheduleYear || new Date().getFullYear()).getFullYear()));">✨ 3版本內容</button>
+          <button type="button" class="btn btn-sm" onclick="closeModal('festivalDetailModal'); openEditFestivalModal('${escapeJs(item.id)}', '${escapeJs(yearDateText)}');">✎ 修改</button>
           <button type="button" class="btn btn-sm btn-soft" onclick="pushFestivalReminderToBoard('${escapeJs(item.id)}'); closeModal('festivalDetailModal');">+ 提早 1 週放到追蹤看板</button>
           <button type="button" class="btn btn-sm" onclick="deleteFestivalFromScheduleTab('${escapeJs(item.id)}'); closeModal('festivalDetailModal');">刪除</button>
         </div>
@@ -9838,6 +11121,9 @@ Best regards,`;
       const headingEl = document.getElementById("festivalsViewHeading");
       const searchEl = document.getElementById("festivalScheduleSearchInput");
       if (!listEl) return;
+      if (typeof renderActiveFestivalRemindersBanner === "function") {
+        renderActiveFestivalRemindersBanner();
+      }
 
       const selectedYr = String(state.festivalScheduleYear || "2027");
       if (yearSel && yearSel.value !== selectedYr) {
@@ -9942,6 +11228,7 @@ Best regards,`;
               </div>
               <div class="action-group">
                 <span class="days-badge week">${escapeHtml(yearDateText)}</span>
+                <button type="button" class="btn btn-sm btn-primary" onclick="openFestivalPromptModal('${escapeJs(item.id)}', '${escapeJs(selectedYr)}')">✨ 3版本內容</button>
                 <button type="button" class="btn btn-sm" onclick="openEditFestivalModal('${escapeJs(item.id)}', '${escapeJs(yearDateText)}')">修改</button>
                 <button type="button" class="btn btn-sm btn-soft" onclick="pushFestivalReminderToBoard('${escapeJs(item.id)}')">+ 提早1週放看板</button>
                 <button type="button" class="btn btn-sm" onclick="deleteFestivalFromScheduleTab('${escapeJs(item.id)}')">刪除</button>
@@ -15557,12 +16844,22 @@ Best regards,`;
 
 
     const APP_VERSION_INFO = {
-      version: "v1.4.0",
-      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.3.9)",
-      releaseDate: "2026-12-16",
+      version: "v1.4.1",
+      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.4.0)",
+      releaseDate: "2026-12-17",
       canonicalFile: "index.html",
-      exportFileName: "gmail-followup-tracker-v1.4.0-20261216.html",
+      exportFileName: "gmail-followup-tracker-v1.4.1-20261217.html",
       changelog: [
+        {
+          version: "v1.4.1",
+          date: "2026-12-17",
+          title: "升級節慶籌備期自動提醒與 3 工作 × 3 版本內容，並修復 Gmail 同步漏抓回信問題",
+          items: [
+            "節慶提醒改為涵蓋「籌備期至節日當天」，鎖定系統當下實際年份並支援跨年預先籌備檢查，頂部新增「目前進行中／籌備中節慶提醒」橫幅，每張卡片與月曆詳情皆補上「✨ 3版本內容」按鈕。",
+            "升級節慶彈窗：並排提供「社群 PO 文」、「寫信給客戶（含主旨＋一鍵開啟 Gmail 寫信）」、「視覺圖卡／素材建議」各 3 種版本（A 商務穩重／B 溫暖關懷／C 精簡互動），支援各國在地賀詞、莊重紀念日防呆、直接編輯微調、一鍵複製、選用標記、加入 To-do、完成打勾與雲端同步；保留進階 Gemini Prompt 折疊區。",
+            "修復 Gmail 同步漏抓無 FollowUp 標籤新回信的問題：改用 threads?maxResults=100 分頁查詢（突破 100 封截斷）、批次並發＋429/5xx 自動重試＋no-store、過濾草稿／垃圾桶與 Mailsuite 提醒並依時間排序取真正最新信件、停止靜默吞錯，以及編輯排程不再覆寫 lastActionAt。"
+          ]
+        },
         {
           version: "v1.4.0",
           date: "2026-12-16",
@@ -15702,10 +16999,10 @@ Best regards,`;
 
     function verifyFeatureIntegrity() {
       const checks = [
-        { key: "board", name: "1. 追蹤看板與 Gmail 同步", ok: typeof syncFollowUpLabel === "function" && typeof renderCards === "function" },
+        { key: "board", name: "1. 追蹤看板與 Gmail threads 分頁同步", ok: typeof syncFollowUpLabel === "function" && typeof getLatestValidThreadMessage === "function" && typeof renderCards === "function" },
         { key: "backup", name: "2. JSON 備份匯出／匯入", ok: typeof exportBackupJson === "function" && typeof handleImportBackupJson === "function" },
         { key: "analytics", name: "3. CRM 漏斗與工作量分析", ok: typeof renderAnalyticsTab === "function" },
-        { key: "festivals", name: "4. 節慶排程與多版本 Prompt", ok: typeof renderFestivalsScheduleTab === "function" && typeof openFestivalPromptModal === "function" },
+        { key: "festivals", name: "4. 節慶籌備提醒與 3 工作 × 3 版本內容", ok: typeof renderFestivalsScheduleTab === "function" && typeof openFestivalPromptModal === "function" && typeof getActiveOrPrepFestivals === "function" && typeof buildDefaultFestivalWorkContents === "function" },
         { key: "combinedCal", name: "5. 綜合月曆看板", ok: typeof renderCombinedCalendarTab === "function" },
         { key: "crmMain", name: "6. 客戶資料庫與 Ragic 匯入", ok: typeof renderCrmRagicTab === "function" && typeof handleCrmFileImport === "function" },
         { key: "tab4Panel", name: "7. 各產品獨立購買週期與可改設定", ok: typeof buildOrdersQuoteCyclePanelHtml === "function" && typeof computePerProductCycleList === "function" && typeof updateProductCycleOverride === "function" },
@@ -15792,6 +17089,7 @@ Best regards,`;
     setMainTab(state.mainTab || "board");
     updateConnectionBadge();
     updateCloudSyncUiBadge();
+    if (typeof renderActiveFestivalRemindersBanner === "function") renderActiveFestivalRemindersBanner();
     updateClockAndScheduler();
     renderAll();
     verifyFeatureIntegrity();
