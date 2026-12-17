@@ -2,10 +2,10 @@
 <!--
 ================================================================================
 GMAIL FOLLOWUP & CRM TRACKER — VERSION CONTROL & FEATURE MANIFEST
-Current Version : v1.4.1 (Built strictly upon v1.4.0 / v1.3.9 / v1.3.8 / v1.3.7 / v1.3.6 / v1.3.5 / v1.3.4 / v1.3.3 / v1.3.2 / v1.3.1 / v1.3.0 / v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
+Current Version : v1.4.2 (Built strictly upon v1.4.1 / v1.4.0 / v1.3.9 / v1.3.8 / v1.3.7 / v1.3.6 / v1.3.5 / v1.3.4 / v1.3.3 / v1.3.2 / v1.3.1 / v1.3.0 / v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
 Release Date    : 2026-12-17
 Canonical File  : index.html (for GitHub Pages: blairli-sane.github.io)
-Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
+Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
 
 [MANDATORY FEATURE MANIFEST - DO NOT REMOVE OR REGRESS]
 1. MainTab_Board        : 追蹤看板 (Gmail OAuth 同步、Google Drive 跨裝置自動雲端同步 appDataFolder、卡片/條列/依客戶彙總、便利貼、To-do、JSON備份匯出入) [syncFollowUpLabel, connectAndSmartSyncDrive, pushStateToGoogleDrive, pullStateFromGoogleDrive, renderCards, exportBackupJson]
@@ -22,7 +22,7 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gmail 工作追蹤與定時提醒工具 v1.4.1（節慶提醒 3 版本內容＋Gmail 同步修復版）</title>
+  <title>Gmail 工作追蹤與定時提醒工具 v1.4.2（清除篩選＋全站貼圖拖拉上傳版）</title>
   <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
   <link rel="apple-touch-icon" href="data:image/png;base64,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" />
   <style>
@@ -2699,6 +2699,151 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
       margin-bottom: 8px;
       align-items: end;
     }
+
+    /* v1.4.2 一鍵清除篩選按鍵 & 篩選提示列 */
+    .clear-filters-btn {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .clear-filters-btn.has-active {
+      border-color: var(--accent-danger);
+      background: var(--accent-danger-soft);
+      color: var(--accent-danger);
+      box-shadow: 0 2px 8px rgba(201, 59, 91, 0.16);
+    }
+    .clear-filters-btn.has-active:hover {
+      background: var(--accent-danger);
+      color: #ffffff;
+    }
+    .active-filter-banner {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent-warn-soft);
+      border: 1px solid var(--accent-warn);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .active-filter-banner.visible {
+      display: flex;
+    }
+
+    /* v1.4.2 全站圖片貼上 (Ctrl+V) 與檔案／圖片拖拉上傳樣式 */
+    .paste-drop-zone {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 10px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+    }
+    .paste-drop-zone:hover {
+      border-color: var(--accent-primary);
+      background: var(--bg-highlight);
+    }
+    .paste-drop-zone.armed {
+      border-style: solid;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-primary-soft);
+      background: var(--bg-surface);
+    }
+    .drop-zone-active {
+      border-style: solid !important;
+      border-color: var(--accent-primary) !important;
+      background: var(--accent-primary-soft) !important;
+      box-shadow: 0 0 0 3px var(--accent-primary-soft) !important;
+    }
+    .crm-ragic-dropzone {
+      border: 1.5px dashed var(--accent-primary);
+      background: var(--bg-surface);
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .crm-ragic-dropzone:hover {
+      background: var(--bg-highlight);
+    }
+    .crm-company-photo-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .crm-company-photo-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .crm-contact-mini-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .crm-contact-photo-drop {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+      background: var(--bg-surface);
+    }
+    .crm-ex-photo-drop {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 5px;
+      background: var(--bg-subtle);
+    }
+    .global-file-drop-hint {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2000;
+      background: var(--accent-primary);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-float);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .global-file-drop-hint.show {
+      opacity: 1;
+    }
     @media (max-width: 780px) {
       .fest-controls-bar {
         grid-template-columns: 1fr;
@@ -3272,7 +3417,7 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
             title="點擊查看版本更新日誌與核心功能完整性檢核"
             style="border-radius:999px; font-weight:800; padding:6px 13px;"
           >
-            🏷 v1.4.1
+            🏷 v1.4.2
           </button>
           <div class="theme-switcher" role="group" aria-label="配色風格切換">
             <span class="theme-label">配色：</span>
@@ -3350,7 +3495,13 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
       </div>
     </section>
 
-    <section class="filter-panel">
+    <section
+      id="boardFilterPanel"
+      class="filter-panel"
+      ondragover="handleBoardBackupDragOver(event, this)"
+      ondragleave="handleZoneDragLeave(event, this)"
+      ondrop="handleBoardBackupDrop(event, this)"
+    >
       <div class="filter-row">
         <div class="filter-left" id="statusTabsContainer">
           <span class="filter-caption">狀態分頁：</span>
@@ -3364,8 +3515,22 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
             placeholder="搜尋主旨、客戶、對象、下一步或分類..."
             oninput="renderAll()"
           />
+          <button
+            type="button"
+            id="clearBoardFiltersBtn"
+            class="btn btn-sm clear-filters-btn"
+            onclick="clearAllBoardFilters()"
+            title="一鍵清除搜尋文字、客戶下拉、狀態、時間與分類篩選，顯示全部進行中追蹤事項"
+          >
+            ✕ 清除篩選
+          </button>
           <button type="button" class="btn btn-sm btn-soft" onclick="exportBackupJson()">⬇ 匯出備份</button>
-          <button type="button" class="btn btn-sm" onclick="triggerImportBackupJson()">⬆ 匯入備份</button>
+          <button
+            type="button"
+            class="btn btn-sm"
+            onclick="triggerImportBackupJson()"
+            title="點擊選擇 .json 備份檔，或直接將 .json 檔案拖曳到篩選區塊放開匯入"
+          >⬆ 匯入備份</button>
           <input type="file" id="importBackupFileInput" accept=".json,application/json" style="display:none;" onchange="handleImportBackupJson(event)" />
           <button type="button" class="btn btn-sm" onclick="resetDemoData()">重設示範</button>
         </div>
@@ -3399,6 +3564,11 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
           <button type="button" class="btn btn-sm" onclick="openAddSubLabelModal()">+ 新增工作分類</button>
           <button type="button" class="btn btn-sm" onclick="openRenameCategoryModal()">✎ 重新命名分類</button>
         </div>
+      </div>
+
+      <div id="activeFilterBanner" class="active-filter-banner" role="status" aria-live="polite">
+        <span id="activeFilterBannerText">目前篩選中</span>
+        <button type="button" class="btn btn-sm" style="border-color:var(--accent-danger); color:var(--accent-danger); background:var(--bg-surface);" onclick="clearAllBoardFilters()">✕ 清除篩選，顯示全部</button>
       </div>
     </section>
 
@@ -3672,7 +3842,13 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
 
     <!-- 客戶資料庫分頁（Ragic 風格：公司主檔＋窗口職稱小分頁＋模糊搜尋＋照片） -->
     <section id="crmRagicWorkspaceContainer" class="crm-ragic-layout" style="display:none;" aria-label="客戶資料庫">
-      <div class="crm-search-toolbar">
+      <div
+        id="crmRagicDropZone"
+        class="crm-search-toolbar"
+        ondragover="handleZoneDragOver(event, this)"
+        ondragleave="handleZoneDragLeave(event, this)"
+        ondrop="handleCrmRagicDrop(event, this)"
+      >
         <div class="panel-title-group">
           <h2 style="margin:0; font-size:16px;">🏢 客戶資料庫</h2>
           <span id="crmCompanyCountBadge" class="total-badge">0 家公司</span>
@@ -3694,12 +3870,22 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
             oninput="renderCrmRagicTab()"
           />
 
-
-          <button type="button" class="btn btn-sm btn-soft" onclick="triggerCrmFileImport()">⬆ 匯入 Excel / Ragic 檔</button>
-          <input type="file" id="crmImportFileInput" accept=".csv,.tsv,.txt,.json,.xlsx,.xls" style="display:none;" onchange="handleCrmFileImport(event)" />
+          <button type="button" class="btn btn-sm btn-soft" onclick="triggerCrmFileImport()" title="支援直接拖曳 .xlsx / .xls / .csv / .json 進來，或點此選檔">⬆ 匯入 Excel / Ragic 檔</button>
+          <input type="file" id="crmImportFileInput" multiple accept=".csv,.tsv,.txt,.json,.xlsx,.xls" style="display:none;" onchange="handleCrmFileImport(event)" />
           <button type="button" class="btn btn-sm" onclick="importClientsFromBoardTasks()">↻ 帶入看板客戶</button>
           <button type="button" class="btn btn-sm btn-primary" onclick="openCrmCompanyModal(null)">+ 新增客戶公司</button>
         </div>
+      </div>
+
+      <div
+        class="crm-ragic-dropzone"
+        onclick="triggerCrmFileImport()"
+        ondragover="handleZoneDragOver(event, this)"
+        ondragleave="handleZoneDragLeave(event, this)"
+        ondrop="handleCrmRagicDrop(event, this)"
+      >
+        <span>📂 <strong>免開資料夾拖拉匯入：</strong>直接將 Ragic／Excel（<code>.xlsx</code> / <code>.xls</code> / <code>.csv</code> / <code>.tsv</code> / <code>.json</code>）檔案拖進來放開即可直接解析（支援多檔與多工作表）</span>
+        <span style="font-size:11.5px; color:var(--accent-primary); font-weight:700;">或點此選擇檔案</span>
       </div>
 
       <div id="crmCompaniesListContainer" class="festivals-cards-list"></div>
@@ -4015,15 +4201,26 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
       </div>
 
       <div class="form-field">
-        <label for="taskClientLogoFileInput">客戶 Logo 圖片（支援上傳圖片或貼上圖片網址，可套用至該客戶）</label>
+        <label for="taskClientLogoFileInput">客戶 Logo 圖片（免下載！支援 <strong>Ctrl+V</strong> 直接貼上截圖／網頁複製圖片、拖曳圖片或貼網址）</label>
         <div class="action-group">
           <input type="file" id="taskClientLogoFileInput" accept="image/*" class="text-input" style="flex:1;" onchange="handleClientLogoUpload(event)" />
           <input type="text" id="taskClientLogoUrlInput" class="text-input" style="flex:1;" placeholder="或貼上 Logo 圖片網址 (https://...)" oninput="updateLogoPreviewFromForm()" />
         </div>
-        <div id="modalClientLogoPreview" class="logo-preview-box">
+        <div
+          id="modalClientLogoPreview"
+          class="logo-preview-box paste-drop-zone"
+          tabindex="0"
+          data-paste-zone="task-logo"
+          onclick="armPasteTarget({ kind: 'task-logo' }, this)"
+          ondragover="handleZoneDragOver(event, this)"
+          ondragleave="handleZoneDragLeave(event, this)"
+          ondrop="handleImageZoneDrop(event, this, { kind: 'task-logo' })"
+          title="點此後按 Ctrl+V 可直接貼上複製的圖片／截圖；或直接把圖片拖曳進來"
+        >
           <span class="client-logo-mono" id="previewLogoMono">客</span>
-          <img id="previewLogoImg" class="client-logo-img" style="display:none;" alt="客戶 Logo 預覽" />
-          <span id="previewLogoText">未上傳 Logo，將自動以客戶名稱首字顯示徽章</span>
+          <img id="previewLogoImg" class="client-logo-img" style="display:none;" alt="客戶 Logo 預覽" onclick="event.stopPropagation(); if(this.src) openPhotoLightbox(this.src, (document.getElementById('taskClientInput').value || '客戶') + ' Logo', '客戶 Logo 預覽');" />
+          <span id="previewLogoText" style="flex:1;">點此按 Ctrl+V 貼上 Logo 圖片，或將圖片拖曳至此（自動壓縮）</span>
+          <button type="button" id="clearTaskLogoBtn" class="btn btn-sm" style="display:none; padding:3px 7px;" onclick="event.stopPropagation(); clearTaskClientLogo();">✕ 清除</button>
         </div>
       </div>
 
@@ -4389,10 +4586,26 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
       </div>
 
       <div class="form-field">
-        <label>公司照片／Logo（支援上傳圖片或輸入網址）</label>
+        <label>公司照片／Logo（免下載！支援 <strong>Ctrl+V</strong> 貼上截圖／網頁圖片、拖曳圖片或輸入網址）</label>
         <div class="action-group">
           <input type="file" id="crmCompanyPhotoFile" accept="image/*" class="text-input" style="flex:1;" onchange="handlePhotoFileChange(event, 'crmCompanyPhotoUrlHidden')" />
-          <input type="text" id="crmCompanyPhotoUrlHidden" class="text-input" style="flex:1;" placeholder="圖片網址或自動轉存 Data URI" />
+          <input type="text" id="crmCompanyPhotoUrlHidden" class="text-input" style="flex:1;" placeholder="圖片網址或自動轉存 Data URI" oninput="updateCrmCompanyPhotoPreview()" />
+        </div>
+        <div
+          id="crmCompanyPhotoDropZone"
+          class="crm-company-photo-preview-row paste-drop-zone"
+          tabindex="0"
+          data-paste-zone="company-photo"
+          onclick="armPasteTarget({ kind: 'company-photo' }, this)"
+          ondragover="handleZoneDragOver(event, this)"
+          ondragleave="handleZoneDragLeave(event, this)"
+          ondrop="handleImageZoneDrop(event, this, { kind: 'company-photo' })"
+          title="點此後按 Ctrl+V 可直接貼上複製的圖片／截圖；或直接拖曳圖片至此"
+        >
+          <span class="client-logo-mono" id="crmCompPhotoPreviewMono" style="width:40px; height:40px; border-radius:9px; font-size:15px;">公</span>
+          <img id="crmCompPhotoPreviewImg" class="crm-company-photo-thumb" style="display:none;" alt="公司照片預覽" onclick="event.stopPropagation(); if(this.src) openPhotoLightbox(this.src, (document.getElementById('crmCompanyNameInput').value || '公司') + ' 照片／Logo', '公司照片預覽');" />
+          <span id="crmCompPhotoPreviewText" style="flex:1;">點此按 Ctrl+V 貼上公司照片／Logo，或拖曳圖片至此（自動壓縮）</span>
+          <button type="button" id="clearCrmCompPhotoBtn" class="btn btn-sm" style="display:none; padding:3px 7px;" onclick="event.stopPropagation(); clearCrmCompanyPhoto();">✕ 清除</button>
         </div>
       </div>
 
@@ -4409,9 +4622,20 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
       <hr style="border:none; border-top:1px dashed var(--border-color); margin:14px 0;" />
       </div>
 
-      <div id="crmContactsSectionHeading" class="panel-head" style="margin-bottom:10px;">
+      <div
+        id="crmContactsSectionHeading"
+        class="panel-head paste-drop-zone"
+        style="margin-bottom:10px; padding:8px 10px;"
+        data-paste-zone="card-ocr-auto"
+        onclick="if(event.target.tagName !== 'BUTTON') armPasteTarget({ kind: 'card-ocr-auto' }, this)"
+        ondragover="handleZoneDragOver(event, this)"
+        ondragleave="handleZoneDragLeave(event, this)"
+        ondrop="handleImageZoneDrop(event, this, { kind: 'card-ocr-auto' })"
+        title="可將名片圖片直接拖曳至此列，或點此後按 Ctrl+V 貼上名片截圖，自動 OCR 辨識填入欄位"
+      >
         <div class="panel-title-group">
           <h3 style="font-size:15px;">👤 窗口人員</h3>
+          <span class="brand-meta">（名片與照片皆支援拖入或點框 Ctrl+V 貼上）</span>
         </div>
         <div class="action-group">
           <button type="button" class="btn btn-sm btn-soft" onclick="triggerBusinessCardUpload()">🪪 上傳名片自動填入</button>
@@ -4604,7 +4828,7 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
     <div class="modal-card" style="max-width:780px;">
       <div class="modal-header">
         <div>
-          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.4.1）</h3>
+          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.4.2）</h3>
           <div class="brand-meta">以 <code>gmail-followup-tracker-latest-export_7.html</code> 為乾淨起點｜GitHub 部署主檔：<code>index.html</code></div>
         </div>
         <button type="button" class="btn btn-sm" onclick="closeModal('versionChangelogModal')">✕ 關閉</button>
@@ -4636,6 +4860,7 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
     </div>
   </div>
 
+  <div id="globalFileDropHint" class="global-file-drop-hint">📎 拖曳檔案中：放開到對應虛線框即可直接匯入／貼圖（已開啟防誤跳頁保護）</div>
   <div id="toastBanner" class="toast-banner"></div>
 
   <script>
@@ -6312,6 +6537,95 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
       const uniqueClients = [...new Set(activeTasks.map((t) => t.clientName).filter(Boolean))];
       clientSelect.innerHTML = `<option value="ALL">全部客戶／對象</option>` +
         uniqueClients.map((c) => `<option value="${escapeHtml(c)}" ${prevClient === c ? "selected" : ""}>${escapeHtml(c)}</option>`).join("");
+
+      updateClearBoardFiltersUi();
+    }
+
+    function getActiveBoardFilterSummary() {
+      const labels = [];
+      const statusLabelMap = {
+        PENDING: "狀態：待追蹤",
+        SNOOZED: "狀態：已延後",
+        NEW_REPLY: "狀態：已有新動態",
+        DONE: "狀態：已完成封存"
+      };
+      const bucketLabelMap = {
+        "3D": "時間：3天內",
+        "1W": "時間：1星期內",
+        "1M": "時間：1個月內",
+        OVER_1M: "時間：超過1個月"
+      };
+      if (state.activeStatusTab && state.activeStatusTab !== "ALL") {
+        labels.push(statusLabelMap[state.activeStatusTab] || `狀態：${state.activeStatusTab}`);
+      }
+      if (state.activeTimeBucket && state.activeTimeBucket !== "ALL") {
+        labels.push(bucketLabelMap[state.activeTimeBucket] || `時間：${state.activeTimeBucket}`);
+      }
+      if (state.activeCategory && state.activeCategory !== "ALL") {
+        labels.push(`分類：${stripFollowUpPrefix(state.activeCategory)}`);
+      }
+      const clientVal = document.getElementById("clientFilterSelect")?.value || "ALL";
+      if (clientVal !== "ALL") {
+        labels.push(`客戶：${clientVal}`);
+      }
+      const searchVal = (document.getElementById("searchInput")?.value || "").trim();
+      if (searchVal) {
+        labels.push(`搜尋：「${searchVal}」`);
+      }
+      return { count: labels.length, labels };
+    }
+
+    function updateClearBoardFiltersUi() {
+      const summary = getActiveBoardFilterSummary();
+      const btn = document.getElementById("clearBoardFiltersBtn");
+      const banner = document.getElementById("activeFilterBanner");
+      const bannerText = document.getElementById("activeFilterBannerText");
+      if (btn) {
+        btn.classList.toggle("has-active", summary.count > 0);
+        btn.textContent = summary.count > 0 ? `✕ 清除篩選 (${summary.count})` : "✕ 清除篩選";
+        btn.title = summary.count > 0
+          ? `目前篩選：${summary.labels.join("、")}（點擊一鍵清除並顯示全部）`
+          : "目前未套用任何篩選，已顯示全部進行中追蹤事項";
+      }
+      if (banner && bannerText) {
+        banner.classList.toggle("visible", summary.count > 0);
+        if (summary.count > 0) {
+          bannerText.textContent = `⚠ 目前套用 ${summary.count} 項篩選：${summary.labels.join("　｜　")}`;
+        }
+      }
+    }
+
+    function clearAllBoardFilters() {
+      const before = getActiveBoardFilterSummary();
+      state.activeStatusTab = "ALL";
+      state.activeTimeBucket = "ALL";
+      state.activeCategory = "ALL";
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.value = "";
+      const clientEl = document.getElementById("clientFilterSelect");
+      if (clientEl) clientEl.value = "ALL";
+      saveState();
+      renderAll();
+      const totalActive = state.tasks.filter((t) => t.status !== "DONE").length;
+      if (before.count > 0) {
+        showToast(`已清除 ${before.count} 項篩選，顯示全部 ${totalActive} 筆進行中追蹤事項`);
+      } else {
+        showToast(`目前未套用篩選，已顯示全部 ${totalActive} 筆進行中追蹤事項`);
+      }
+    }
+
+    function buildBoardEmptyStateHtml(baseMsg) {
+      const summary = getActiveBoardFilterSummary();
+      const clearBtn = summary.count > 0
+        ? `<div style="margin-top:12px;"><button type="button" class="btn btn-sm btn-primary" onclick="clearAllBoardFilters()">✕ 清除篩選（${summary.count} 項），顯示全部</button></div>`
+        : "";
+      return `
+        <div class="empty-state">
+          <p style="font-size:15px; font-weight:700; margin:0 0 6px;">${escapeHtml(baseMsg || "目前沒有符合條件的追蹤事項")}</p>
+          <p style="margin:0; font-size:13px;">${summary.count > 0 ? `目前篩選條件：${escapeHtml(summary.labels.join("、"))}` : "你可以切換上方時間區間、工作分類子標籤，或點擊「重設示範」還原測試資料。"}</p>
+          ${clearBtn}
+        </div>
+      `;
     }
 
     function selectStatusTab(key) { state.activeStatusTab = key; saveState(); renderAll(); }
@@ -6420,12 +6734,7 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
 
       container.className = "cards-grid";
       if (!filtered.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <p style="font-size:15px; font-weight:700; margin:0 0 6px;">目前沒有符合條件的追蹤事項</p>
-            <p style="margin:0; font-size:13px;">你可以切換上方時間區間、工作分類子標籤，或點擊「重設示範」還原測試資料。</p>
-          </div>
-        `;
+        container.innerHTML = buildBoardEmptyStateHtml("目前沒有符合條件的追蹤事項");
         return;
       }
 
@@ -6537,12 +6846,7 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
 
     function renderTaskRows(container, tasks) {
       if (!tasks.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <p style="font-size:15px; font-weight:700; margin:0 0 6px;">目前沒有符合條件的追蹤事項</p>
-            <p style="margin:0; font-size:13px;">你可以切換上方時間區間、工作分類子標籤，或點擊「重設示範」還原測試資料。</p>
-          </div>
-        `;
+        container.innerHTML = buildBoardEmptyStateHtml("目前沒有符合條件的追蹤事項");
         return;
       }
 
@@ -6612,7 +6916,7 @@ Versioned Export: gmail-followup-tracker-v1.4.1-20261217.html
 
     function renderClientSummary(container, tasks) {
       if (!tasks.length) {
-        container.innerHTML = `<div class="empty-state">目前沒有可彙總的客戶追蹤事項。</div>`;
+        container.innerHTML = buildBoardEmptyStateHtml("目前沒有可彙總的客戶追蹤事項");
         return;
       }
 
@@ -7270,12 +7574,16 @@ Best regards,`;
     function handleClientLogoUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        document.getElementById("taskClientLogoUrlInput").value = e.target.result || "";
-        updateLogoPreviewFromForm();
-      };
-      reader.readAsDataURL(file);
+      applyImageFileToTarget(file, { kind: "task-logo" });
+    }
+
+    function clearTaskClientLogo() {
+      const urlEl = document.getElementById("taskClientLogoUrlInput");
+      const fileEl = document.getElementById("taskClientLogoFileInput");
+      if (urlEl) urlEl.value = "";
+      if (fileEl) fileEl.value = "";
+      updateLogoPreviewFromForm();
+      showToast("已清除客戶 Logo 預覽");
     }
 
     function updateLogoPreviewFromForm() {
@@ -7284,17 +7592,20 @@ Best regards,`;
       const imgEl = document.getElementById("previewLogoImg");
       const monoEl = document.getElementById("previewLogoMono");
       const textEl = document.getElementById("previewLogoText");
+      const clrBtn = document.getElementById("clearTaskLogoBtn");
 
       monoEl.textContent = name.replace(/^客戶\//, "").charAt(0) || "客";
       if (logoUrl) {
         imgEl.src = logoUrl;
         imgEl.style.display = "inline-block";
         monoEl.style.display = "none";
-        textEl.textContent = `已載入「${name}」Logo 預覽`;
+        textEl.textContent = `已載入「${name}」Logo（可點圖放大，或再按 Ctrl+V / 拖曳覆蓋）`;
+        if (clrBtn) clrBtn.style.display = "inline-flex";
       } else {
         imgEl.style.display = "none";
         monoEl.style.display = "inline-flex";
-        textEl.textContent = `尚未上傳「${name}」Logo，將以字首徽章顯示`;
+        textEl.textContent = `點此按 Ctrl+V 貼上「${name}」Logo 圖片，或拖曳圖片至此（自動壓縮）`;
+        if (clrBtn) clrBtn.style.display = "none";
       }
     }
 
@@ -8722,13 +9033,13 @@ Best regards,`;
       }
     }
 
-    function handleImportBackupJson(event) {
-      const file = event.target.files && event.target.files[0];
+    function processBackupJsonFile(file) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
-          const parsed = JSON.parse(e.target.result || "{}");
+          const rawTxt = String(e.target.result || "").replace(/^\uFEFF/, "");
+          const parsed = JSON.parse(rawTxt || "{}");
           const incomingState = parsed.state ? parsed.state : parsed;
           if (!incomingState || typeof incomingState !== "object" || !Array.isArray(incomingState.tasks)) {
             showToast("備份檔格式不正確，無法匯入");
@@ -8755,6 +9066,34 @@ Best regards,`;
       reader.readAsText(file, "utf-8");
     }
 
+    function handleImportBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      processBackupJsonFile(file);
+    }
+
+    function handleBoardBackupDragOver(event, el) {
+      if (!isFileDragEvent(event)) return;
+      event.preventDefault();
+      if (el) el.classList.add("drop-zone-active");
+    }
+
+    function handleBoardBackupDrop(event, el) {
+      if (!isFileDragEvent(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      hideGlobalFileDropHint();
+      if (el) el.classList.remove("drop-zone-active");
+      const files = (event.dataTransfer && event.dataTransfer.files) ? Array.from(event.dataTransfer.files) : [];
+      if (!files.length) return;
+      const jsonFile = files.find((f) => String(f.name || "").toLowerCase().endsWith(".json"));
+      if (!jsonFile) {
+        showToast("請拖曳 .json 備份檔至此區還原（Excel/PDF 報價訂單請至客戶資料庫分頁 4 拖入）");
+        return;
+      }
+      processBackupJsonFile(jsonFile);
+    }
+
     function resetDemoData() {
       state = createInitialState();
       saveState();
@@ -8766,7 +9105,7 @@ Best regards,`;
     }
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); if (id === 'crmCompanyModal' || id === 'pickEmailModal') clearArmedPasteTarget(); }
     function closeModalOnBackdrop(event, id) { if (event.target.id === id) closeModal(id); }
 
     function sanitizeReadableText(val) {
@@ -11685,25 +12024,55 @@ Best regards,`;
       return { added, mergedContacts };
     }
 
-    function handleCrmFileImport(event) {
-      const file = event.target.files && event.target.files[0];
+    async function processCrmImportFile(file) {
       if (!file) return;
       const fname = (file.name || "").toLowerCase();
 
-      if (fname.endsWith(".xlsx") || fname.endsWith(".xls")) {
-        showToast("提示：若為 Excel (.xlsx/.xls)，建議另存為 CSV 或 Ragic 匯出檔（.csv/.json）可直接匯入，或直接在此對話傳送檔案讓我幫你整理");
-      }
+      try {
+        let parsedCompanies = [];
+        let sheetNote = "";
 
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const text = String(e.target.result || "").trim();
+        if (fname.endsWith(".xlsx") || fname.endsWith(".xls")) {
+          showToast(`正在載入 Excel 解析模組並讀取「${file.name}」...`);
+          const ok = await loadExternalScriptOnce(
+            "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js",
+            () => Boolean(window.XLSX)
+          );
+          if (!ok || !window.XLSX) {
+            showToast("無法載入 Excel 解析元件（請檢查網路），可暫時另存為 UTF-8 CSV 匯入");
+            return;
+          }
+          const ab = await file.arrayBuffer();
+          const wb = window.XLSX.read(ab, { type: "array" });
+          const sheetCount = (wb.SheetNames || []).length;
+          (wb.SheetNames || []).forEach((sName) => {
+            const ws = wb.Sheets[sName];
+            const aoa = window.XLSX.utils.sheet_to_json(ws, { header: 1, raw: false, defval: "" });
+            const cleanRows = (aoa || []).filter((r) => Array.isArray(r) && r.some((c) => String(c || "").trim() !== ""));
+            if (cleanRows.length < 2) return;
+            // 自動尋找包含「公司名稱/Company」的標題列，避免被 Ragic 頂端報表標題列干擾
+            let hIdx = cleanRows.findIndex((r) =>
+              r.some((c) => /^(?:公司名稱|公司|客戶公司|company|company\s*name|account)$/i.test(String(c || "").trim()))
+            );
+            if (hIdx === -1) hIdx = 0;
+            const headers = cleanRows[hIdx].map((h) => String(h || "").trim());
+            for (let i = hIdx + 1; i < cleanRows.length; i++) {
+              const rowArr = cleanRows[i];
+              const obj = {};
+              headers.forEach((h, colIdx) => {
+                if (h) obj[h] = rowArr[colIdx] !== undefined ? rowArr[colIdx] : "";
+              });
+              const mapped = mapRowToCrmCompany(obj);
+              if (mapped) parsedCompanies.push(mapped);
+            }
+          });
+          sheetNote = sheetCount > 1 ? `（掃描 ${sheetCount} 張工作表）` : "";
+        } else {
+          const text = String(await file.text() || "").replace(/^\uFEFF/, "").trim();
           if (!text) {
             showToast("檔案內容為空");
             return;
           }
-
-          let parsedCompanies = [];
           if (fname.endsWith(".json") || text.startsWith("[") || text.startsWith("{")) {
             const jsonData = JSON.parse(text);
             const arr = Array.isArray(jsonData)
@@ -11728,19 +12097,40 @@ Best regards,`;
               if (mapped) parsedCompanies.push(mapped);
             }
           }
-
-          if (!parsedCompanies.length) {
-            showToast("未在檔案中辨識出包含「公司名稱」的資料列");
-            return;
-          }
-
-          const res = upsertImportedCrmCompanies(parsedCompanies);
-          showToast(`已匯入完成：新增 ${res.added} 家公司，合併 ${res.mergedContacts} 位新窗口`);
-        } catch (err) {
-          showToast("解析檔案失敗，請確認格式或直接傳送檔案給我看");
         }
-      };
-      reader.readAsText(file, "utf-8");
+
+        if (!parsedCompanies.length) {
+          showToast(`未在「${file.name}」中辨識出包含「公司名稱／Company」的資料列`);
+          return;
+        }
+
+        const res = upsertImportedCrmCompanies(parsedCompanies);
+        showToast(`已匯入「${file.name}」${sheetNote}：新增 ${res.added} 家公司，合併 ${res.mergedContacts} 位新窗口`);
+      } catch (err) {
+        console.error(err);
+        showToast(`解析「${file.name}」失敗，請確認格式是否正確`);
+      }
+    }
+
+    async function handleCrmFileImport(event) {
+      const files = event.target.files ? Array.from(event.target.files) : [];
+      if (!files.length) return;
+      for (const f of files) {
+        await processCrmImportFile(f);
+      }
+    }
+
+    async function handleCrmRagicDrop(event, el) {
+      if (!isFileDragEvent(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      hideGlobalFileDropHint();
+      if (el) el.classList.remove("drop-zone-active");
+      const files = (event.dataTransfer && event.dataTransfer.files) ? Array.from(event.dataTransfer.files) : [];
+      if (!files.length) return;
+      for (const f of files) {
+        await processCrmImportFile(f);
+      }
     }
 
     function getActiveDraftContactIndex() {
@@ -12143,16 +12533,306 @@ Best regards,`;
       return state.crmClients;
     }
 
+    let armedPasteTarget = null;
+    let windowDragDepth = 0;
+
+    function isFileDragEvent(event) {
+      try {
+        const types = event && event.dataTransfer && event.dataTransfer.types;
+        if (!types) return false;
+        return Array.from(types).includes("Files");
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isImageFileObj(file) {
+      if (!file) return false;
+      if (String(file.type || "").startsWith("image/")) return true;
+      return /\.(png|jpe?g|webp|gif|bmp|svg)$/i.test(String(file.name || ""));
+    }
+
+    function hideGlobalFileDropHint() {
+      windowDragDepth = 0;
+      const el = document.getElementById("globalFileDropHint");
+      if (el) el.classList.remove("show");
+      document.querySelectorAll(".drop-zone-active").forEach((z) => z.classList.remove("drop-zone-active"));
+    }
+
+    function handleZoneDragOver(event, el) {
+      if (!isFileDragEvent(event)) return;
+      event.preventDefault();
+      if (el && !el.classList.contains("drop-zone-active")) {
+        el.classList.add("drop-zone-active");
+      }
+      try {
+        event.dataTransfer.dropEffect = "copy";
+      } catch (e) {}
+    }
+
+    function handleZoneDragLeave(event, el) {
+      if (!el) return;
+      if (event.relatedTarget && el.contains(event.relatedTarget)) return;
+      el.classList.remove("drop-zone-active");
+    }
+
+    function clearArmedPasteTarget() {
+      armedPasteTarget = null;
+      document.querySelectorAll(".paste-drop-zone.armed").forEach((el) => el.classList.remove("armed"));
+    }
+
+    function armPasteTarget(targetObj, zoneEl) {
+      armedPasteTarget = targetObj || null;
+      document.querySelectorAll(".paste-drop-zone.armed").forEach((el) => el.classList.remove("armed"));
+      if (zoneEl && zoneEl.classList) {
+        zoneEl.classList.add("armed");
+      }
+    }
+
+    function extractClipboardImageFile(clipboardData, prefix = "貼上圖片") {
+      if (!clipboardData) return null;
+      const stamp = new Date().toTimeString().slice(0, 8).replace(/:/g, "");
+      if (clipboardData.items) {
+        const items = Array.from(clipboardData.items);
+        const imgItem = items.find((it) => it.kind === "file" && String(it.type || "").startsWith("image/"));
+        if (imgItem) {
+          const blob = imgItem.getAsFile();
+          if (blob) {
+            const ext = (blob.type && blob.type.includes("jpeg")) ? "jpg" : "png";
+            return new File([blob], `${prefix}-${stamp}.${ext}`, { type: blob.type || "image/png" });
+          }
+        }
+      }
+      if (clipboardData.files && clipboardData.files.length > 0) {
+        const imgFile = Array.from(clipboardData.files).find((f) => isImageFileObj(f));
+        if (imgFile) return imgFile;
+      }
+      return null;
+    }
+
+    function readFileAsCompressedDataUrl(file, maxDim = 1200, quality = 0.84) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+          const rawUrl = String(e.target.result || "");
+          if (!rawUrl) { resolve(""); return; }
+          if (typeof compressImageDataUrlForStorage === "function" && !rawUrl.startsWith("data:image/svg")) {
+            try {
+              const comp = await compressImageDataUrlForStorage(rawUrl, maxDim, quality);
+              resolve(comp || rawUrl);
+              return;
+            } catch (err) {}
+          }
+          resolve(rawUrl);
+        };
+        reader.onerror = function() { resolve(""); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateCrmCompanyPhotoPreview() {
+      const urlVal = (document.getElementById("crmCompanyPhotoUrlHidden")?.value || "").trim();
+      const nameVal = (document.getElementById("crmCompanyNameInput")?.value || "公司").trim();
+      const imgEl = document.getElementById("crmCompPhotoPreviewImg");
+      const monoEl = document.getElementById("crmCompPhotoPreviewMono");
+      const textEl = document.getElementById("crmCompPhotoPreviewText");
+      const clrBtn = document.getElementById("clearCrmCompPhotoBtn");
+      if (!imgEl || !monoEl || !textEl) return;
+      monoEl.textContent = nameVal.charAt(0) || "公";
+      if (urlVal) {
+        imgEl.src = urlVal;
+        imgEl.style.display = "inline-block";
+        monoEl.style.display = "none";
+        textEl.textContent = "已載入公司照片／Logo（點縮圖可放大，或再按 Ctrl+V／拖曳更換）";
+        if (clrBtn) clrBtn.style.display = "inline-flex";
+      } else {
+        imgEl.style.display = "none";
+        monoEl.style.display = "inline-flex";
+        textEl.textContent = "點此按 Ctrl+V 貼上公司照片／Logo，或拖曳圖片至此（自動壓縮）";
+        if (clrBtn) clrBtn.style.display = "none";
+      }
+    }
+
+    function clearCrmCompanyPhoto() {
+      const h = document.getElementById("crmCompanyPhotoUrlHidden");
+      const f = document.getElementById("crmCompanyPhotoFile");
+      if (h) h.value = "";
+      if (f) f.value = "";
+      updateCrmCompanyPhotoPreview();
+      showToast("已清除公司照片／Logo");
+    }
+
+    async function applyImageFileToTarget(file, target) {
+      if (!file || !target) return;
+      if (!isImageFileObj(file)) {
+        showToast("此欄位僅接受圖片格式（PNG／JPG／WebP／GIF）");
+        return;
+      }
+
+      if (target.kind === "task-logo") {
+        const compressed = await readFileAsCompressedDataUrl(file, 600, 0.85);
+        if (!compressed) return;
+        const urlEl = document.getElementById("taskClientLogoUrlInput");
+        if (urlEl) urlEl.value = compressed;
+        updateLogoPreviewFromForm();
+        showToast("✓ 已加入客戶 Logo（已自動壓縮）");
+        return;
+      }
+
+      if (target.kind === "company-photo") {
+        const compressed = await readFileAsCompressedDataUrl(file, 800, 0.85);
+        if (!compressed) return;
+        const hEl = document.getElementById("crmCompanyPhotoUrlHidden");
+        if (hEl) hEl.value = compressed;
+        updateCrmCompanyPhotoPreview();
+        showToast("✓ 已加入公司照片／Logo（已自動壓縮）");
+        return;
+      }
+
+      if (target.kind === "card-ocr-auto") {
+        processBusinessCardFileForContact(file, getActiveDraftContactIndex(), "front", true);
+        return;
+      }
+
+      if (target.kind === "card-front") {
+        processBusinessCardFileForContact(file, target.contactIdx, "front", true);
+        return;
+      }
+
+      if (target.kind === "card-back") {
+        processBusinessCardFileForContact(file, target.contactIdx, "back", false);
+        return;
+      }
+
+      if (target.kind === "contact-photo") {
+        const idx = target.contactIdx;
+        if (!crmDraftContacts || !crmDraftContacts[idx]) return;
+        const compressed = await readFileAsCompressedDataUrl(file, 800, 0.85);
+        if (!compressed) return;
+        crmDraftContacts[idx].photoUrl = compressed;
+        renderCrmModalContacts();
+        showToast("✓ 已加入窗口照片（已自動壓縮）");
+        return;
+      }
+
+      if (target.kind === "exchange-photo") {
+        const { contactIdx, exIdx } = target;
+        if (!crmDraftContacts || !crmDraftContacts[contactIdx] || !Array.isArray(crmDraftContacts[contactIdx].exchanges) || !crmDraftContacts[contactIdx].exchanges[exIdx]) return;
+        const compressed = await readFileAsCompressedDataUrl(file, 1200, 0.82);
+        if (!compressed) return;
+        crmDraftContacts[contactIdx].exchanges[exIdx].photoUrl = compressed;
+        renderCrmModalContacts();
+        const contactsWrap = document.getElementById("crmModalContactsContainer");
+        if (contactsWrap && crmEditMode === "contact" && crmTargetContactId) {
+          const allCards = Array.from(contactsWrap.children || []);
+          const idxMatch = crmDraftContacts.findIndex((c) => c.id === crmTargetContactId);
+          allCards.forEach((cardEl, i) => {
+            cardEl.style.display = (i === idxMatch) ? "" : "none";
+          });
+        }
+        showToast("✓ 已加入交流照片（已自動壓縮）");
+        return;
+      }
+
+      if (target.kind === "order-quote") {
+        processOrderQuoteFileObject(file, target.compId || null);
+      }
+    }
+
+    function handleImageZoneDrop(event, el, targetObj) {
+      if (!isFileDragEvent(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      hideGlobalFileDropHint();
+      if (el) el.classList.remove("drop-zone-active");
+      const files = (event.dataTransfer && event.dataTransfer.files) ? Array.from(event.dataTransfer.files) : [];
+      const imgFile = files.find((f) => isImageFileObj(f));
+      if (!imgFile) {
+        showToast("請拖曳圖片檔案至此處（PNG／JPG／WebP／GIF）");
+        return;
+      }
+      armPasteTarget(targetObj, el);
+      applyImageFileToTarget(imgFile, targetObj);
+    }
+
     function handlePhotoFileChange(event, targetInputId) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
+      if (targetInputId === "crmCompanyPhotoUrlHidden") {
+        applyImageFileToTarget(file, { kind: "company-photo" });
+        return;
+      }
+      readFileAsCompressedDataUrl(file, 900, 0.85).then((compressed) => {
         const el = document.getElementById(targetInputId);
-        if (el) el.value = e.target.result || "";
-      };
-      reader.readAsDataURL(file);
+        if (el) el.value = compressed || "";
+      });
     }
+
+    // 全域 Ctrl+V 智慧貼圖監聽（免下載圖片！不影響純文字貼上）
+    document.addEventListener("paste", function(event) {
+      if (event.defaultPrevented || event._handledByZone) return;
+      const imgFile = extractClipboardImageFile(event.clipboardData, "截圖貼上");
+      if (!imgFile) return;
+
+      const crmModalOpen = document.getElementById("crmCompanyModal")?.classList.contains("open");
+      const pickModalOpen = document.getElementById("pickEmailModal")?.classList.contains("open");
+
+      if (pickModalOpen) {
+        event.preventDefault();
+        applyImageFileToTarget(imgFile, { kind: "task-logo" });
+        return;
+      }
+
+      if (crmModalOpen) {
+        event.preventDefault();
+        const validModalKinds = ["company-photo", "card-ocr-auto", "card-front", "card-back", "contact-photo", "exchange-photo"];
+        let target = (armedPasteTarget && validModalKinds.includes(armedPasteTarget.kind))
+          ? armedPasteTarget
+          : null;
+        if (!target) {
+          target = (typeof crmEditMode !== "undefined" && crmEditMode === "contact")
+            ? { kind: "card-front", contactIdx: getActiveDraftContactIndex() }
+            : { kind: "company-photo" };
+        }
+        applyImageFileToTarget(imgFile, target);
+        return;
+      }
+
+      // 若在客戶資料庫分頁的報價／訂單面板，直接按下 Ctrl+V 也能自動辨識截圖
+      if (state.mainTab === "crm-ragic" && document.getElementById("crmOrderImportFileInput")) {
+        event.preventDefault();
+        processOrderQuoteFileObject(imgFile, state.crmSelectedCompanyId || null);
+      }
+    });
+
+    // 全域拖放防誤跳頁保護（不影響月曆晶片拖曳）
+    window.addEventListener("dragenter", function(event) {
+      if (!isFileDragEvent(event)) return;
+      windowDragDepth += 1;
+      const hint = document.getElementById("globalFileDropHint");
+      if (hint) hint.classList.add("show");
+    });
+
+    window.addEventListener("dragover", function(event) {
+      if (!isFileDragEvent(event)) return;
+      event.preventDefault();
+    });
+
+    window.addEventListener("dragleave", function(event) {
+      if (!isFileDragEvent(event)) return;
+      windowDragDepth = Math.max(0, windowDragDepth - 1);
+      if (windowDragDepth === 0) {
+        const hint = document.getElementById("globalFileDropHint");
+        if (hint) hint.classList.remove("show");
+      }
+    });
+
+    window.addEventListener("drop", function(event) {
+      if (!isFileDragEvent(event)) return;
+      event.preventDefault();
+      hideGlobalFileDropHint();
+      showToast("已防止誤開檔案跳頁，請將檔案／圖片放開在對應的虛線框內");
+    });
 
     function selectCrmContactTab(companyId, contactId) {
       const list = ensureCrmClientsInitialized();
@@ -12385,6 +13065,7 @@ Best regards,`;
       renderCrmProductLinesChips();
       document.getElementById("crmCompanyPhotoFile").value = "";
       document.getElementById("crmCompanyPhotoUrlHidden").value = comp ? (comp.photoUrl || "") : "";
+      if (typeof updateCrmCompanyPhotoPreview === "function") updateCrmCompanyPhotoPreview();
       document.getElementById("crmCustomFieldKeyInput").value = "";
       document.getElementById("crmCustomFieldValInput").value = "";
 
@@ -12593,12 +13274,7 @@ Best regards,`;
     function handleDraftContactPhotoUpload(event, idx) {
       const file = event.target.files && event.target.files[0];
       if (!file || !crmDraftContacts[idx]) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        crmDraftContacts[idx].photoUrl = e.target.result || "";
-        renderCrmModalContacts();
-      };
-      reader.readAsDataURL(file);
+      applyImageFileToTarget(file, { kind: "contact-photo", contactIdx: idx });
     }
 
     function renderCrmModalContacts() {
@@ -12656,13 +13332,22 @@ Best regards,`;
               <input type="text" class="text-input" placeholder="直屬主管姓名" value="${escapeHtml(ct.supervisor || '')}" oninput="crmDraftContacts[${idx}].supervisor = this.value" />
             </div>
             <div class="crm-mini-field">
-              <label>窗口照片（上傳或網址）</label>
-              <div style="display:flex; align-items:center; gap:5px;">
-                <label class="btn btn-sm btn-soft" style="padding:5px 8px; cursor:pointer; white-space:nowrap; margin:0;">
+              <label>窗口照片（可拖入／點框 Ctrl+V 貼上）</label>
+              <div
+                class="paste-drop-zone crm-contact-photo-drop"
+                data-paste-zone="contact-photo-${idx}"
+                onclick="armPasteTarget({ kind: 'contact-photo', contactIdx: ${idx} }, this)"
+                ondragover="handleZoneDragOver(event, this)"
+                ondragleave="handleZoneDragLeave(event, this)"
+                ondrop="handleImageZoneDrop(event, this, { kind: 'contact-photo', contactIdx: ${idx} })"
+                title="點此後按 Ctrl+V 直接貼上截圖／網頁圖片，或拖曳圖片至此"
+              >
+                ${ct.photoUrl ? `<img src="${escapeHtml(ct.photoUrl)}" alt="頭像" class="crm-contact-mini-avatar" onclick="event.stopPropagation(); openPhotoLightbox('${escapeJs(ct.photoUrl)}', '${escapeJs((ct.name || '窗口') + ' 照片')}', '窗口頭像')" />` : ""}
+                <label class="btn btn-sm btn-soft" style="padding:4px 7px; cursor:pointer; white-space:nowrap; margin:0;">
                   <span>${ct.photoUrl ? "更換" : "上傳"}</span>
                   <input type="file" accept="image/*" style="display:none;" onchange="handleDraftContactPhotoUpload(event, ${idx})" />
                 </label>
-                <input type="text" class="text-input" style="flex:1; min-width:0;" placeholder="照片網址（選填）" value="${escapeHtml(ct.photoUrl)}" oninput="crmDraftContacts[${idx}].photoUrl = this.value" />
+                <input type="text" class="text-input" style="flex:1; min-width:0; padding:4px 7px;" placeholder="貼網址或拖圖/Ctrl+V" value="${escapeHtml(ct.photoUrl)}" oninput="crmDraftContacts[${idx}].photoUrl = this.value" />
               </div>
             </div>
           </div>
@@ -12680,39 +13365,55 @@ Best regards,`;
 
           <div class="crm-bcard-archive-box">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-              <strong style="font-size:12px;">🪪 上傳名片照片（正反面留檔）</strong>
-              <span style="font-size:11px; color:var(--text-muted);">上傳正面會自動辨識並帶入空白欄位；點縮圖可放大檢視</span>
+              <strong style="font-size:12px;">🪪 名片照片（正反面留檔 — 支援拖入圖片或點框按 Ctrl+V 貼上）</strong>
+              <span style="font-size:11px; color:var(--text-muted);">貼上／拖入正面會自動 OCR 辨識並帶入空白欄位；點縮圖可放大</span>
             </div>
             <div class="crm-contact-grid-2">
-              <div class="crm-bcard-slot">
+              <div
+                class="crm-bcard-slot paste-drop-zone"
+                data-paste-zone="card-front-${idx}"
+                onclick="armPasteTarget({ kind: 'card-front', contactIdx: ${idx} }, this)"
+                ondragover="handleZoneDragOver(event, this)"
+                ondragleave="handleZoneDragLeave(event, this)"
+                ondrop="handleImageZoneDrop(event, this, { kind: 'card-front', contactIdx: ${idx} })"
+                title="點此後按 Ctrl+V 貼上名片正面截圖，或直接把名片圖拖進來"
+              >
                 <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                   ${ct.cardFrontUrl
-                    ? `<img src="${escapeHtml(ct.cardFrontUrl)}" alt="名片正面" title="點選放大檢視名片正面" class="crm-bcard-thumb" onclick="openPhotoLightbox('${escapeJs(ct.cardFrontUrl)}', '${escapeJs((ct.name || '窗口') + ' — 名片正面')}', '名片正面留檔')" />`
-                    : `<span style="font-size:12px; font-weight:700; color:var(--text-secondary);">名片正面：尚未上傳</span>`
+                    ? `<img src="${escapeHtml(ct.cardFrontUrl)}" alt="名片正面" title="點選放大檢視名片正面" class="crm-bcard-thumb" onclick="event.stopPropagation(); openPhotoLightbox('${escapeJs(ct.cardFrontUrl)}', '${escapeJs((ct.name || '窗口') + ' — 名片正面')}', '名片正面留檔')" />`
+                    : `<span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">名片正面：點框 Ctrl+V 或拖入</span>`
                   }
                 </div>
                 <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-                  <label class="btn btn-sm btn-soft" style="padding:4px 9px; cursor:pointer; margin:0; white-space:nowrap;">
+                  <label class="btn btn-sm btn-soft" style="padding:4px 9px; cursor:pointer; margin:0; white-space:nowrap;" onclick="event.stopPropagation();">
                     <span>${ct.cardFrontUrl ? "更換正面" : "+ 上傳正面"}</span>
                     <input type="file" accept="image/*" style="display:none;" onchange="handleContactCardSideUpload(event, ${idx}, 'front')" />
                   </label>
-                  ${ct.cardFrontUrl ? `<button type="button" class="btn btn-sm" style="padding:4px 7px;" onclick="removeContactCardSidePhoto(${idx}, 'front')">✕</button>` : ""}
+                  ${ct.cardFrontUrl ? `<button type="button" class="btn btn-sm" style="padding:4px 7px;" onclick="event.stopPropagation(); removeContactCardSidePhoto(${idx}, 'front')">✕</button>` : ""}
                 </div>
               </div>
 
-              <div class="crm-bcard-slot">
+              <div
+                class="crm-bcard-slot paste-drop-zone"
+                data-paste-zone="card-back-${idx}"
+                onclick="armPasteTarget({ kind: 'card-back', contactIdx: ${idx} }, this)"
+                ondragover="handleZoneDragOver(event, this)"
+                ondragleave="handleZoneDragLeave(event, this)"
+                ondrop="handleImageZoneDrop(event, this, { kind: 'card-back', contactIdx: ${idx} })"
+                title="點此後按 Ctrl+V 貼上名片反面截圖，或直接把名片圖拖進來"
+              >
                 <div style="display:flex; align-items:center; gap:8px; min-width:0;">
                   ${ct.cardBackUrl
-                    ? `<img src="${escapeHtml(ct.cardBackUrl)}" alt="名片反面" title="點選放大檢視名片反面" class="crm-bcard-thumb" onclick="openPhotoLightbox('${escapeJs(ct.cardBackUrl)}', '${escapeJs((ct.name || '窗口') + ' — 名片反面')}', '名片反面留檔')" />`
-                    : `<span style="font-size:12px; font-weight:700; color:var(--text-secondary);">名片反面：尚未上傳</span>`
+                    ? `<img src="${escapeHtml(ct.cardBackUrl)}" alt="名片反面" title="點選放大檢視名片反面" class="crm-bcard-thumb" onclick="event.stopPropagation(); openPhotoLightbox('${escapeJs(ct.cardBackUrl)}', '${escapeJs((ct.name || '窗口') + ' — 名片反面')}', '名片反面留檔')" />`
+                    : `<span style="font-size:11.5px; font-weight:700; color:var(--text-secondary);">名片反面：點框 Ctrl+V 或拖入</span>`
                   }
                 </div>
                 <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-                  <label class="btn btn-sm btn-soft" style="padding:4px 9px; cursor:pointer; margin:0; white-space:nowrap;">
+                  <label class="btn btn-sm btn-soft" style="padding:4px 9px; cursor:pointer; margin:0; white-space:nowrap;" onclick="event.stopPropagation();">
                     <span>${ct.cardBackUrl ? "更換反面" : "+ 上傳反面"}</span>
                     <input type="file" accept="image/*" style="display:none;" onchange="handleContactCardSideUpload(event, ${idx}, 'back')" />
                   </label>
-                  ${ct.cardBackUrl ? `<button type="button" class="btn btn-sm" style="padding:4px 7px;" onclick="removeContactCardSidePhoto(${idx}, 'back')">✕</button>` : ""}
+                  ${ct.cardBackUrl ? `<button type="button" class="btn btn-sm" style="padding:4px 7px;" onclick="event.stopPropagation(); removeContactCardSidePhoto(${idx}, 'back')">✕</button>` : ""}
                 </div>
               </div>
             </div>
@@ -12730,14 +13431,22 @@ Best regards,`;
                   <input type="text" class="text-input" placeholder="敘述" value="${escapeHtml(ex.desc || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'desc', this.value)" />
                   <input type="text" class="text-input" placeholder="結果" value="${escapeHtml(ex.result || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'result', this.value)" />
                   <input type="text" class="text-input" placeholder="備註" value="${escapeHtml(ex.remark || '')}" oninput="updateCrmExchangeField(${idx}, ${eIdx}, 'remark', this.value)" />
-                  <div style="display:flex; align-items:center; gap:4px;">
-                    <label class="btn btn-sm" style="padding:5px 8px; cursor:pointer; white-space:nowrap;">
+                  <div
+                    class="paste-drop-zone crm-ex-photo-drop"
+                    data-paste-zone="ex-photo-${idx}-${eIdx}"
+                    onclick="armPasteTarget({ kind: 'exchange-photo', contactIdx: ${idx}, exIdx: ${eIdx} }, this)"
+                    ondragover="handleZoneDragOver(event, this)"
+                    ondragleave="handleZoneDragLeave(event, this)"
+                    ondrop="handleImageZoneDrop(event, this, { kind: 'exchange-photo', contactIdx: ${idx}, exIdx: ${eIdx} })"
+                    title="點此後按 Ctrl+V 貼上交流照片，或直接拖曳圖片至此"
+                  >
+                    <label class="btn btn-sm" style="padding:4px 7px; cursor:pointer; white-space:nowrap; margin:0;" onclick="event.stopPropagation();">
                       <span>${ex.photoUrl ? "換照" : "放照"}</span>
                       <input type="file" accept="image/*" style="display:none;" onchange="handleCrmExchangePhotoUpload(event, ${idx}, ${eIdx})" />
                     </label>
                     ${ex.photoUrl
-                      ? `<img src="${escapeHtml(ex.photoUrl)}" alt="交流照片" title="點選放大" style="width:28px; height:28px; border-radius:6px; object-fit:cover; cursor:pointer; border:1px solid var(--border-strong);" onclick="openPhotoLightbox('${escapeJs(ex.photoUrl)}', '${escapeJs((ex.date || '') + ' ' + (ex.desc || '交流照片'))}', '${escapeJs(ex.result || '')}')" />`
-                      : `<span style="font-size:11px; color:var(--text-muted);">無</span>`
+                      ? `<img src="${escapeHtml(ex.photoUrl)}" alt="交流照片" title="點選放大" style="width:28px; height:28px; border-radius:6px; object-fit:cover; cursor:pointer; border:1px solid var(--border-strong);" onclick="event.stopPropagation(); openPhotoLightbox('${escapeJs(ex.photoUrl)}', '${escapeJs((ex.date || '') + ' ' + (ex.desc || '交流照片'))}', '${escapeJs(ex.result || '')}')" />`
+                      : `<span style="font-size:10.5px; color:var(--text-muted); white-space:nowrap;">貼/拖</span>`
                     }
                   </div>
                   <button type="button" class="btn btn-sm" onclick="removeCrmContactExchangeRow(${idx}, ${eIdx})">✕</button>
@@ -12963,22 +13672,7 @@ Best regards,`;
     function handleCrmExchangePhotoUpload(event, contactIdx, exIdx) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      if (!crmDraftContacts[contactIdx] || !Array.isArray(crmDraftContacts[contactIdx].exchanges) || !crmDraftContacts[contactIdx].exchanges[exIdx]) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        crmDraftContacts[contactIdx].exchanges[exIdx].photoUrl = e.target.result || "";
-        renderCrmModalContacts();
-        const contactsWrap = document.getElementById("crmModalContactsContainer");
-        if (contactsWrap && crmEditMode === "contact" && crmTargetContactId) {
-          const allCards = Array.from(contactsWrap.children || []);
-          const idxMatch = crmDraftContacts.findIndex((c) => c.id === crmTargetContactId);
-          allCards.forEach((cardEl, idx) => {
-            cardEl.style.display = (idx === idxMatch) ? "" : "none";
-          });
-        }
-        showToast("已加入交流照片");
-      };
-      reader.readAsDataURL(file);
+      applyImageFileToTarget(file, { kind: "exchange-photo", contactIdx, exIdx });
     }
 
     function openPhotoLightbox(photoUrl, titleText, metaText) {
@@ -14529,7 +15223,7 @@ Best regards,`;
       };
     }
 
-    async function processOrderQuoteFileObject(file, compId = null) {
+    async function processOrderQuoteFileObject(file, compId = null, options = null) {
       if (!file) return;
       const companies = ensureCrmClientsInitialized();
       const targetComp = (compId ? companies.find((c) => c.id === compId) : null)
@@ -14539,9 +15233,12 @@ Best regards,`;
       ensureCompanyOrderFields(targetComp);
       ensureDualPipelineForCompany(targetComp);
 
+      const opts = options || {};
       const typeSel = document.getElementById("hoRecordTypeSelect");
-      const preferredType = state._pendingImportDefaultType || (typeSel ? typeSel.value : "auto");
-      state._pendingImportDefaultType = null;
+      const preferredType = opts.preferredTypeOverride || state._pendingImportDefaultType || (typeSel ? typeSel.value : "auto");
+      if (!opts.keepPendingType) {
+        state._pendingImportDefaultType = null;
+      }
 
       showToast(`正在辨識「${file.name || "截圖"}」內容，請稍候...`);
       try {
@@ -14553,7 +15250,7 @@ Best regards,`;
           const m = Number(core.moq || 0) || (core.recordType === "quote" ? q : 0);
           const amt = Number(core.amount || 0) > 0 ? Number(core.amount) : Number((q * p).toFixed(2));
           return {
-            id: "stg-" + Date.now() + "-" + idx,
+            id: "stg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 5) + "-" + idx,
             recordType: core.recordType,
             partNo: core.partNo || "",
             shipDate: core.shipDate || new Date().toISOString().slice(0, 10).replace(/-/g, "/"),
@@ -14565,47 +15262,62 @@ Best regards,`;
           };
         });
 
-        targetComp._stagingOrderQuotes = {
-          fileName: file.name || "剪貼簿截圖.png",
-          previewText: parsed.extractedPreview || "",
-          imageDataUrl: parsed.imageDataUrl || "",
-          rawText: parsed.rawText || "",
-          rows: stagedRows
-        };
+        const canAppend = Boolean(opts.appendToStaging && targetComp._stagingOrderQuotes && Array.isArray(targetComp._stagingOrderQuotes.rows));
+        if (canAppend) {
+          const prev = targetComp._stagingOrderQuotes;
+          prev.fileName = [prev.fileName, file.name || "剪貼簿截圖.png"].filter(Boolean).join("、");
+          prev.previewText = [prev.previewText, parsed.extractedPreview || ""].filter(Boolean).join("；");
+          if (!prev.imageDataUrl && parsed.imageDataUrl) prev.imageDataUrl = parsed.imageDataUrl;
+          prev.rawText = [prev.rawText, parsed.rawText || ""].filter(Boolean).join("\n---\n").slice(0, 2400);
+          prev.rows = [...prev.rows, ...stagedRows];
+        } else {
+          targetComp._stagingOrderQuotes = {
+            fileName: file.name || "剪貼簿截圖.png",
+            previewText: parsed.extractedPreview || "",
+            imageDataUrl: parsed.imageDataUrl || "",
+            rawText: parsed.rawText || "",
+            rows: stagedRows
+          };
+        }
         targetComp._lastOrderImportNote = null;
 
         saveState();
         renderCrmRagicTab();
-        showToast(`辨識完成！共準備 ${stagedRows.length} 筆明細，請於預覽框核對後按「確認寫入圖表」`);
+        const totalStaged = targetComp._stagingOrderQuotes.rows.length;
+        showToast(`辨識完成！目前已準備 ${totalStaged} 筆明細，請於預覽框核對後按「確認寫入圖表」`);
       } catch (err) {
         console.error(err);
-        showToast("解析檔案時發生錯誤，請確認檔案格式");
+        showToast(`解析「${file.name || "檔案"}」時發生錯誤，請確認檔案格式`);
       }
     }
 
     async function handleHistoricalOrderFileImportV2(event) {
       const files = event.target.files ? Array.from(event.target.files) : [];
       if (!files.length) return;
-      for (const f of files) {
-        await processOrderQuoteFileObject(f);
+      const typeSel = document.getElementById("hoRecordTypeSelect");
+      const batchType = state._pendingImportDefaultType || (typeSel ? typeSel.value : "auto");
+      state._pendingImportDefaultType = null;
+      for (let i = 0; i < files.length; i++) {
+        await processOrderQuoteFileObject(files[i], null, {
+          appendToStaging: i > 0,
+          preferredTypeOverride: batchType,
+          keepPendingType: i < files.length - 1
+        });
       }
     }
 
     function handleOrderQuotePasteEvent(event, compId) {
-      const items = (event.clipboardData && event.clipboardData.items) ? Array.from(event.clipboardData.items) : [];
-      const imgItem = items.find((it) => it.type && it.type.startsWith("image/"));
-      if (imgItem) {
+      const imgFile = extractClipboardImageFile(event.clipboardData, "截圖貼上");
+      if (imgFile) {
         event.preventDefault();
-        const blob = imgItem.getAsFile();
-        if (blob) {
-          const namedFile = new File([blob], `截圖貼上-${new Date().toTimeString().slice(0, 8).replace(/:/g, "")}.png`, { type: blob.type || "image/png" });
-          processOrderQuoteFileObject(namedFile, compId);
-        }
+        event._handledByZone = true;
+        processOrderQuoteFileObject(imgFile, compId);
         return;
       }
       const pastedText = event.clipboardData ? event.clipboardData.getData("text/plain") : "";
-      if (pastedText && pastedText.trim().length > 5) {
+      if (pastedText && pastedText.trim().length > 5 && event.target && !["INPUT", "TEXTAREA"].includes(event.target.tagName)) {
         event.preventDefault();
+        event._handledByZone = true;
         const typeSel = document.getElementById("hoRecordTypeSelect");
         const prefType = typeSel ? typeSel.value : "order";
         const rows = extractCoreOrdersFromRawText(pastedText, prefType);
@@ -14634,11 +15346,22 @@ Best regards,`;
       }
     }
 
-    function handleOrderQuoteDropEvent(event, compId) {
+    async function handleOrderQuoteDropEvent(event, compId, el = null) {
+      if (!isFileDragEvent(event)) return;
       event.preventDefault();
+      event.stopPropagation();
+      hideGlobalFileDropHint();
+      if (el) el.classList.remove("drop-zone-active");
       const files = (event.dataTransfer && event.dataTransfer.files) ? Array.from(event.dataTransfer.files) : [];
-      if (files.length > 0) {
-        processOrderQuoteFileObject(files[0], compId);
+      if (!files.length) return;
+      const typeSel = document.getElementById("hoRecordTypeSelect");
+      const batchType = typeSel ? typeSel.value : "auto";
+      for (let i = 0; i < files.length; i++) {
+        await processOrderQuoteFileObject(files[i], compId, {
+          appendToStaging: i > 0,
+          preferredTypeOverride: batchType,
+          keepPendingType: i < files.length - 1
+        });
       }
     }
 
@@ -15414,8 +16137,9 @@ Best regards,`;
         <div
           class="dual-pipe-wrap"
           onpaste="handleOrderQuotePasteEvent(event, '${escapeJs(comp.id)}')"
-          ondragover="event.preventDefault()"
-          ondrop="handleOrderQuoteDropEvent(event, '${escapeJs(comp.id)}')"
+          ondragover="handleZoneDragOver(event, this)"
+          ondragleave="handleZoneDragLeave(event, this)"
+          ondrop="handleOrderQuoteDropEvent(event, '${escapeJs(comp.id)}', this)"
         >
           <div class="dual-pipe-balance-bar">
             <div class="note-line" style="margin:0;">
@@ -15440,13 +16164,17 @@ Best regards,`;
           </div>
 
           <div
-            class="crm-paste-dropzone"
+            class="crm-paste-dropzone paste-drop-zone"
             tabindex="0"
-            title="點擊此處後按 Ctrl+V 可直接貼上報價單或訂單螢幕截圖；或拖曳 Excel / PDF / 圖片至此"
+            onclick="armPasteTarget({ kind: 'order-quote', compId: '${escapeJs(comp.id)}' }, this)"
+            ondragover="handleZoneDragOver(event, this)"
+            ondragleave="handleZoneDragLeave(event, this)"
+            ondrop="handleOrderQuoteDropEvent(event, '${escapeJs(comp.id)}', this)"
+            title="支援直接拖曳多個 Excel / CSV / PDF / 圖片至此；或按 Ctrl+V 直接貼上截圖"
           >
             <div>
-              <strong>🤖 智慧上傳與截圖自動辨識（Excel / CSV / PDF / 螢幕截圖 OCR）：</strong>
-              <span>點擊右側按鈕上傳，或點一下此框直接按 <kbd style="padding:1px 5px; border-radius:4px; border:1px solid var(--border-strong); background:var(--bg-subtle);">Ctrl+V</kbd> 貼上報價／訂單截圖，系統會自動辨識品號、數量/MOQ、單價與總金額！</span>
+              <strong>🤖 免下載貼圖／免開資料夾拖拉辨識（Excel / CSV / PDF / 截圖 OCR）：</strong>
+              <span>直接拖曳多檔（<code>.xlsx</code> / <code>.pdf</code> / 圖片）至此，或直接按 <kbd style="padding:1px 5px; border-radius:4px; border:1px solid var(--border-strong); background:var(--bg-subtle);">Ctrl+V</kbd> 貼上報價／訂單截圖，自動辨識並合併至預覽確認框！</span>
             </div>
             <div class="action-group">
               <button type="button" class="btn btn-sm btn-soft" onclick="triggerHistoricalOrderUpload('quote')">⬆ 上傳報價 (Excel/PDF/截圖)</button>
@@ -16844,12 +17572,22 @@ Best regards,`;
 
 
     const APP_VERSION_INFO = {
-      version: "v1.4.1",
-      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.4.0)",
+      version: "v1.4.2",
+      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.4.1)",
       releaseDate: "2026-12-17",
       canonicalFile: "index.html",
-      exportFileName: "gmail-followup-tracker-v1.4.1-20261217.html",
+      exportFileName: "gmail-followup-tracker-v1.4.2-20261217.html",
       changelog: [
+        {
+          version: "v1.4.2",
+          date: "2026-12-17",
+          title: "追蹤看板一鍵清除篩選按鍵，並全面打通圖片複製貼上 (Ctrl+V) 與檔案／圖片拖拉上傳",
+          items: [
+            "追蹤看板新增「✕ 清除篩選」按鍵與動態篩選提示橫幅：即時顯示目前套用的篩選項目數與內容（搜尋文字、客戶下拉、狀態分頁、待追蹤時間、工作分類），一鍵重置並顯示全部進行中追蹤事項；空結果畫面亦補上清除篩選按鈕。",
+            "全站所有圖片上傳欄位（客戶 Logo、公司照片／Logo、名片正面 OCR、名片反面、窗口頭像、交流紀錄照片、報價／訂單截圖）全面支援 Ctrl+V 直接貼上截圖／網頁複製圖片與拖拉上傳，免事先下載存檔，並統一自動壓縮防爆容量；同時補上公司照片預覽縮圖與清除按鈕。",
+            "全站檔案上傳支援免開資料夾直接拖拉＋高亮提示＋全頁防誤跳頁保護（不影響月曆拖曳改期）；報價／訂單支援一次拖入多檔合併至預覽確認框；客戶資料庫 Excel／Ragic 匯入支援直接拖拉與直讀 .xlsx／.xls（含多工作表與自動偵測標題列）；追蹤看板支援拖拉 .json 備份檔直接還原。"
+          ]
+        },
         {
           version: "v1.4.1",
           date: "2026-12-17",
@@ -17009,7 +17747,8 @@ Best regards,`;
         { key: "tab4Toolbar", name: "8. 報價/訂單 Excel・PDF・截圖OCR辨識", ok: typeof addManualHistoricalOrder === "function" && typeof handleHistoricalOrderFileImportV2 === "function" && typeof confirmCommitStagingOrderQuotes === "function" && typeof handleOrderQuotePasteEvent === "function" },
         { key: "tab4Charts", name: "9. 雙Y軸(年月/主題色/排序/1-3年區間/單看產品)", ok: typeof buildOrdersLineChartSvgHtml === "function" && typeof buildSinglePartDualAxisChartSvg === "function" && typeof setQuoteChartSortMode === "function" && typeof setQuoteChartTimeSpanFilter === "function" && typeof setBottomTablePartFilter === "function" },
         { key: "tab5And6", name: "10. 銷售預測看板與已完成封存工作", ok: typeof buildSalesForecastPanelHtml === "function" && typeof buildArchivedTasksPanelHtml === "function" && typeof buildDualPipelinePanelHtml === "function" },
-        { key: "driveCloudSync", name: "11. Google Drive 跨裝置自動雲端同步", ok: typeof connectAndSmartSyncDrive === "function" && typeof pushStateToGoogleDrive === "function" && typeof pullStateFromGoogleDrive === "function" && Boolean(document.getElementById("cloudSyncStatusBtn")) }
+        { key: "driveCloudSync", name: "11. Google Drive 跨裝置自動雲端同步", ok: typeof connectAndSmartSyncDrive === "function" && typeof pushStateToGoogleDrive === "function" && typeof pullStateFromGoogleDrive === "function" && Boolean(document.getElementById("cloudSyncStatusBtn")) },
+        { key: "clearFilterAndDrop", name: "12. 一鍵清除篩選與全站貼圖／拖拉匯入", ok: typeof clearAllBoardFilters === "function" && typeof applyImageFileToTarget === "function" && typeof processCrmImportFile === "function" && typeof processBackupJsonFile === "function" && Boolean(document.getElementById("clearBoardFiltersBtn")) }
       ];
       const passed = checks.filter((c) => c.ok).length;
       const allOk = passed === checks.length;
