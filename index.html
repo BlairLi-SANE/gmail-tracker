@@ -2,10 +2,10 @@
 <!--
 ================================================================================
 GMAIL FOLLOWUP & CRM TRACKER — VERSION CONTROL & FEATURE MANIFEST
-Current Version : v1.4.2 (Built strictly upon v1.4.1 / v1.4.0 / v1.3.9 / v1.3.8 / v1.3.7 / v1.3.6 / v1.3.5 / v1.3.4 / v1.3.3 / v1.3.2 / v1.3.1 / v1.3.0 / v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
-Release Date    : 2026-12-17
+Current Version : v1.4.5 (Built strictly upon v1.4.4 / v1.4.3 / v1.4.2 / v1.4.1 / v1.4.0 / v1.3.9 / v1.3.8 / v1.3.7 / v1.3.6 / v1.3.5 / v1.3.4 / v1.3.3 / v1.3.2 / v1.3.1 / v1.3.0 / v1.2.0 / v1.1.0 / v1.0.0 export_7 baseline)
+Release Date    : 2026-12-22
 Canonical File  : index.html (for GitHub Pages: blairli-sane.github.io)
-Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
+Versioned Export: gmail-followup-tracker-v1.4.5-20261222.html
 
 [MANDATORY FEATURE MANIFEST - DO NOT REMOVE OR REGRESS]
 1. MainTab_Board        : 追蹤看板 (Gmail OAuth 同步、Google Drive 跨裝置自動雲端同步 appDataFolder、卡片/條列/依客戶彙總、便利貼、To-do、JSON備份匯出入) [syncFollowUpLabel, connectAndSmartSyncDrive, pushStateToGoogleDrive, pullStateFromGoogleDrive, renderCards, exportBackupJson]
@@ -22,7 +22,7 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gmail 工作追蹤與定時提醒工具 v1.4.2（清除篩選＋全站貼圖拖拉上傳版）</title>
+  <title>Gmail 工作追蹤與定時提醒工具 v1.4.5（卡片底色自訂＋逾期自動黃底）</title>
   <link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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" />
   <link rel="apple-touch-icon" href="data:image/png;base64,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" />
   <style>
@@ -1234,6 +1234,95 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
 
     .task-card.due-soon::before {
       background: var(--accent-primary);
+    }
+
+    /* v1.4.5 追蹤卡片底色自訂 & 逾期自動黃色底色 */
+    .task-card.overdue,
+    .task-row-card.overdue {
+      background: #fff9db;
+      border-color: #f0c94d;
+    }
+    .task-card.card-color-none {
+      /* 使用預設或逾期自動黃底 */
+    }
+    .task-card.card-color-yellow,
+    .task-row-card.card-color-yellow {
+      background: #fff7cc !important;
+      border-color: #e6c24a !important;
+    }
+    .task-card.card-color-red,
+    .task-row-card.card-color-red {
+      background: #ffe8ec !important;
+      border-color: #e28799 !important;
+    }
+    .task-card.card-color-orange,
+    .task-row-card.card-color-orange {
+      background: #fff0e0 !important;
+      border-color: #e8a86b !important;
+    }
+    .task-card.card-color-blue,
+    .task-row-card.card-color-blue {
+      background: #e8f3fc !important;
+      border-color: #8ab4d6 !important;
+    }
+    .task-card.card-color-green,
+    .task-row-card.card-color-green {
+      background: #e8f8ee !important;
+      border-color: #79c698 !important;
+    }
+
+    body[data-theme="berry-pink"] .task-card.overdue,
+    body[data-theme="berry-pink"] .task-row-card.overdue {
+      background: #3d341a;
+      border-color: #c9a638;
+    }
+    body[data-theme="berry-pink"] .task-card.card-color-yellow,
+    body[data-theme="berry-pink"] .task-row-card.card-color-yellow {
+      background: #423718 !important;
+      border-color: #e0bd4c !important;
+    }
+    body[data-theme="berry-pink"] .task-card.card-color-red,
+    body[data-theme="berry-pink"] .task-row-card.card-color-red {
+      background: #40202a !important;
+      border-color: #d96c87 !important;
+    }
+    body[data-theme="berry-pink"] .task-card.card-color-orange,
+    body[data-theme="berry-pink"] .task-row-card.card-color-orange {
+      background: #422c1a !important;
+      border-color: #d98c4a !important;
+    }
+    body[data-theme="berry-pink"] .task-card.card-color-blue,
+    body[data-theme="berry-pink"] .task-row-card.card-color-blue {
+      background: #1c2e3d !important;
+      border-color: #5b9bd5 !important;
+    }
+    body[data-theme="berry-pink"] .task-card.card-color-green,
+    body[data-theme="berry-pink"] .task-row-card.card-color-green {
+      background: #193628 !important;
+      border-color: #4aa873 !important;
+    }
+
+    .card-color-picker-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+    }
+    .card-color-dot-btn {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease;
+    }
+    .card-color-dot-btn:hover {
+      transform: scale(1.2);
+    }
+    .card-color-dot-btn.active {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 1px;
     }
 
     .task-card:hover {
@@ -2844,6 +2933,44 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
     .global-file-drop-hint.show {
       opacity: 1;
     }
+
+    /* v1.4.3 雲端同步防覆蓋比較視窗 */
+    .sync-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    @media (max-width: 680px) {
+      .sync-compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sync-compare-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sync-compare-card.recommended {
+      border-color: var(--accent-primary);
+      background: var(--bg-highlight);
+      box-shadow: 0 0 0 2px var(--accent-primary-soft);
+    }
+    .sync-compare-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--border-color);
+    }
+    .sync-compare-stat-row:last-child {
+      border-bottom: none;
+    }
     @media (max-width: 780px) {
       .fest-controls-bar {
         grid-template-columns: 1fr;
@@ -3417,7 +3544,7 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
             title="點擊查看版本更新日誌與核心功能完整性檢核"
             style="border-radius:999px; font-weight:800; padding:6px 13px;"
           >
-            🏷 v1.4.2
+            🏷 v1.4.5
           </button>
           <div class="theme-switcher" role="group" aria-label="配色風格切換">
             <span class="theme-label">配色：</span>
@@ -4169,6 +4296,17 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
 
       <div class="form-grid">
         <div class="form-field">
+          <label for="taskCardColorSelect">卡片底色（標示嚴重／顯明程度）</label>
+          <select id="taskCardColorSelect" class="select-control">
+            <option value="">自動（逾期時自動變黃底）</option>
+            <option value="red">🔴 紅底（緊急／嚴重）</option>
+            <option value="orange">🟠 橘底（重要／高優先）</option>
+            <option value="yellow">🟡 黃底（注意／待追蹤）</option>
+            <option value="blue">🔵 藍底（一般／參考）</option>
+            <option value="green">🟢 綠底（順利／低風險）</option>
+          </select>
+        </div>
+        <div class="form-field">
           <label for="taskIconSelect">追蹤事項左上角小圖示（Icon）</label>
           <select id="taskIconSelect" class="select-control">
             <option value="📌">📌 釘選追蹤</option>
@@ -4176,6 +4314,9 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
             <option value="➕">➕ 新增品號</option>
             <option value="🛠">🛠 客訴</option>
             <option value="📦">📦 交期／PI</option>
+            <option value="🎯">🎯 客戶開發</option>
+            <option value="🌐">🌐 網站</option>
+            <option value="❓">❓ 詢問產品</option>
             <option value="💼">💼 業務推進</option>
             <option value="🏭">🏭 產能／生產</option>
             <option value="🎪">🎪 展後跟進</option>
@@ -4659,6 +4800,30 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
   </div>
 
 
+  <div id="cloudSyncCompareModal" class="modal-backdrop" style="z-index:1190;" onclick="closeModalOnBackdrop(event, 'cloudSyncCompareModal')">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="modal-header">
+        <div>
+          <h3>☁️ 雲端同步前確認（防覆蓋保護）</h3>
+          <div class="brand-meta">系統偵測到「本機」與「Google Drive 雲端」資料不同，請核對兩邊的筆數與時間後選擇要保留哪一邊。</div>
+        </div>
+        <button type="button" class="btn btn-sm" onclick="closeModal('cloudSyncCompareModal')">✕ 暫不同步</button>
+      </div>
+
+      <div id="syncCompareRecommendationBox" class="note-line" style="margin-bottom:8px;"></div>
+
+      <div id="syncCompareCardsGrid" class="sync-compare-grid"></div>
+
+      <div class="action-group" style="justify-content:space-between; margin-top:14px;">
+        <button type="button" class="btn btn-sm" onclick="closeModal('cloudSyncCompareModal')">取消（保持目前本機資料）</button>
+        <div class="action-group">
+          <button type="button" id="syncChoicePullBtn" class="btn btn-sm btn-primary" onclick="confirmCloudSyncChoice('pull')">⬇ 使用雲端資料（覆蓋本機）</button>
+          <button type="button" id="syncChoicePushBtn" class="btn btn-sm btn-soft" onclick="confirmCloudSyncChoice('push')">⬆ 使用本機資料（覆蓋雲端）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="confirmDeleteModal" class="modal-backdrop" style="z-index:1100;" onclick="closeModalOnBackdrop(event, 'confirmDeleteModal')">
     <div class="modal-card" style="max-width:420px;">
       <div class="modal-header">
@@ -4828,7 +4993,7 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
     <div class="modal-card" style="max-width:780px;">
       <div class="modal-header">
         <div>
-          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.4.2）</h3>
+          <h3 id="versionModalTitle">🏷 系統版本控制與功能防呆檢核（v1.4.5）</h3>
           <div class="brand-meta">以 <code>gmail-followup-tracker-latest-export_7.html</code> 為乾淨起點｜GitHub 部署主檔：<code>index.html</code></div>
         </div>
         <button type="button" class="btn btn-sm" onclick="closeModal('versionChangelogModal')">✕ 關閉</button>
@@ -6637,7 +6802,10 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
       { key: "quote", icon: "💰", label: "報價", defaultStep: "確認單價與交期後回覆報價單" },
       { key: "new-sku", icon: "➕", label: "新增品號", defaultStep: "建立新料號／品號並確認規格與報價" },
       { key: "complaint", icon: "🛠", label: "客訴", defaultStep: "釐清客訴原因與異常批次並提出改善對策" },
-      { key: "delivery", icon: "📦", label: "交期／PI", defaultStep: "確認出貨排程與 PI 內容後回覆客戶" }
+      { key: "delivery", icon: "📦", label: "交期／PI", defaultStep: "確認出貨排程與 PI 內容後回覆客戶" },
+      { key: "lead-dev", icon: "🎯", label: "客戶開發", defaultStep: "安排開發聯繫、介紹公司優勢並確認潛在需求" },
+      { key: "website", icon: "🌐", label: "網站", defaultStep: "確認網站更新內容、詢價表單或頁面調整進度" },
+      { key: "product-inquiry", icon: "❓", label: "詢問產品", defaultStep: "確認產品規格、型號與庫存後回覆客戶" }
     ];
 
     function renderQuickIntentButtons(task) {
@@ -6700,6 +6868,42 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
       showToast("已儲存下一步行動");
     }
 
+    const CARD_COLOR_OPTIONS = [
+      { key: "", label: "自動（逾期黃底）", bg: "var(--bg-surface)" },
+      { key: "red", label: "紅底（緊急／嚴重）", bg: "#ff99ab" },
+      { key: "orange", label: "橘底（重要／高優先）", bg: "#ffb870" },
+      { key: "yellow", label: "黃底（注意）", bg: "#ffe066" },
+      { key: "blue", label: "藍底（一般）", bg: "#7ec4f7" },
+      { key: "green", label: "綠底（順利）", bg: "#7bd49c" }
+    ];
+
+    function setTaskCardColor(taskId, colorKey) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      task.cardColor = colorKey || "";
+      saveState();
+      renderAll();
+      const found = CARD_COLOR_OPTIONS.find((o) => o.key === task.cardColor);
+      showToast(`已將卡片底色設為：${found ? found.label : "自動"}`);
+    }
+
+    function renderCardColorPicker(task) {
+      const cur = task.cardColor || "";
+      return `
+        <span class="card-color-picker-row" title="快速切換卡片底色">
+          ${CARD_COLOR_OPTIONS.map((o) => `
+            <button
+              type="button"
+              class="card-color-dot-btn ${cur === o.key ? "active" : ""}"
+              style="background:${o.bg};"
+              title="${escapeHtml(o.label)}"
+              onclick="event.stopPropagation(); setTaskCardColor('${escapeJs(task.id)}', '${o.key}')"
+            ></button>
+          `).join("")}
+        </span>
+      `;
+    }
+
     function renderCards() {
       const container = document.getElementById("mainContentArea");
       const filtered = getFilteredTasks(false);
@@ -6750,7 +6954,7 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
         else if (task.status === "SNOOZED") statusClass = "tag-status-snoozed";
 
         return `
-          <article class="task-card ${isOverdue ? "overdue" : "due-soon"}">
+          <article class="task-card ${isOverdue ? "overdue" : "due-soon"} ${task.cardColor ? `card-color-${escapeHtml(task.cardColor)}` : ""}">
             <div>
               <div class="card-top-row">
                 <div class="card-status-badges">
@@ -6758,6 +6962,7 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
                   <span class="tag-pill ${statusClass}">${escapeHtml(statusLabel)}</span>
                   <span class="tag-pill">${task.notifyMode === "no-reply" ? "無回覆才提醒" : "到點強制提醒"}</span>
                   <span class="tag-pill tag-stage">${escapeHtml(task.stage || "報價／議價中")}</span>
+                  ${renderCardColorPicker(task)}
                 </div>
                 ${task.status !== "DONE"
                   ? `<span class="days-badge ${badge.cls}">${escapeHtml(badge.text)}</span>`
@@ -6861,7 +7066,7 @@ Versioned Export: gmail-followup-tracker-v1.4.2-20261217.html
         else if (task.status === "SNOOZED") statusClass = "tag-status-snoozed";
 
         return `
-          <div class="task-row-card ${isOverdue ? "overdue" : "due-soon"}">
+          <div class="task-row-card ${isOverdue ? "overdue" : "due-soon"} ${task.cardColor ? `card-color-${escapeHtml(task.cardColor)}` : ""}">
             <div class="task-row-main">
               <div class="task-row-top">
                 <span class="task-icon-badge" title="追蹤事項圖示">${escapeHtml(sanitizeReadableText(task.icon) || "📌")}</span>
@@ -7621,6 +7826,7 @@ Best regards,`;
       populateModalClientSelect("");
       populateSyncedFollowUpSelect("");
       document.getElementById("taskIconSelect").value = "📌";
+      if (document.getElementById("taskCardColorSelect")) document.getElementById("taskCardColorSelect").value = "";
       document.getElementById("taskClientLogoFileInput").value = "";
       document.getElementById("taskClientLogoUrlInput").value = "";
       document.getElementById("gmailSampleSelect").value = "";
@@ -7645,6 +7851,7 @@ Best regards,`;
       populateModalClientSelect(task.clientName || "");
       populateSyncedFollowUpSelect(task.id);
       document.getElementById("taskIconSelect").value = task.icon || "📌";
+      if (document.getElementById("taskCardColorSelect")) document.getElementById("taskCardColorSelect").value = task.cardColor || "";
       document.getElementById("taskClientLogoFileInput").value = "";
       document.getElementById("taskClientLogoUrlInput").value = getClientLogoSrc(task.clientName || "");
       document.getElementById("gmailSampleSelect").value = "";
@@ -7745,6 +7952,7 @@ Best regards,`;
     function saveTaskFromModal() {
       const subject = document.getElementById("taskSubjectInput").value.trim();
       const icon = document.getElementById("taskIconSelect").value || "📌";
+      const cardColor = document.getElementById("taskCardColorSelect") ? document.getElementById("taskCardColorSelect").value : "";
       const clientName = document.getElementById("taskClientInput").value.trim() || "未指定客戶";
       const logoUrl = (document.getElementById("taskClientLogoUrlInput").value || "").trim();
       if (!state.clientProfiles) state.clientProfiles = {};
@@ -7774,6 +7982,7 @@ Best regards,`;
         const task = state.tasks.find((t) => t.id === editingTaskId);
         if (task) {
           task.icon = icon;
+          task.cardColor = cardColor;
           task.subject = subject;
           task.clientName = clientName;
           task.clientLabel = `客戶/${clientName}`;
@@ -7804,6 +8013,7 @@ Best regards,`;
           threadId: pickedSourceTask && pickedSourceTask.threadId ? pickedSourceTask.threadId : ("th-" + Date.now()),
           gmailUrl: pickedSourceTask && pickedSourceTask.gmailUrl ? pickedSourceTask.gmailUrl : "https://mail.google.com/mail/u/0/#inbox",
           icon,
+          cardColor,
           subject,
           clientName,
           counterpart,
@@ -8209,6 +8419,121 @@ Best regards,`;
       }
     }
 
+    let pendingCloudCompareContext = null;
+
+    function getStateSummaryStats(st) {
+      const s = st && typeof st === "object" ? st : {};
+      const tasks = Array.isArray(s.tasks) ? s.tasks : [];
+      const activeTasks = tasks.filter((t) => t && t.status !== "DONE").length;
+      const stickies = Array.isArray(s.stickyNotes) ? s.stickyNotes.length : 0;
+      const todos = Array.isArray(s.todos) ? s.todos.length : 0;
+      const crmClients = Array.isArray(s.crmClients) ? s.crmClients.length : 0;
+      const clientProfiles = s.clientProfiles && typeof s.clientProfiles === "object" ? s.clientProfiles : {};
+      const logoCount = Object.values(clientProfiles).filter((p) => p && p.logoUrl).length;
+      const updatedMs = Number(s._localUpdatedAt || 0);
+      return {
+        tasksTotal: tasks.length,
+        activeTasks,
+        stickies,
+        todos,
+        crmClients,
+        logoCount,
+        updatedMs,
+        updatedText: updatedMs ? formatDateTime(new Date(updatedMs).toISOString()) : "尚未有修改紀錄"
+      };
+    }
+
+    function openCloudSyncCompareModal(cloudData, cloudMeta, cloudUpdatedAt) {
+      pendingCloudCompareContext = { cloudData, cloudMeta, cloudUpdatedAt };
+      const localStats = getStateSummaryStats(state);
+      const cloudIncoming = (cloudData && cloudData.state) ? cloudData.state : cloudData;
+      const cloudStats = getStateSummaryStats({
+        ...cloudIncoming,
+        _localUpdatedAt: cloudUpdatedAt
+      });
+
+      const localRichScore = localStats.stickies + localStats.crmClients + localStats.logoCount + localStats.tasksTotal;
+      const cloudRichScore = cloudStats.stickies + cloudStats.crmClients + cloudStats.logoCount + cloudStats.tasksTotal;
+      const preferCloud = (cloudRichScore > localRichScore) || (cloudRichScore === localRichScore && cloudStats.updatedMs >= localStats.updatedMs);
+
+      const recBox = document.getElementById("syncCompareRecommendationBox");
+      if (recBox) {
+        if (preferCloud) {
+          recBox.innerHTML = `<strong>💡 建議操作：</strong>雲端資料較完整或較新（雲端 Post-it <strong>${cloudStats.stickies}</strong> 張、CRM <strong>${cloudStats.crmClients}</strong> 家、Logo <strong>${cloudStats.logoCount}</strong> 個），建議點選「<strong>⬇ 使用雲端資料</strong>」。`;
+        } else {
+          recBox.innerHTML = `<strong>💡 建議操作：</strong>本機資料較完整或較新（本機 Post-it <strong>${localStats.stickies}</strong> 張、CRM <strong>${localStats.crmClients}</strong> 家、Logo <strong>${localStats.logoCount}</strong> 個），建議點選「<strong>⬆ 使用本機資料</strong>」。`;
+        }
+      }
+
+      const grid = document.getElementById("syncCompareCardsGrid");
+      if (grid) {
+        grid.innerHTML = `
+          <div class="sync-compare-card ${!preferCloud ? "recommended" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:14.5px;">💻 目前這台電腦（本機）</strong>
+              ${!preferCloud ? `<span class="tag-pill" style="background:var(--accent-primary-soft); color:var(--accent-primary);">建議保留</span>` : ""}
+            </div>
+            <div class="brand-meta">最後更新：<strong>${escapeHtml(localStats.updatedText)}</strong></div>
+            <div class="sync-compare-stat-row"><span>追蹤事項（進行中／總計）</span><strong>${localStats.activeTasks} / ${localStats.tasksTotal} 筆</strong></div>
+            <div class="sync-compare-stat-row"><span>📌 Post-it 便利貼</span><strong>${localStats.stickies} 張</strong></div>
+            <div class="sync-compare-stat-row"><span>✅ To-do 待辦清單</span><strong>${localStats.todos} 項</strong></div>
+            <div class="sync-compare-stat-row"><span>🏢 CRM 客戶資料庫</span><strong>${localStats.crmClients} 家</strong></div>
+            <div class="sync-compare-stat-row"><span>🖼 客戶 Logo</span><strong>${localStats.logoCount} 個</strong></div>
+          </div>
+
+          <div class="sync-compare-card ${preferCloud ? "recommended" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:14.5px;">☁️ Google Drive 雲端</strong>
+              ${preferCloud ? `<span class="tag-pill" style="background:var(--accent-primary-soft); color:var(--accent-primary);">建議保留</span>` : ""}
+            </div>
+            <div class="brand-meta">最後更新：<strong>${escapeHtml(cloudStats.updatedText)}</strong></div>
+            <div class="sync-compare-stat-row"><span>追蹤事項（進行中／總計）</span><strong>${cloudStats.activeTasks} / ${cloudStats.tasksTotal} 筆</strong></div>
+            <div class="sync-compare-stat-row"><span>📌 Post-it 便利貼</span><strong>${cloudStats.stickies} 張</strong></div>
+            <div class="sync-compare-stat-row"><span>✅ To-do 待辦清單</span><strong>${cloudStats.todos} 項</strong></div>
+            <div class="sync-compare-stat-row"><span>🏢 CRM 客戶資料庫</span><strong>${cloudStats.crmClients} 家</strong></div>
+            <div class="sync-compare-stat-row"><span>🖼 客戶 Logo</span><strong>${cloudStats.logoCount} 個</strong></div>
+          </div>
+        `;
+      }
+
+      const pullBtn = document.getElementById("syncChoicePullBtn");
+      const pushBtn = document.getElementById("syncChoicePushBtn");
+      if (pullBtn && pushBtn) {
+        pullBtn.classList.toggle("btn-primary", preferCloud);
+        pullBtn.classList.toggle("btn-soft", !preferCloud);
+        pushBtn.classList.toggle("btn-primary", !preferCloud);
+        pushBtn.classList.toggle("btn-soft", preferCloud);
+      }
+
+      openModal("cloudSyncCompareModal");
+    }
+
+    async function confirmCloudSyncChoice(direction) {
+      const ctx = pendingCloudCompareContext;
+      pendingCloudCompareContext = null;
+      closeModal("cloudSyncCompareModal");
+      if (!ctx) return;
+
+      if (direction === "pull") {
+        try {
+          applyIncomingCloudState(ctx.cloudData);
+          drivePendingLocalPush = false;
+          lastDriveRemoteCheckMs = Date.now();
+          driveSyncStatus = "synced";
+          updateCloudSyncUiBadge();
+          showToast("☁️ 已成功從 Google Drive 載入雲端資料（Post-it / Logo / CRM 已還原）！");
+        } catch (err) {
+          console.error(err);
+          showToast("套用雲端資料失敗：" + (err.message || "格式錯誤"));
+        }
+        return;
+      }
+
+      if (direction === "push") {
+        await pushStateToGoogleDrive(true);
+      }
+    }
+
     async function connectAndSmartSyncDrive(silentIfUpToDate = false) {
       const clientId = (state.settings && state.settings.clientId || "").trim();
       if (!clientId) {
@@ -8227,7 +8552,6 @@ Best regards,`;
         const cloudMeta = await findDriveAppDataFile(token);
 
         if (!cloudMeta) {
-          // First ever device connecting -> upload current local data to initialize cloud
           await uploadDriveAppDataJson(token, null);
           drivePendingLocalPush = false;
           state.settings.lastCloudSyncAt = new Date().toISOString();
@@ -8239,7 +8563,6 @@ Best regards,`;
           return;
         }
 
-        // Cloud file exists -> compare timestamps safely
         const cloudData = await downloadDriveAppDataJson(cloudMeta.id, token);
         const cloudUpdatedAt = Number(
           (cloudData && cloudData.updatedAt) ||
@@ -8249,36 +8572,32 @@ Best regards,`;
         );
         const localUpdatedAt = Number(state._localUpdatedAt || 0);
 
-        if (!localUpdatedAt || cloudUpdatedAt > localUpdatedAt + 500) {
-          // Cloud is newer (or this is a fresh/newly opened device!) -> Pull from Cloud!
+        // 若是剛打開的新裝置（無本地修改紀錄），直接拉取雲端不會覆蓋
+        if (!localUpdatedAt) {
           applyIncomingCloudState(cloudData);
           drivePendingLocalPush = false;
           lastDriveRemoteCheckMs = Date.now();
           driveSyncStatus = "synced";
           updateCloudSyncUiBadge();
-          showToast("☁️ 已自動載入另一台裝置在 Google Drive 上的最新資料！");
-        } else if (localUpdatedAt > cloudUpdatedAt + 500 || drivePendingLocalPush) {
-          // Local has newer edits -> Push to Cloud!
-          await uploadDriveAppDataJson(token, cloudMeta.id);
-          drivePendingLocalPush = false;
-          state.settings.lastCloudSyncAt = new Date().toISOString();
-          lastDriveRemoteCheckMs = Date.now();
-          persistStateToLocalStorageOnly();
-          driveSyncStatus = "synced";
+          showToast("☁️ 已自動載入 Google Drive 上的最新雲端資料！");
+          return;
+        }
+
+        // 若兩邊時間戳記差異超過 1 秒，或有未上傳變更，強制彈出「兩邊筆數與時間比較視窗」讓使用者決定！
+        if (Math.abs(cloudUpdatedAt - localUpdatedAt) > 1000 || drivePendingLocalPush) {
+          driveSyncStatus = "ready";
           updateCloudSyncUiBadge();
-          if (!silentIfUpToDate) {
-            showToast("☁️ 已將本機較新的變更自動同步至 Google Drive！");
-          }
-        } else {
-          // Already identical
-          state.settings.lastCloudSyncAt = new Date().toISOString();
-          lastDriveRemoteCheckMs = Date.now();
-          persistStateToLocalStorageOnly();
-          driveSyncStatus = "synced";
-          updateCloudSyncUiBadge();
-          if (!silentIfUpToDate) {
-            showToast("☁️ 雲端與本機資料已是最新同步狀態！");
-          }
+          openCloudSyncCompareModal(cloudData, cloudMeta, cloudUpdatedAt);
+          return;
+        }
+
+        state.settings.lastCloudSyncAt = new Date().toISOString();
+        lastDriveRemoteCheckMs = Date.now();
+        persistStateToLocalStorageOnly();
+        driveSyncStatus = "synced";
+        updateCloudSyncUiBadge();
+        if (!silentIfUpToDate) {
+          showToast("☁️ 雲端與本機資料已是最新同步狀態！");
         }
       } catch (err) {
         console.error("Smart Drive Sync error:", err);
@@ -17572,12 +17891,40 @@ Best regards,`;
 
 
     const APP_VERSION_INFO = {
-      version: "v1.4.2",
-      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.4.1)",
-      releaseDate: "2026-12-17",
+      version: "v1.4.5",
+      baseSource: "gmail-followup-tracker-latest-export_7.html (v1.0.0 -> v1.4.4)",
+      releaseDate: "2026-12-22",
       canonicalFile: "index.html",
-      exportFileName: "gmail-followup-tracker-v1.4.2-20261217.html",
+      exportFileName: "gmail-followup-tracker-v1.4.5-20261222.html",
       changelog: [
+        {
+          version: "v1.4.5",
+          date: "2026-12-22",
+          title: "追蹤卡片支援自訂底色＋逾期自動轉為黃色底色",
+          items: [
+            "新增「逾期自動黃底」樣式：當追蹤事項超過預計追蹤時間（且尚未手動指定其他顏色）時，卡片式與條列式皆會自動呈現柔和黃色底色醒目提示。",
+            "每張追蹤卡片頂部新增 6 色圓點快速切換列（自動／紅／橘／黃／藍／綠），點擊即刻換色並儲存至本機與雲端同步。",
+            "建立／編輯追蹤視窗同步新增「卡片底色」下拉選單。"
+          ]
+        },
+        {
+          version: "v1.4.4",
+          date: "2026-12-22",
+          title: "追蹤事項新增快速標記與圖示選項：客戶開發、網站、詢問產品",
+          items: [
+            "追蹤卡片上的「快速標記類型」按鈕（QUICK_INTENT_PRESETS）新增：🎯 客戶開發、🌐 網站、❓ 詢問產品，並搭配對應的預設下一步行動文字。",
+            "建立／編輯追蹤視窗的「追蹤事項左上角小圖示」下拉選單同步新增上述 3 個項目，方便新增或分類時直接選用。"
+          ]
+        },
+        {
+          version: "v1.4.3",
+          date: "2026-12-17",
+          title: "Google Drive 雲端同步加入「防覆蓋比較確認視窗」",
+          items: [
+            "智慧同步偵測到本機與雲端版本不一致時，不再直接自動覆蓋，改為彈出並排比較視窗，顯示兩邊的最後更新時間與各項筆數（追蹤事項、Post-it 便利貼、To-do 待辦、CRM 客戶資料庫、客戶 Logo）。",
+            "自動標示資料較完整／較新的一側為「建議保留」，由你親自點選「⬇ 使用雲端資料」或「⬆ 使用本機資料」，徹底防止剛打開的新電腦誤蓋公司雲端資料。"
+          ]
+        },
         {
           version: "v1.4.2",
           date: "2026-12-17",
